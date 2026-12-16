@@ -1516,13 +1516,18 @@
   /* 69 patch Bil: PSP, NDS, GBA, dan Android. Kolom: nama, platform,
      versi (atau "Patch ID" bila versinya tidak dicatat), link patch persis
      (kosong = Link menyusul), slug gambar cover lokal, kode cover tipografi
-     cadangan kalau gambarnya kosong, dan badge opsional di kolom ketujuh:
-     "new" = game baru, stiker NEW kuning; "update" = patch baru di-update,
-     stiker UPDATE cyan. Tanpa kolom ketujuh = tanpa stiker. Cukup tambah
-     atau hapus kolom itu; game ber-badge otomatis tampil paling depan di
-     daftar SEMUA (NEW dulu, lalu UPDATE), filter dan search tetap normal.
-     Urutan sesama badge ikut urutan data, jadi game NEW terbaru ditaruh
-     sebelum NEW yang lebih lama. */
+     cadangan kalau gambarnya kosong, badge opsional di kolom ketujuh, dan
+     badgeAt di kolom kedelapan. "new" = game baru, stiker NEW kuning;
+     "update" = patch baru di-update, stiker UPDATE cyan. badgeAt wajib
+     berupa timestamp ISO beserta zona waktunya (misalnya
+     "2026-12-16T20:12+08:00") dan mencatat kapan badge dipasang. Badge
+     hanya tampil, ikut naik ke depan daftar SEMUA (NEW dulu, lalu UPDATE),
+     dan cocok dengan pencarian "new"/"update" bila umurnya kurang dari
+     36 jam menurut waktu pengunjung. Begitu mencapai 36 jam, badge
+     disembunyikan dan game kembali ke urutan biasa tanpa edit manual.
+     Tanpa badge/badgeAt yang sah = tanpa stiker. Urutan sesama badge aktif
+     ikut urutan data, jadi game NEW terbaru ditaruh sebelum NEW yang lebih
+     lama. */
   var GAMES = [
     ["Ōkamiden","NDS","v1.0.3","https://pixeldrain.com/u/tcH1geFE","okamiden",""],
     ["Danball Senki W","PSP","v1.1.7","https://pixeldrain.com/u/H99WkpK9","danball-senki-w",""],
@@ -1540,9 +1545,9 @@
     ["7th Dragon 2020","PSP","v1.0.7","https://pixeldrain.com/u/TaQfX2Ge","7th-dragon-2020",""],
     ["Monster Hunter Portable 3rd HD","PSP","v1.0.6","https://pixeldrain.com/u/iWrMtt75","monster-hunter-p3rd",""],
     ["Kurohyou 2: Ashura Chapter","PSP","v1.0.1","https://pixeldrain.com/u/3nv3cyCi","kurohyou-2",""],
-    ["Persona 3 Portable Undub","PSP","v1.0.1","https://pixeldrain.com/u/HVbS1PZU","persona-3-portable-undub","","update"],
-    ["Akiba's Trip Plus","PSP","v1.0.6","https://pixeldrain.com/u/raXP117j","akibas-trip-plus","","update"],
-    ["Persona 2: Innocent Sin","PSP","v1.0.24","https://pixeldrain.com/u/x6pKMGXs","persona-2-is","","update"],
+    ["Persona 3 Portable Undub","PSP","v1.0.1","https://pixeldrain.com/u/HVbS1PZU","persona-3-portable-undub","","update","2026-12-16T20:12+08:00"],
+    ["Akiba's Trip Plus","PSP","v1.0.6","https://pixeldrain.com/u/raXP117j","akibas-trip-plus","","update","2026-12-16T20:12+08:00"],
+    ["Persona 2: Innocent Sin","PSP","v1.0.24","https://pixeldrain.com/u/x6pKMGXs","persona-2-is","","update","2026-12-16T11:47+08:00"],
     ["Digimon Adventure","PSP","Patch ID","https://pixeldrain.com/u/4n3kdep8","digimon-adventure",""],
     ["Tactics Ogre: Let Us Cling Together","PSP","Patch ID","https://pixeldrain.com/u/82iAZN5v","tactics-ogre",""],
     ["Fate/Extra","PSP","Patch ID","https://pixeldrain.com/u/WR42kr6X","fate-extra",""],
@@ -1566,7 +1571,7 @@
     ["Dragon Quest Monsters: Joker","NDS","Patch ID","https://pixeldrain.com/u/rTMjBgnL","dqm-joker",""],
     ["Devil Survivor 2","NDS","Patch ID","https://pixeldrain.com/u/EAEeDRYM","devil-survivor-2",""],
     ["Devil Survivor","NDS","Patch ID","https://drive.google.com/file/d/1eI7aN7v9kAk4YtQOOM9Vfish9-BgDwBo/view?usp=drivesdk","devil-survivor",""],
-    ["Pokémon Unbound","GBA","v1.0.7","https://pixeldrain.com/u/i8FoqYnx","pokemon-unbound","","update"],
+    ["Pokémon Unbound","GBA","v1.0.7","https://pixeldrain.com/u/i8FoqYnx","pokemon-unbound","","update","2026-12-16T11:47+08:00"],
     ["Shin Megami Tensei","GBA","Patch ID","https://pixeldrain.com/u/MtDX8MaH","smt-gba",""],
     ["Summon Night: Swordcraft Story 3","GBA","Patch ID","https://pixeldrain.com/u/DVV4WjGg","summon-night-3",""],
     ["Lustflame Bonsai","ANDROID","Patch ID","https://pixeldrain.com/u/1XMU6VBk","lustflame-bonsai","LB"],
@@ -1589,10 +1594,10 @@
     ["Camp With Mom Extend","ANDROID","Patch ID","https://pixeldrain.com/u/iwGPv1ah","camp-with-mom-extend","CAMP"],
     ["Chona","ANDROID","Patch ID","https://pixeldrain.com/u/brFZnr6T","chona","CHONA"],
     ["Kakaitan Legend DX","ANDROID","Patch ID","https://pixeldrain.com/u/XY7Vbtbp","kakaitan-legend-dx","DX"],
-    ["Pokémon Emerald","GBA","v1.0","https://pixeldrain.com/u/B2isW7YK","pokemon-emerald","","new"],
-    ["Phantasy Star Portable 2 Infinity","PSP","v1.0.1","https://drive.google.com/file/d/1zQVGE4DSwD0eavDu8vVR9TzTyeZE0iaC/view?usp=drivesdk","phantasy-star-portable-2-infinity","","new"],
-    ["Ni no Kuni: Shikkoku no Madoushi","NDS","v1.0.1","https://pixeldrain.com/u/eq3GPAoV","ni-no-kuni","","new"],
-    ["Phantasy Star Portable","PSP","v1.0.4","https://pixeldrain.com/u/4xV2VcXv","phantasy-star-portable","","new"]
+    ["Pokémon Emerald","GBA","v1.0","https://pixeldrain.com/u/B2isW7YK","pokemon-emerald","","new","2026-12-16T19:19+08:00"],
+    ["Phantasy Star Portable 2 Infinity","PSP","v1.0.1","https://drive.google.com/file/d/1zQVGE4DSwD0eavDu8vVR9TzTyeZE0iaC/view?usp=drivesdk","phantasy-star-portable-2-infinity","","new","2026-12-16T19:19+08:00"],
+    ["Ni no Kuni: Shikkoku no Madoushi","NDS","v1.0.1","https://pixeldrain.com/u/eq3GPAoV","ni-no-kuni","","new","2026-12-16T14:41+08:00"],
+    ["Phantasy Star Portable","PSP","v1.0.4","https://pixeldrain.com/u/4xV2VcXv","phantasy-star-portable","","new","2026-12-16T13:22+08:00"]
   ];
   document.getElementById("gameCount").textContent = GAMES.length + " GAME";
 
@@ -1719,22 +1724,45 @@
     if (plat === "SEMUA") return GAMES.length;
     return GAMES.filter(function(g){ return g[1] === plat; }).length;
   }
-  /* Badge kolom ketujuh: "new" / "update", selain itu dianggap tanpa stiker */
+  /* Badge kolom ketujuh: "new" / "update"; badgeAt kolom kedelapan adalah
+     timestamp ISO saat badge dipasang. Keduanya sama-sama aktif selama
+     umurnya kurang dari 1 hari 12 jam (36 jam). Timestamp yang kosong atau
+     tidak sah dianggap tanpa stiker, jadi badge tidak bisa nempel selamanya
+     gara-gara data yang belum lengkap. */
   var BADGES = { "new":"NEW", "update":"UPDATE" };
-  function badgeOf(g){ return BADGES[g[6]] ? g[6] : ""; }
+  var BADGE_TTL_MS = 36 * 60 * 60 * 1000;
+  function badgeOf(g, now){
+    if (!BADGES[g[6]]) return "";
+    var badgeAt = Date.parse(g[7] || "");
+    if (!isFinite(badgeAt)) return "";
+    var renderAt = typeof now === "number" ? now : Date.now();
+    return renderAt - badgeAt < BADGE_TTL_MS ? g[6] : "";
+  }
   function visibleGames(){
     var words = normText(gameQuery).split(/\s+/).filter(Boolean);
-    var rows = GAMES.map(function(g,i){ return {g:g, i:i}; }).filter(function(row){
+    /* Query persis "new" atau "update" adalah pencarian badge, bukan teks
+       biasa: hasilnya hanya badge yang masih aktif, jadi judul seperti
+       "New Kick Off" dan badge kedaluwarsa tidak ikut muncul. Pencarian
+       beberapa kata tetap memakai teks game seperti biasa. */
+    var badgeQuery = words.length === 1 &&
+      (words[0] === "new" || words[0] === "update") ? words[0] : "";
+    /* Satu waktu render untuk tampilan, urutan, dan pencarian, supaya
+       badge di batas 36 jam tidak beda hasil di tengah render yang sama. */
+    var renderAt = Date.now();
+    var rows = GAMES.map(function(g,i){
+      return {g:g, i:i, badge:badgeOf(g, renderAt)};
+    }).filter(function(row){
       if (activePlatform !== "SEMUA" && row.g[1] !== activePlatform) return false;
-      var hay = normText(row.g[0] + " " + row.g[1] + " " + row.g[2] + " " + basisOf(row.g) + " patch " + badgeOf(row.g));
+      if (badgeQuery) return row.badge === badgeQuery;
+      var hay = normText(row.g[0] + " " + row.g[1] + " " + row.g[2] + " " + basisOf(row.g) + " patch " + row.badge);
       return words.every(function(w){ return hay.indexOf(w) !== -1; });
     });
-    /* Di daftar SEMUA, game ber-stiker naik ke depan (NEW lalu UPDATE),
-       urutan selebihnya tetap seperti data. Filter platform tidak diacak. */
+    /* Di daftar SEMUA, game ber-stiker aktif naik ke depan (NEW lalu UPDATE),
+       urutan selebihnya tetap seperti data. Badge kedaluwarsa ikut urutan
+       biasa lagi. Filter platform tidak diacak. */
     if (activePlatform === "SEMUA"){
       var rank = function(row){
-        var b = badgeOf(row.g);
-        return b === "new" ? 0 : b === "update" ? 1 : 2;
+        return row.badge === "new" ? 0 : row.badge === "update" ? 1 : 2;
       };
       rows.sort(function(a,b){ return rank(a) - rank(b) || a.i - b.i; });
     }
@@ -1746,7 +1774,7 @@
     var btn = g[3]
       ? '<a href="' + g[3] + '" target="_blank" rel="noopener noreferrer" aria-label="Download Patch ' + g[0] + '">Download Patch</a>'
       : '<button type="button" disabled>Link menyusul</button>';
-    var badge = badgeOf(g);
+    var badge = typeof row.badge === "string" ? row.badge : badgeOf(g);
     var badgeHTML = badge
       ? '<span class="patch-badge badge-' + badge + '">' + BADGES[badge] + '</span>'
       : '';
