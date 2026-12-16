@@ -850,18 +850,6 @@
     .platform-chip strong{font-size:1.32rem}
     .platform-chip span{font-size:.82rem}
   }
-  @media (prefers-reduced-motion:reduce){
-    .char-wrap,.menu-item,.count-box,.tooltip,
-    .bg-rays,.burst,.tape-track,.skyline.back,.drift-a,.drift-b,.bg-star,
-    .band::before,.halftone::before,.circle-waves i,.patch-badge{
-      animation:none !important}
-    .menu-item .inner,.slash{transition:opacity .15s linear}
-    .back-btn,.big-btn,.dl-btn a,.platform-chip,
-    .game-card-shell,.game-cover img{transition:none}
-    .motion-ready{opacity:1 !important; transform:none !important; transition:none !important}
-    #wipeFallback{display:none}
-    #cursorStar{display:none}
-  }
 </style>
 </head>
 <body>
@@ -1124,6 +1112,7 @@
   </div>
 </section>
 
+
 <div id="wipeFallback" aria-hidden="true"></div>
 <canvas id="wipeCanvas" aria-hidden="true"></canvas>
 
@@ -1160,7 +1149,7 @@
   var state = clone(DEFAULTS);
   var selected = "GAME";
   var sectionOpen = false;
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* Animasi jalan penuh untuk semua pengunjung, tanpa tombol dan tanpa pengecualian. */
   /* Library boleh tidak ada (CDN gagal): semua jalur di bawah mengecek dulu,
      dan animasi lama berbasis Web Animations tetap jadi cadangan. */
   var G = window.gsap || null;
@@ -1280,7 +1269,7 @@
     render();
     /* Juicy: pilihan baru pop dengan overshoot dan geser sedikit,
        pilihan lama kembali halus. Pivot label di tengah. */
-    if (!reduced && G){
+    if (G){
       /* Pop yang sama, tapi easing GSAP: overshoot cepat lalu mendarat
          dengan back.out, tidak ditambah efek lain di atas wiggle. */
       var label = items[id].querySelector(".label");
@@ -1298,7 +1287,7 @@
         {scale:1.05, rotation:-.6},
         {scale:1, rotation:0, x:0, duration:.21, ease:"power2.out",
          clearProps:"transform"});
-    } else if (!reduced){
+    } else {
       items[id].querySelector(".label").animate([
         {transform:"translateX(-.10em) scale(.94) rotate(1.2deg)"},
         {transform:"translateX(.05em) scale(1.09) rotate(-.8deg)", offset:.55},
@@ -1314,7 +1303,7 @@
 
   /* Shake tegas singkat saat confirm, lalu sapuan kuas menyusul */
   function juiceConfirm(label, rot){
-    if (reduced || !label) return;
+    if (!label) return;
     rot = rot || 0;
     if (G){
       var fs = parseFloat(window.getComputedStyle(label).fontSize) || 16;
@@ -1365,7 +1354,7 @@
   var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
 
   homeEl.addEventListener("pointermove", function(e){
-    if (reduced || sectionOpen || e.pointerType !== "mouse" || !finePointer.matches) return;
+    if (sectionOpen || e.pointerType !== "mouse" || !finePointer.matches) return;
     parTX = (e.clientX / window.innerWidth - .5) * 2;
     parTY = (e.clientY / window.innerHeight - .5) * 2;
     cursorTX = e.clientX + 26;
@@ -1382,13 +1371,14 @@
   /* HP: tidak ada hover, cuma dorongan parallax sangat halus saat
      layar disentuh, lalu balik sendiri. Tidak menghalangi tap. */
   homeEl.addEventListener("pointerdown", function(e){
-    if (reduced || sectionOpen || e.pointerType === "mouse") return;
+    if (sectionOpen || e.pointerType === "mouse") return;
     parTX = (e.clientX / window.innerWidth - .5) * .7;
     parTY = (e.clientY / window.innerHeight - .5) * .7;
     clearTimeout(touchTimer);
     touchTimer = setTimeout(function(){ parTX = 0; parTY = 0; }, 750);
   });
 
+  var motionLoopOn = false;
   function motionLoop(now){
     requestAnimationFrame(motionLoop);
     if (document.hidden || sectionOpen) return;
@@ -1423,7 +1413,13 @@
         " translate(-50%,-50%) rotate(" + ((now / 28) % 360).toFixed(1) + "deg)";
     }
   }
-  if (!reduced) requestAnimationFrame(motionLoop);
+  function startMotionLoop(){
+    if (motionLoopOn) return;
+    motionLoopOn = true;
+    wiggleStart = performance.now();
+    requestAnimationFrame(motionLoop);
+  }
+  startMotionLoop();
 
   /* ---------- Daftar patch asli Bil ----------
      Kolom keempat ID file Google Drive bila link-nya sudah ada;
@@ -1666,7 +1662,7 @@
     opts = opts || {};
     var list = Array.prototype.slice.call(elements || []).filter(Boolean);
     if (!list.length) return null;
-    if (reduced || !window.IntersectionObserver || !section){
+    if (!window.IntersectionObserver || !section){
       list.forEach(function(el, i){
         revealMotion(el, (opts.baseDelay || 0) + i * (opts.stagger || 0));
       });
@@ -1716,7 +1712,6 @@
   }
   function animateCards(mode){
     cleanupCardMotion();
-    if (reduced) return;
     var cards = Array.prototype.slice.call(gameListEl.querySelectorAll(".game-card-shell"));
     if (!cards.length){
       if (!gamesEmptyEl.hidden){
@@ -1844,7 +1839,7 @@
   }
   function startLenis(){
     stopLenis();
-    if (reduced || !window.Lenis) return;
+    if (!window.Lenis) return;
     try {
       lenis = new window.Lenis({
         wrapper: section,
@@ -1950,7 +1945,6 @@
   }
   function animateSection(id){
     cleanupSectionMotion();
-    if (reduced) return;
     var pane = section.querySelector('.pane[data-pane="' + id + '"]');
     if (!pane) return;
     var parts = Array.prototype.slice.call(splitTitle(pane.querySelector(".sec-title")));
@@ -2031,7 +2025,6 @@
      sekarang menutup 420 ms, ditahan sebentar, membuka 460 ms. Canvas
      digambar di resolusi lebih kecil supaya tetap ringan di HP. */
   function brushWipe(dir, swap, done){
-    if (reduced){ transitioning = false; swap(); done(); return; }
     if (!wipeCtx){ cssWipe(dir, swap, done); return; }
     transitioning = true;
     var W = window.innerWidth, H = window.innerHeight;
@@ -2137,8 +2130,7 @@
       });
     }
     /* Shake confirm-nya sempat terasa dulu, baru kuas menyapu */
-    if (reduced) begin();
-    else { transitioning = true; setTimeout(begin, 90); }
+    transitioning = true; setTimeout(begin, 90);
   }
   function goHome(){
     if (transitioning || !sectionOpen) return;
@@ -2156,8 +2148,7 @@
         items[selected].focus({preventScroll:true});
       });
     }
-    if (reduced) begin();
-    else { transitioning = true; setTimeout(begin, 80); }
+    transitioning = true; setTimeout(begin, 80);
   }
   document.getElementById("backBtn").addEventListener("click", goHome);
 
@@ -2241,6 +2232,7 @@
       });
     });
   });
+
 
   window.addEventListener("resize", render);
   window.addEventListener("orientationchange", function(){ setTimeout(render, 60); });
