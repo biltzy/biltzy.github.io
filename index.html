@@ -5,6 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#f81708" />
+<meta name="application-name" content="Bil Patch" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Bil Patch" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<!-- PWA: manifest, ikon, dan sw.js adalah file pendamping di root repo
+     GitHub Pages, jadi path-nya relatif dan tidak ikut ter-inline. -->
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png" />
+<script>
+  /* Ditangkap sedini mungkin supaya tawaran install Chrome tidak hilang
+     sebelum tombolnya di HOME selesai dibuat. Di dalam iframe preview
+     tawaran itu dibiarkan apa adanya. */
+  window.__bilInstallPrompt = null;
+  window.addEventListener("beforeinstallprompt", function(e){
+    if (window.top !== window.self) return;
+    e.preventDefault();
+    window.__bilInstallPrompt = e;
+    if (window.__bilShowInstall) window.__bilShowInstall();
+  });
+</script>
 <meta name="description" content="64 patch game Bahasa Indonesia buatan Bil (Biltzy) untuk PSP, NDS, GBA, dan Android. Semua gratis — cari gamenya, download patch-nya, main pakai Bahasa Indonesia." />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="id_ID" />
@@ -401,6 +424,55 @@
   .tooltip .text::before{content:"★ "; color:var(--red)}
   .tooltip .hint{
     margin-top:.22rem; font-size:.7rem; font-weight:700; letter-spacing:.16em; color:#ff9d92;
+  }
+
+  /* ---- PWA: tombol install / petunjuk iOS di HOME ----
+     Duduk di kanan bawah, di atas bar keterangan dan di luar kolom menu.
+     Cuma muncul bila browser memang menawarkan install (atau iOS Safari
+     yang belum standalone), dan bisa ditutup. */
+  .pwa-box{
+    position:absolute; z-index:9;
+    right:max(1rem, env(safe-area-inset-right, 0px));
+    bottom:calc(78px + var(--bottom-safe));
+    display:flex; align-items:stretch; gap:6px;
+    transform:rotate(-2deg);
+    filter:drop-shadow(6px 6px 0 rgba(11,11,13,.55));
+    animation:pwa-in .35s cubic-bezier(.18,1.3,.35,1) both;
+  }
+  @keyframes pwa-in{
+    from{transform:translateY(18px) rotate(-2deg); opacity:0}
+    to{transform:rotate(-2deg); opacity:1}
+  }
+  .pwa-install-btn{
+    display:inline-flex; align-items:center; gap:.45rem;
+    background:#ffffff; color:#0b0b0d; border:0; min-height:50px;
+    font-family:"Barlow Condensed",sans-serif; font-weight:800; font-style:italic;
+    font-size:1.22rem; letter-spacing:.07em; line-height:1;
+    padding:.55rem 1.25rem .6rem 1.05rem; white-space:nowrap;
+    clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);
+    transition:transform .18s cubic-bezier(.18,1.5,.35,1), background-color .14s linear, color .14s linear;
+  }
+  .pwa-install-btn .pwa-star{color:var(--red); font-style:normal}
+  .pwa-install-btn:hover{background:var(--ink); color:#ffffff}
+  .pwa-install-btn:active{transform:scale(.95)}
+  .pwa-close{
+    background:var(--ink); color:#ffffff; border:0; min-width:44px; min-height:50px;
+    font-family:"Barlow Condensed",sans-serif; font-weight:800; font-size:1.3rem; line-height:1;
+    clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);
+  }
+  .pwa-ios{
+    max-width:min(19rem, calc(100vw - 5.5rem));
+    background:#ffffff; color:#0b0b0d; padding:.7rem 1rem .75rem;
+    clip-path:polygon(0 6%,100% 0,99% 100%,1% 96%);
+  }
+  .pwa-ios strong{
+    display:block; font-family:"Barlow Condensed",sans-serif; font-weight:800;
+    font-style:italic; font-size:1.18rem; letter-spacing:.07em; line-height:1;
+  }
+  .pwa-ios strong span{color:var(--red-dark)}
+  .pwa-ios p{margin:.3rem 0 0; font-size:.95rem; font-weight:600; line-height:1.4}
+  @media (orientation:landscape) and (max-height:560px){
+    .pwa-box{bottom:calc(54px + var(--bottom-safe))}
   }
 
   /* ============ SECTION ============ */
@@ -973,6 +1045,18 @@
   <div class="tooltip" aria-live="polite">
     <div class="text" id="tooltipText">Lihat daftar patch game</div>
     <div class="hint" id="tooltipHint">KETUK MENU TERPILIH UNTUK MEMBUKA</div>
+  </div>
+
+  <div class="pwa-box" id="pwaInstall" hidden>
+    <button class="pwa-install-btn" id="pwaInstallBtn" type="button"><span class="pwa-star" aria-hidden="true">★</span> INSTALL APLIKASI</button>
+    <button class="pwa-close" type="button" data-pwa-close="pwaInstall" aria-label="Tutup tawaran install">×</button>
+  </div>
+  <div class="pwa-box" id="pwaIosHint" hidden>
+    <div class="pwa-ios">
+      <strong><span>★</span> INSTALL APLIKASI</strong>
+      <p>Ketuk tombol <b>Share</b>, lalu pilih <b>Add to Home Screen</b>.</p>
+    </div>
+    <button class="pwa-close" type="button" data-pwa-close="pwaIosHint" aria-label="Tutup petunjuk install">×</button>
   </div>
 </section>
 
@@ -2299,6 +2383,106 @@
   window.addEventListener("orientationchange", function(){ setTimeout(render, 60); });
   render();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
+})();
+</script>
+<script>
+/* ============ PWA — install ke HP + offline setelah kunjungan pertama ============
+   Cuma jalan di halaman utama (bukan iframe preview) pada https atau
+   localhost. Di file:// dan preview Muse semuanya diam: tidak ada
+   registrasi service worker, tidak ada tombol, tidak ada error. */
+(function(){
+  "use strict";
+  var host = window.location.hostname;
+  var bisaPwa = window.top === window.self &&
+    (window.location.protocol === "https:" ||
+     host === "localhost" || host === "127.0.0.1" || host === "[::1]");
+  if (!bisaPwa) return;
+
+  var standalone =
+    (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+    window.navigator.standalone === true;
+  var kotak = document.getElementById("pwaInstall");
+  var tombol = document.getElementById("pwaInstallBtn");
+  var petunjukIos = document.getElementById("pwaIosHint");
+  var ditutup = false;
+
+  function sembunyikan(){
+    if (kotak) kotak.hidden = true;
+    if (petunjukIos) petunjukIos.hidden = true;
+  }
+  window.__bilShowInstall = function(){
+    if (standalone || ditutup || !window.__bilInstallPrompt || !kotak) return;
+    if (petunjukIos) petunjukIos.hidden = true;
+    kotak.hidden = false;
+  };
+  document.querySelectorAll("[data-pwa-close]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      ditutup = true;
+      sembunyikan();
+    });
+  });
+  if (tombol) tombol.addEventListener("click", function(){
+    var tawaran = window.__bilInstallPrompt;
+    if (!tawaran) { sembunyikan(); return; }
+    window.__bilInstallPrompt = null;
+    sembunyikan();
+    try {
+      /* Metode tawaran install Chrome, bukan dialog browser. */
+      var tampilkanTawaran = tawaran.prompt.bind(tawaran);
+      var hasil = tampilkanTawaran();
+      if (hasil && hasil.catch) hasil.catch(function(){});
+      if (tawaran.userChoice && tawaran.userChoice.catch)
+        tawaran.userChoice.catch(function(){});
+    } catch (e) { /* tawaran sudah kedaluwarsa; Chrome akan menawarkan lagi nanti */ }
+  });
+  window.addEventListener("appinstalled", function(){
+    standalone = true;
+    window.__bilInstallPrompt = null;
+    sembunyikan();
+  });
+
+  if (standalone) {
+    sembunyikan();
+  } else if (window.__bilInstallPrompt) {
+    window.__bilShowInstall();
+  } else {
+    /* iOS Safari tidak punya beforeinstallprompt, jadi petunjuknya manual.
+       Browser iOS lain (Chrome/Firefox/dll) tidak bisa Add to Home Screen
+       dengan cara yang sama, jadi tidak dikasih petunjuk yang salah. */
+    var ua = window.navigator.userAgent || "";
+    var ios = /iPhone|iPad|iPod/i.test(ua) ||
+      (window.navigator.platform === "MacIntel" && window.navigator.maxTouchPoints > 1);
+    var safari = /Safari/i.test(ua) &&
+      !/CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|YaBrowser/i.test(ua);
+    if (ios && safari && petunjukIos) petunjukIos.hidden = false;
+  }
+
+  if (!("serviceWorker" in window.navigator)) return;
+  var punyaController = !!window.navigator.serviceWorker.controller;
+  var sudahReload = false;
+  function reloadSekali(){
+    if (sudahReload) return;
+    sudahReload = true;
+    window.location.reload();
+  }
+  /* Service worker baru mengambil alih: muat ulang sekali supaya halaman
+     yang tampil pasti versi terbaru, bukan campuran lama-baru. Pada
+     kunjungan pertama tidak ada controller lama, jadi tidak reload. */
+  window.navigator.serviceWorker.addEventListener("controllerchange", function(){
+    if (punyaController) reloadSekali();
+  });
+  /* index.html di server berubah walau sw.js sama: cache sudah diperbarui
+     di belakang layar oleh service worker, tinggal muat ulang sekali. */
+  window.navigator.serviceWorker.addEventListener("message", function(e){
+    if (e.data && e.data.type === "BIL_PWA_UPDATED") reloadSekali();
+  });
+  function daftar(){
+    window.navigator.serviceWorker.register("sw.js").then(function(reg){
+      if (reg && reg.update) reg.update().catch(function(){});
+    }).catch(function(){ /* file pendamping belum ada: web tetap jalan biasa */ });
+  }
+  if (document.readyState === "complete") daftar();
+  else window.addEventListener("load", daftar);
 })();
 </script>
 </body>
