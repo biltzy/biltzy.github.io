@@ -28,12 +28,12 @@
     if (window.__bilShowInstall) window.__bilShowInstall();
   });
 </script>
-<meta name="description" content="111 patch game Bahasa Indonesia buatan Bil (Biltzy) untuk PSP, NDS, GBA, GB, GBC, PS1, PS2, dan Android. Semua gratis — cari gamenya, download patch-nya, main pakai Bahasa Indonesia." />
+<meta name="description" content="112 patch game Bahasa Indonesia buatan Bil (Biltzy) untuk PSP, NDS, GBA, GB, GBC, PS1, PS2, dan Android. Semua gratis — cari gamenya, download patch-nya, main pakai Bahasa Indonesia." />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="id_ID" />
 <meta property="og:site_name" content="Bil" />
 <meta property="og:title" content="Patch Game Bahasa Indonesia — Bil" />
-<meta property="og:description" content="111 patch game Bahasa Indonesia buatan Bil (Biltzy) untuk PSP, NDS, GBA, GB, GBC, PS1, PS2, dan Android. Semua gratis." />
+<meta property="og:description" content="112 patch game Bahasa Indonesia buatan Bil (Biltzy) untuk PSP, NDS, GBA, GB, GBC, PS1, PS2, dan Android. Semua gratis." />
 <meta property="og:image" content="assets/karakter.webp" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f81708'/%3E%3Cpolygon points='32,6 39,24 58,24 43,36 48,56 32,44 16,56 21,36 6,24 25,24' fill='%230b0b0d'/%3E%3C/svg%3E" />
@@ -1018,7 +1018,7 @@
   </div>
 
   <div class="count-box">
-    <div class="big"><span id="gameCount">111 GAME</span><span class="star"> ★</span></div>
+    <div class="big"><span id="gameCount">112 GAME</span><span class="star"> ★</span></div>
     <div class="small">Sudah diterjemahkan</div>
   </div>
 
@@ -1512,10 +1512,10 @@
 
   /* ---------- Daftar patch asli Bil ----------
      Kolom keempat ID file Google Drive bila link-nya sudah ada;
-     yang kosong tampil "Link menyusul", bukan link karangan. */
-  /* 111 patch Bil: PSP, NDS, GBA, GB, GBC, PS1, PS2, dan Android. Kolom: nama, platform,
+     yang kosong tampil tombol nonaktif "PATCH MENYUSUL", bukan link karangan. */
+  /* 112 patch Bil: PSP, NDS, GBA, GB, GBC, PS1, PS2, dan Android. Kolom: nama, platform,
      versi (atau "Patch ID" bila versinya tidak dicatat), link patch persis
-     (kosong = Link menyusul), slug gambar cover lokal, kode cover tipografi
+     (kosong = PATCH MENYUSUL), slug gambar cover lokal, kode cover tipografi
      cadangan kalau gambarnya kosong, badge opsional di kolom ketujuh, dan
      badgeAt di kolom kedelapan. "new" = game baru, stiker NEW kuning;
      "update" = patch baru di-update, stiker UPDATE cyan. badgeAt wajib
@@ -1529,6 +1529,7 @@
      ikut urutan data, jadi game NEW terbaru ditaruh sebelum NEW yang lebih
      lama. */
   var GAMES = [
+    ["Falling Undercover","ANDROID","Patch menyusul","","falling-undercover","FALLING","new","2026-12-22T13:59+08:00"],
     ["ASH: Archaic Sealed Heat","NDS","v1.0.2","https://pixeldrain.com/u/RBcMkUtw","ash-archaic-sealed-heat","","update","2026-12-21T22:48+08:00"],
     ["Pokémon Ruby","GBA","v1.0.1","https://pixeldrain.com/u/qBJyLgTh","pokemon-ruby","","update","2026-12-21T22:07+08:00"],
     ["Pokémon Sapphire","GBA","v1.0.1","https://pixeldrain.com/u/582CcE3h","pokemon-sapphire","","update","2026-12-21T22:07+08:00"],
@@ -1649,6 +1650,7 @@
      gambarnya tidak ikut, dan di GitHub Pages (repo cuma index.html)
      semua cover 404. Game baru wajib ditambah juga di peta ini. */
   var COVERS = {
+    "falling-undercover":"assets/games/falling-undercover.webp",
     "conception":"assets/games/conception.webp",
     "phoenix-wright-ace-attorney-undub":"assets/games/phoenix-wright-ace-attorney-undub.webp",
     "phoenix-wright-justice-for-all-undub":"assets/games/phoenix-wright-justice-for-all-undub.webp",
@@ -1735,6 +1737,7 @@
   /* Basis hanya untuk patch yang versinya tercatat pasti. Game lain
      sengaja tidak ditebak basisnya. */
   var BASIS = {
+    "falling-undercover":"Patch Android menyusul, sediakan game aslinya sendiri",
     "conception":"ISO PSP Jepang bersih (NPJH50583), DATA INSTALL No",
     "phoenix-wright-ace-attorney-undub":"ROM NDS Undub USA bersih",
     "phoenix-wright-justice-for-all-undub":"ROM NDS Undub USA bersih",
@@ -1899,7 +1902,7 @@
     var n = (i+1 < 10 ? "0" : "") + (i+1);
     var btn = g[3]
       ? '<a href="' + g[3] + '" target="_blank" rel="noopener noreferrer" aria-label="Download Patch ' + g[0] + '">Download Patch</a>'
-      : '<button type="button" disabled>Link menyusul</button>';
+      : '<button type="button" disabled aria-disabled="true">PATCH MENYUSUL</button>';
     var badge = typeof row.badge === "string" ? row.badge : badgeOf(g);
     var badgeHTML = badge
       ? '<span class="patch-badge badge-' + badge + '">' + BADGES[badge] + '</span>'
