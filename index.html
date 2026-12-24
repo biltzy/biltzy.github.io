@@ -724,6 +724,12 @@
   }
   .game-meta{font-size:.94rem; font-weight:700; color:#c9c9d1; letter-spacing:.04em}
   .game-meta b{color:#ff7a6e}
+  /* Sinopsis singkat, teks polos di bawah meta supaya beda dari kotak
+     Basis dan kartu tetap ringan. Baru diisi untuk sebagian game. */
+  .game-desc{
+    margin:0; font-size:.9rem; font-weight:500; line-height:1.45;
+    color:#d7d7df; overflow-wrap:break-word;
+  }
   .game-basis{
     font-size:.84rem; font-weight:600; line-height:1.35; color:#e8e8ee;
     background:#1d1d24; padding:.45rem .55rem; overflow-wrap:break-word;
@@ -925,6 +931,7 @@
     .game-body{padding:.7rem .7rem .8rem}
     .game-card h3{font-size:1.32rem}
     .game-meta{font-size:.86rem}
+    .game-desc{font-size:.86rem}
     .dl-btn button,.dl-btn a{font-size:1rem; min-height:48px}
     .sec-inner{padding-top:3dvh}
     .form-panel{padding:1.15rem 1.05rem 1.3rem}
@@ -1890,6 +1897,19 @@
     return BASIS[g[4]] || (g[1] === "ANDROID" ? "APK Indonesia, langsung install" : "");
   }
 
+  /* Sinopsis singkat per game, tampil langsung di kartu di bawah meta.
+     Baru tes di 4 game terbaru; game tanpa entri di sini kartunya tetap
+     seperti semula. Tambah game lain cukup tambah satu baris per slug. */
+  var DESKRIPSI = {
+    "kurohyou-2":"Kiryu Kazuma muda berjuang di Osaka, dari petarung jalanan jadi legenda.",
+    "queens-blade-spiral-chaos":"Para ratu petarung bertarung di turnamen Queen's Blade, strategi ala Super Robot Wars.",
+    "inazuma-eleven-2-blizzard":"Tim Raimon lawan alien yang menyerbu Jepang, sepak bola RPG.",
+    "mario-luigi-partners-in-time":"Mario-Luigi dewasa + versi bayi lawan Shroob yang menyerbu Kerajaan Jamur."
+  };
+  function descOf(g){
+    return DESKRIPSI[g[4]] || "";
+  }
+
   var COVER_TILTS = [-6, 4, -3, 5, -5, 3];
   var PLATFORMS = ["SEMUA","PSP","NDS","3DS","GBA","GB","GBC","PS1","PS2","ANDROID"];
   var activePlatform = "SEMUA";
@@ -1937,7 +1957,7 @@
     }).filter(function(row){
       if (activePlatform !== "SEMUA" && row.g[1] !== activePlatform) return false;
       if (badgeQuery) return row.badge === badgeQuery;
-      var hay = normText(row.g[0] + " " + row.g[1] + " " + row.g[2] + " " + basisOf(row.g) + " patch " + row.badge);
+      var hay = normText(row.g[0] + " " + row.g[1] + " " + row.g[2] + " " + basisOf(row.g) + " " + descOf(row.g) + " patch " + row.badge);
       return words.every(function(w){ return hay.indexOf(w) !== -1; });
     });
     /* Di daftar SEMUA, game ber-stiker aktif naik ke depan (NEW lalu UPDATE),
@@ -1995,6 +2015,7 @@
           (badge ? '<span class="sr-only"> — ' +
             (badge === "new" ? "game baru" : "patch baru di-update") + '</span>' : '') +
         '</div>' +
+        (descOf(g) ? '<p class="game-desc">' + descOf(g) + '</p>' : '') +
         (basisOf(g) ? '<div class="game-basis"><b>Basis:</b> ' + basisOf(g) + '</div>' : '') +
         '<div class="dl-btn">' + btn + '</div>' +
       '</div>' +
