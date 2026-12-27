@@ -844,9 +844,10 @@
      belah ketupat merah di kanan. Isi panel kartu putih lurus
      supaya teksnya tetap enak dibaca. --- */
   .detail-menu{
-    max-width:1040px; margin:1.5rem auto 0;
+    max-width:1040px; width:100%; margin:1.5rem auto 0;
     display:flex; flex-direction:column; gap:1.15rem;
   }
+  .detail-menu > *{width:100%; min-width:0}
   .dm-item{animation:dm-in .45s cubic-bezier(.16,.9,.24,1) both}
   @keyframes dm-in{
     from{transform:translate3d(-36px,16px,0); opacity:0}
@@ -875,7 +876,9 @@
   .dm-download-title{
     display:block; font-family:"Bil Menu","Barlow Condensed",sans-serif; font-weight:400;
     font-size:clamp(2rem,7.4vw,4.1rem); line-height:1; letter-spacing:0;
-    text-shadow:.035em .04em 0 rgba(11,11,13,.45); white-space:nowrap;
+    text-shadow:.035em .04em 0 rgba(11,11,13,.45);
+    /* DOWNLOAD selalu satu kata utuh, tidak pernah patah DOW/NLOA/D. */
+    white-space:nowrap; word-break:keep-all; overflow-wrap:normal;
   }
   .dm-download.disabled .dm-download-title{
     font-family:"Barlow Condensed",sans-serif; font-weight:800; font-style:italic;
@@ -981,7 +984,9 @@
     .detail-menu{margin-top:1.2rem; gap:1rem}
     .dm-download{min-height:88px; padding:.85rem 1.25rem .9rem; gap:.8rem}
     .dm-star{font-size:2.4rem}
-    .dm-download-title{font-size:clamp(1.8rem,8.8vw,2.6rem)}
+    /* Di HP 360px DOWNLOAD utuh selebar panel: font cukup kecil
+       supaya 8 huruf Bil Menu + bintang + panah muat satu baris. */
+    .dm-download-title{font-size:clamp(1.6rem,7.8vw,2.6rem)}
     .dm-download.disabled .dm-download-title{font-size:clamp(2rem,9.5vw,2.8rem)}
     .dm-download-sub{font-size:.95rem}
     .dm-download-arrows{font-size:1.7rem}
@@ -991,6 +996,13 @@
     .dm-diamond{width:44px; height:44px}
     .dm-diamond span{font-size:1.55rem}
     .dm-body{padding:1.05rem 1.1rem 1.2rem}
+  }
+  @media (max-width:380px){
+    .dm-download{padding:.8rem 1rem .85rem; gap:.6rem}
+    .dm-star{font-size:2rem}
+    .dm-download-arrows{font-size:1.4rem}
+    .dm-card-head{padding:.75rem 1rem .8rem 1.1rem}
+    .dm-diamond{width:40px; height:40px}
   }
   @media (prefers-reduced-motion:reduce){
     .detail-hero,.detail-cover,.detail-title,.detail-star,.dm-item,.dm-body{animation:none}
@@ -3846,7 +3858,10 @@
     if (e.data && e.data.type === "BIL_PWA_UPDATED") reloadSekali();
   });
   function daftar(){
-    window.navigator.serviceWorker.register("sw.js").then(function(reg){
+    /* ?v=3 cache-bust: URL script beda dari yang tersimpan di cache
+       HTTP HP, jadi sw.js v3 pasti terambil segar dan cache versi
+       lama (detail percobaan) dibuang, bukan dicampur. */
+    window.navigator.serviceWorker.register("sw.js?v=3").then(function(reg){
       if (reg && reg.update) reg.update().catch(function(){});
     }).catch(function(){ /* file pendamping belum ada: web tetap jalan biasa */ });
   }

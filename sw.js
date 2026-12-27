@@ -17,7 +17,11 @@
  */
 "use strict";
 
-var CACHE_VERSION = "bil-patch-v2";
+/* v3 (2026-12-27): detail dibalikin normal (satu DOWNLOAD utuh,
+ * DESKRIPSI, BASIS GAME). Naik versi memaksa cache lama (desain
+ * detail percobaan) dibuang seluruhnya saat activate, jadi HP
+ * pengunjung tidak lagi menampilkan campuran versi lama/baru. */
+var CACHE_VERSION = "bil-patch-v3";
 var CACHE_NAME = CACHE_VERSION + "-static";
 var INDEX_URL = new URL("./index.html", self.location.href).href;
 var CORE = [
