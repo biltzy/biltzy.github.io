@@ -440,9 +440,9 @@
     position:fixed; z-index:60;
     top:calc(.45rem + env(safe-area-inset-top, 0px));
     right:max(.55rem, env(safe-area-inset-right, 0px));
-    width:88px; padding:0; background:none; border:0;
+    width:46px; padding:0; background:none; border:0;
     transform:rotate(-2deg);
-    filter:drop-shadow(4px 5px 0 rgba(11,11,13,.45));
+    filter:drop-shadow(2px 3px 0 rgba(11,11,13,.45));
     transition:transform .16s cubic-bezier(.18,1.5,.35,1), filter .14s linear;
     -webkit-tap-highlight-color:transparent;
   }
@@ -451,17 +451,17 @@
     position:absolute; left:56%; top:68%;
     transform:translate(-50%,-50%) rotate(-2deg);
     font-family:"Bil Menu","Barlow Condensed",sans-serif; font-weight:400;
-    font-size:1.7rem; letter-spacing:.04em; line-height:1; white-space:nowrap;
-    color:#ffffff; text-shadow:3px 3px 0 var(--red);
+    font-size:1rem; letter-spacing:.02em; line-height:1; white-space:nowrap;
+    color:#ffffff; text-shadow:2px 2px 0 var(--red);
     pointer-events:none;
   }
   .bgm-btn:hover{transform:rotate(-2deg) scale(1.06)}
   .bgm-btn:active{transform:rotate(-2deg) scale(.93)}
   .bgm-btn.is-muted img{filter:grayscale(1) brightness(.75)}
-  .bgm-btn.is-muted .bgm-state{color:#ff9d92; text-shadow:3px 3px 0 rgba(0,0,0,.85)}
+  .bgm-btn.is-muted .bgm-state{color:#ff9d92; text-shadow:2px 2px 0 rgba(0,0,0,.85)}
   @media (max-width:480px){
-    .bgm-btn{width:76px}
-    .bgm-btn .bgm-state{font-size:1.45rem}
+    .bgm-btn{width:42px}
+    .bgm-btn .bgm-state{font-size:.9rem}
   }
   @media (prefers-reduced-motion:reduce){
     .bgm-btn{transition:none}
