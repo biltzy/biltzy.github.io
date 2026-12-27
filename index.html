@@ -750,9 +750,11 @@
   .games-empty .big-btn{background:var(--red-dark); font-size:1.15rem; min-height:52px}
 
   /* ============ DETAIL GAME — khas Bil, Persona 5 ============
-     Hero pecahan merah: cover besar miring, judul raksasa menimpa,
-     bintang & shard beterbangan, tombol DOWNLOAD merah besar, lalu
-     kartu robek putih-merah DESKRIPSI / SINOPSIS / BASIS GAME. */
+     Hero HITAM: cover besar miring, judul raksasa menimpa, bintang &
+     shard beterbangan. Di bawahnya DOWNLOAD merah terang berbingkai
+     putih, panel DESKRIPSI putih teks hitam, panel BASIS GAME hitam
+     teks putih aksen merah — tiap blok beda warna, tidak menyatu
+     dengan latar merah halaman. */
   .game-card{cursor:pointer}
   .game-card:focus-visible{outline:3px solid #ffffff; outline-offset:3px}
   #gameDetail{margin-top:.4rem}
@@ -767,11 +769,11 @@
   }
   .detail-back:active{transform:rotate(-2deg) scale(.95)}
 
-  /* --- Hero pecahan merah --- */
+  /* --- Hero hitam --- */
   .detail-hero{
     position:relative; margin-top:1.6rem; color:#ffffff;
-    background:var(--red-dark);
-    background-image:radial-gradient(circle, rgba(11,11,13,.28) 1.7px, transparent 2.3px);
+    background:var(--ink);
+    background-image:radial-gradient(circle, rgba(248,23,8,.4) 1.7px, transparent 2.3px);
     background-size:17px 17px;
     clip-path:polygon(0 2.2%,4% 0,97% 1.2%,100% 0,99.2% 96%,100% 100%,3% 98.6%,0 100%,.8% 55%);
     padding:2rem 1.4rem 2.3rem;
@@ -781,7 +783,7 @@
     from{transform:translate3d(-56px,14px,0) rotate(-1.4deg); opacity:0}
     to{transform:none; opacity:1}
   }
-  .detail-shard{position:absolute; background:var(--ink); pointer-events:none}
+  .detail-shard{position:absolute; background:var(--red); pointer-events:none}
   .detail-shard.s1{width:46%; height:26px; top:14px; right:-30px; transform:rotate(-7deg)}
   .detail-shard.s2{width:30%; height:14px; bottom:26px; left:-24px; transform:rotate(-5deg); background:#ffffff}
   .detail-shard.s3{width:120px; height:10px; top:46%; right:-34px; transform:rotate(38deg)}
@@ -790,7 +792,7 @@
     font-family:"Barlow Condensed",sans-serif; font-weight:800;
     animation:detail-star-spin 7s linear infinite;
   }
-  .detail-star.st1{font-size:5.2rem; top:-14px; right:6%; color:var(--ink); opacity:.9}
+  .detail-star.st1{font-size:5.2rem; top:-14px; right:6%; color:var(--red); opacity:.95}
   .detail-star.st2{font-size:2.6rem; bottom:12%; right:16%}
   .detail-star.st3{font-size:1.7rem; top:38%; left:2.5%}
   @keyframes detail-star-spin{to{transform:rotate(360deg)}}
@@ -800,7 +802,7 @@
   .detail-cover{
     flex:none; width:min(252px,44vw); aspect-ratio:1/1.06; position:relative; z-index:2;
     background:#15151a; border:5px solid #ffffff;
-    box-shadow:12px 12px 0 var(--ink);
+    box-shadow:12px 12px 0 var(--red);
     animation:detail-cover-in .55s cubic-bezier(.18,1.4,.35,1) .06s both;
   }
   @keyframes detail-cover-in{
@@ -819,13 +821,13 @@
     font-size:1.05rem; letter-spacing:.08em; line-height:1; padding:.38rem .85rem .42rem;
     clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%);
   }
-  .detail-chip.plat{background:var(--ink); color:#ffffff; transform:rotate(-1.5deg)}
+  .detail-chip.plat{background:#ffffff; color:#0b0b0d; transform:rotate(-1.5deg)}
   .detail-chip.genre{background:#ffd500; color:#0b0b0d; transform:rotate(1.6deg)}
-  .detail-chip.ver{background:#ffffff; color:var(--red-dark); transform:rotate(-1deg)}
+  .detail-chip.ver{background:var(--red); color:#ffffff; transform:rotate(-1deg)}
   .detail-title{
     margin:.7rem 0 0 -1.2rem; font-family:"Barlow Condensed",sans-serif; font-weight:800;
     font-style:italic; font-size:clamp(2.9rem,9.5vw,5.6rem); line-height:.9;
-    color:#ffffff; text-shadow:.05em .055em 0 var(--ink);
+    color:#ffffff; text-shadow:.05em .055em 0 var(--red);
     overflow-wrap:break-word; transform:rotate(-2deg); transform-origin:left center;
     animation:detail-title-in .5s cubic-bezier(.16,.9,.24,1) .14s both;
   }
@@ -838,7 +840,7 @@
     font-weight:700; font-size:1.02rem; padding:.4rem 1.15rem .45rem .9rem;
     clip-path:polygon(0 0,100% 12%,calc(100% - 12px) 100%,0 88%);
     transform:rotate(-1.2deg); box-shadow:none;
-    filter:drop-shadow(5px 5px 0 rgba(11,11,13,.8));
+    filter:drop-shadow(5px 5px 0 var(--red));
   }
   .detail-by b{color:var(--red-dark)}
 
@@ -849,7 +851,11 @@
     background:var(--red); color:#ffffff; text-decoration:none; border:0; width:calc(100% - .4rem);
     text-align:left; cursor:pointer;
     clip-path:polygon(26px 0,100% 6%,calc(100% - 26px) 100%,0 94%);
-    filter:drop-shadow(9px 9px 0 var(--ink));
+    /* Bingkai putih mengikuti bentuk miringnya (border biasa kepotong
+       clip-path), lalu bayangan hitam keras di belakangnya. */
+    filter:drop-shadow(0 -5px 0 #ffffff) drop-shadow(0 5px 0 #ffffff)
+      drop-shadow(-5px 0 0 #ffffff) drop-shadow(5px 0 0 #ffffff)
+      drop-shadow(11px 11px 0 var(--ink));
     transform:rotate(-1deg);
     transition:transform .18s cubic-bezier(.18,1.5,.35,1), background-color .14s linear;
     animation:detail-dl-in .5s cubic-bezier(.18,1.4,.35,1) .2s both;
@@ -884,7 +890,7 @@
   .detail-download.disabled .dl-sub{color:#9a9aa6}
   .detail-download.disabled .dl-star,.detail-download.disabled .dl-title{color:#b3b3be}
 
-  /* --- Kartu robek putih-merah --- */
+  /* --- Panel DESKRIPSI putih & BASIS GAME hitam --- */
   .detail-cards{margin-top:1.9rem; display:flex; flex-direction:column; gap:1.35rem}
   .detail-torn{
     background:#ffffff; color:#141419;
@@ -900,12 +906,11 @@
   }
   .detail-torn-head{
     display:flex; align-items:center; gap:1rem; width:100%; text-align:left;
-    background:var(--red-dark); color:#ffffff; border:0; cursor:pointer;
+    background:#ffffff; color:#0b0b0d; border:0; cursor:pointer;
     padding:.85rem 1.35rem .9rem 1.5rem; min-height:70px;
     clip-path:polygon(0 0,100% 4%,99.6% 92%,0 100%);
     transition:background-color .14s linear;
   }
-  .detail-torn-head:hover,.detail-torn-head:focus-visible{background:var(--red)}
   .detail-torn-head .dt-text{min-width:0; flex:1}
   .detail-torn-head .dt-title{
     display:block; font-family:"Barlow Condensed",sans-serif; font-weight:800;
@@ -934,10 +939,30 @@
   }
   .detail-fact b{display:block; margin-top:.1rem; font-size:1rem; color:#141419; overflow-wrap:break-word}
   .detail-basis-text{font-size:1.22rem !important; font-weight:800 !important; color:#0b0b0d !important}
+  /* DESKRIPSI: putih penuh, teks hitam, aksen merah cuma di sub + tanda + */
+  .detail-torn-deskripsi{background:#ffffff; color:#141419}
+  .detail-torn-deskripsi .detail-torn-head{background:#ffffff; color:#0b0b0d; border-bottom:5px solid var(--red)}
+  .detail-torn-deskripsi .detail-torn-head:hover,
+  .detail-torn-deskripsi .detail-torn-head:focus-visible{background:#ffe9e7}
+  .detail-torn-deskripsi .dt-title{text-shadow:.04em .04em 0 rgba(248,23,8,.35)}
+  .detail-torn-deskripsi .dt-sub{color:var(--red-dark)}
+  .detail-torn-deskripsi .dt-mark{background:var(--red); color:#ffffff}
+  .detail-torn-deskripsi .detail-torn-head[aria-expanded="true"] .dt-mark{background:var(--ink); color:#ffffff}
+  /* BASIS GAME: hitam penuh, teks putih, aksen merah di garis + tanda + */
+  .detail-torn-basis{background:var(--ink); color:#ffffff}
+  .detail-torn-basis .detail-torn-head{background:var(--ink); color:#ffffff; border-bottom:5px solid var(--red)}
+  .detail-torn-basis .detail-torn-head:hover,
+  .detail-torn-basis .detail-torn-head:focus-visible{background:#23232b}
+  .detail-torn-basis .dt-title{text-shadow:.04em .04em 0 var(--red)}
+  .detail-torn-basis .dt-sub{color:#ff8a7d}
+  .detail-torn-basis .dt-mark{background:var(--red); color:#ffffff}
+  .detail-torn-basis .detail-torn-head[aria-expanded="true"] .dt-mark{background:#ffffff; color:var(--red-dark)}
+  .detail-torn-basis .detail-torn-body p{color:#f2f2f5}
+  .detail-torn-basis .detail-basis-text{color:#ffffff !important; border-left:6px solid var(--red); padding-left:.8rem}
   @media (max-width:719px){
     .detail-hero{padding:1.5rem 1rem 1.8rem}
     .detail-hero-main{gap:1rem}
-    .detail-cover{width:min(158px,42vw); border-width:4px; box-shadow:8px 8px 0 var(--ink)}
+    .detail-cover{width:min(158px,42vw); border-width:4px; box-shadow:8px 8px 0 var(--red)}
     .detail-title{margin-left:-.5rem; font-size:clamp(2.3rem,11vw,3.4rem)}
     .detail-by{font-size:.93rem}
     .detail-chip{font-size:.95rem}
@@ -1311,7 +1336,7 @@
      <div id="gameListWrap">
       <h2 class="sec-title" style="--tilt:-5deg">GA<span class="b">ME</span></h2>
       <div class="sec-rule" aria-hidden="true"><i></i><b></b></div>
-      <p class="sec-sub">Patch Bahasa Indonesia buatan <strong>Bil</strong>. Ketuk salah satu game buat lihat <strong>Download, Deskripsi, Sinopsis, dan Basis Game</strong>-nya.</p>
+      <p class="sec-sub">Patch Bahasa Indonesia buatan <strong>Bil</strong>. Ketuk salah satu game buat lihat <strong>Download, Deskripsi, dan Basis Game</strong>-nya.</p>
       <div class="game-tools">
         <div class="search-box">
           <label class="sr-only" for="gameSearch">Cari game atau patch</label>
@@ -2116,7 +2141,7 @@
     return BASIS[g[4]] || (g[1] === "ANDROID" ? "APK Indonesia, langsung install" : "");
   }
 
-  /* Sinopsis singkat per game, tampil langsung di kartu di bawah meta.
+  /* Deskripsi singkat per game untuk pencarian, tidak tampil di kartu.
      Baru di game-game terbaru; game tanpa entri di sini kartunya tetap
      seperti semula. Tambah game lain cukup tambah satu baris per slug. */
   var DESKRIPSI = {
@@ -2135,10 +2160,10 @@
     return DESKRIPSI[g[4]] || "";
   }
 
-  /* Genre, deskripsi, dan sinopsis singkat SEMUA game, tampil di halaman
-     detail saat kartunya diketuk. Kolom: genre, deskripsi (tentang
-     gamenya), sinopsis (jalan ceritanya). Game baru wajib ditambah di
-     sini juga, satu baris per slug. */
+  /* Genre dan deskripsi singkat SEMUA game, tampil di halaman detail
+     saat kartunya diketuk. Kolom: genre, deskripsi (tentang gamenya).
+     Kolom ketiga data lama tidak ditampilkan. Game baru wajib ditambah
+     di sini juga, satu baris per slug. */
   var DETAIL_INFO = {
     "phoenix-wright-ace-attorney-undub":["Petualangan / Misteri Pengadilan", "Selidiki TKP, kumpulkan bukti, lalu bongkar kebohongan saksi di persidangan lewat interogasi.", "Phoenix Wright, pengacara pemula, membela klien-kliennya dari tuduhan pembunuhan sambil berhadapan dengan jaksa legendaris Miles Edgeworth."],
     "phoenix-wright-justice-for-all-undub":["Petualangan / Misteri Pengadilan", "Kasus-kasus baru dengan Magatama untuk melihat Psyche-Lock, rahasia yang disembunyikan orang yang kamu ajak bicara.", "Phoenix kembali ke pengadilan melawan Franziska von Karma, sementara Maya Fey terseret ke dalam kasus yang mengancam nyawanya."],
@@ -2325,7 +2350,7 @@
     }).filter(function(row){
       if (activePlatform !== "SEMUA" && row.g[1] !== activePlatform) return false;
       if (badgeQuery) return row.badge === badgeQuery;
-      var hay = normText(row.g[0] + " " + row.g[1] + " " + row.g[2] + " " + basisOf(row.g) + " " + descOf(row.g) + " " + detailOf(row.g).join(" ") + " patch " + row.badge);
+      var hay = normText(row.g[0] + " " + row.g[1] + " " + row.g[2] + " " + basisOf(row.g) + " " + descOf(row.g) + " " + detailOf(row.g).slice(0,2).join(" ") + " patch " + row.badge);
       return words.every(function(w){ return hay.indexOf(w) !== -1; });
     });
     /* Di daftar SEMUA, game ber-stiker aktif naik ke depan (NEW lalu UPDATE),
@@ -2379,7 +2404,7 @@
         '</div>';
     }
     /* Kartu pendek: cover + judul + platform/versi + DOWNLOAD.
-       Deskripsi, sinopsis, dan basis tampil di halaman detail. */
+       Deskripsi dan basis tampil di halaman detail. */
     return '<div class="game-card-shell"><article class="game-card" data-platform="' + g[1] +
       '" data-idx="' + i + '" tabindex="0" aria-label="Lihat detail ' + g[0] + '">' + cover +
       '<div class="game-body">' +
@@ -2574,9 +2599,9 @@
 
   /* ---------- Halaman detail per game ----------
      Ketuk kartu mana pun (selain tombol Download-nya) membuka detail
-     khas Bil: hero pecahan merah cover besar miring + judul raksasa,
-     tombol DOWNLOAD besar, kartu robek DESKRIPSI / SINOPSIS /
-     BASIS GAME. Search dan filter tidak disentuh, jadi kembali ke
+     khas Bil: hero hitam cover besar miring + judul raksasa, tombol
+     DOWNLOAD merah berbingkai putih, panel DESKRIPSI putih dan panel
+     BASIS GAME hitam. Search dan filter tidak disentuh, jadi kembali ke
      daftar persis seperti sebelumnya, termasuk posisi scroll-nya. */
   var gameDetailEl = document.getElementById("gameDetail");
   var gameListWrapEl = document.getElementById("gameListWrap");
@@ -2588,7 +2613,7 @@
       .replace(/>/g,"&gt;").replace(/"/g,"&quot;");
   }
   function detailCardHTML(key, title, sub, panelHTML, delay){
-    return '<section class="detail-torn" style="animation-delay:' + delay + 'ms">' +
+    return '<section class="detail-torn detail-torn-' + key + '" style="animation-delay:' + delay + 'ms">' +
       '<button class="detail-torn-head" type="button"' +
       ' aria-expanded="false" aria-controls="detailPanel-' + key + '" data-detail-toggle="' + key + '">' +
       '<span class="dt-text"><span class="dt-title">' + title + '</span>' +
@@ -2600,7 +2625,7 @@
     var g = GAMES[idx];
     if (!g) return;
     var info = detailOf(g);
-    var genre = info[0], deskripsi = info[1], sinopsis = info[2];
+    var genre = info[0], deskripsi = info[1];
     var badge = badgeOf(g);
     var badgeHTML = badge
       ? '<span class="patch-badge badge-' + badge + '">' + BADGES[badge] + '</span>' : '';
@@ -2657,10 +2682,8 @@
         '<div class="detail-cards">' +
           detailCardHTML("deskripsi", "DESKRIPSI", "Tentang Game Ini",
             '<p>' + escHtml(deskripsi) + '</p>' + factsHTML, 260) +
-          detailCardHTML("sinopsis", "SINOPSIS", "Jalan Cerita",
-            '<p>' + escHtml(sinopsis) + '</p>', 340) +
           detailCardHTML("basis", "BASIS GAME", "Basis yang Dibutuhkan",
-            '<p class="detail-basis-text">' + escHtml(basis) + '</p><p>' + basisNote + '</p>', 420) +
+            '<p class="detail-basis-text">' + escHtml(basis) + '</p><p>' + basisNote + '</p>', 340) +
         '</div>' +
       '</article>';
     if (!detailOpen) detailScrollTop = section ? section.scrollTop : 0;
