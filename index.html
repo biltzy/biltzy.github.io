@@ -758,6 +758,186 @@
   }
   .games-empty p{margin:.6rem 0 1.1rem; font-weight:600; color:#d7d7df; line-height:1.5}
   .games-empty .big-btn{background:var(--red-dark); font-size:1.15rem; min-height:52px}
+
+  /* ============ DETAIL GAME — klik kartu, menu miring ala referensi ============
+     Satu kartu hitam besar: pita PATCH READY, cover + judul, lalu menu
+     miring DOWNLOAD / DESKRIPSI / SINOPSIS / BASIS GAME / SCREENSHOT.
+     Tanpa bar persen: statusnya cukup label PATCH READY. */
+  .game-card{cursor:pointer}
+  .game-card:focus-visible{outline:3px solid #ffffff; outline-offset:3px}
+  .game-detail-hint{
+    margin-top:.15rem; padding:.3rem 0; border:0; background:none; text-align:left;
+    font-family:"Barlow Condensed",sans-serif; font-weight:800;
+    font-style:italic; font-size:.98rem; letter-spacing:.14em; color:#ff7a6e; white-space:nowrap;
+  }
+  .game-detail-hint:hover,.game-detail-hint:focus-visible{color:#ffffff}
+  #gameDetail{margin-top:.4rem}
+  .detail-back{
+    display:inline-flex; align-items:center; gap:.55rem;
+    background:#ffffff; color:#0b0b0d; border:0; min-height:54px;
+    font-family:"Barlow Condensed",sans-serif; font-weight:800; font-style:italic;
+    font-size:1.35rem; letter-spacing:.08em; padding:.5rem 1.7rem .55rem 1.15rem;
+    clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);
+    transform:rotate(-2deg); filter:drop-shadow(6px 6px 0 rgba(11,11,13,.55));
+    transition:transform .2s cubic-bezier(.18,1.5,.35,1);
+  }
+  .detail-back:active{transform:rotate(-2deg) scale(.95)}
+  .detail-card{
+    margin-top:1.5rem; background:var(--ink); color:#ffffff;
+    border:3px solid #ffffff; box-shadow:12px 12px 0 rgba(11,11,13,.45);
+    padding:1.15rem 1.15rem 1.35rem; position:relative; overflow:hidden; overflow:clip;
+    background-image:radial-gradient(circle, rgba(248,23,8,.20) 1.6px, transparent 2.1px);
+    background-size:18px 18px;
+    animation:detail-in .42s cubic-bezier(.16,.9,.24,1) both;
+  }
+  @keyframes detail-in{
+    from{transform:translate3d(46px,18px,0) skewX(-3deg); opacity:0}
+    to{transform:none; opacity:1}
+  }
+  .detail-ribbon{
+    display:flex; align-items:center; flex-wrap:wrap; gap:.6rem .8rem;
+    border-bottom:4px solid var(--red); padding-bottom:.95rem;
+  }
+  .detail-ready{
+    background:var(--red-dark); color:#ffffff;
+    font-family:"Barlow Condensed",sans-serif; font-weight:800; font-style:italic;
+    font-size:1.28rem; line-height:1; letter-spacing:.06em; white-space:nowrap;
+    padding:.42rem 1.15rem .46rem 1rem;
+    clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);
+    transform:rotate(-1.2deg);
+  }
+  .detail-genre-chip{
+    margin-left:auto; background:#ffd500; color:#0b0b0d;
+    font-family:"Barlow Condensed",sans-serif; font-weight:800; font-style:italic;
+    font-size:1.08rem; line-height:1.05; letter-spacing:.05em; text-align:center;
+    padding:.4rem .95rem .44rem; border:2px solid #0b0b0d;
+    box-shadow:3px 3px 0 rgba(255,255,255,.85);
+    transform:rotate(2deg) skewX(-8deg);
+  }
+  .detail-head{
+    display:flex; gap:1.25rem; align-items:flex-start; margin-top:1.15rem;
+    border-bottom:2px dashed #4a4a55; padding-bottom:1.2rem;
+  }
+  .detail-cover{
+    flex:none; width:min(190px,38vw); aspect-ratio:1/1.06; position:relative;
+    background:#15151a; border:3px solid #ffffff;
+    box-shadow:7px 7px 0 var(--red-dark); transform:rotate(-2deg);
+  }
+  .detail-cover img{
+    position:absolute; inset:0; width:100%; height:100%;
+    object-fit:contain; padding:.45rem; display:block;
+  }
+  .detail-cover .patch-badge{top:.5rem; right:.4rem}
+  .detail-head-text{min-width:0; flex:1}
+  .detail-meta{
+    font-family:"Barlow Condensed",sans-serif; font-weight:800; font-style:italic;
+    font-size:1.12rem; letter-spacing:.1em; color:#ff7a6e; line-height:1.25;
+  }
+  .detail-title{
+    margin:.35rem 0 0; font-family:"Barlow Condensed",sans-serif; font-weight:800;
+    font-style:italic; font-size:clamp(2.1rem,7.5vw,3.9rem); line-height:.95;
+    color:#ffffff; text-shadow:.045em .05em 0 var(--red-dark);
+    overflow-wrap:break-word; transform:rotate(-1deg); transform-origin:left center;
+  }
+  .detail-by{margin:.8rem 0 0; font-weight:600; font-size:1.02rem; color:#d7d7df}
+  .detail-by b{color:#ffffff}
+  .detail-ver{
+    display:inline-block; margin-top:.65rem; background:#ffffff; color:#0b0b0d;
+    font-family:"Barlow Condensed",sans-serif; font-weight:800; font-style:italic;
+    font-size:1.15rem; letter-spacing:.08em; padding:.22rem .8rem .26rem;
+    clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);
+  }
+  .detail-command{
+    display:flex; align-items:baseline; justify-content:space-between; gap:1rem;
+    margin-top:1.25rem;
+  }
+  .detail-command h3{
+    margin:0; font-family:"Barlow Condensed",sans-serif; font-weight:800;
+    font-style:italic; font-size:1.55rem; letter-spacing:.1em; color:#c9c9d1;
+  }
+  .detail-command span{
+    font-family:"Barlow Condensed",sans-serif; font-weight:800; font-style:italic;
+    font-size:1.55rem; letter-spacing:.06em; color:#ffd500; white-space:nowrap;
+  }
+  .detail-menu{margin-top:.85rem; display:flex; flex-direction:column; gap:.7rem}
+  .detail-item{
+    display:flex; align-items:center; gap:1rem; width:100%; text-align:left;
+    background:#15151a; color:#ffffff; border:2px solid #4a4a55; min-height:72px;
+    padding:.7rem 1.3rem .75rem 1.6rem; text-decoration:none;
+    clip-path:polygon(18px 0,100% 0,calc(100% - 18px) 100%,0 100%);
+    transition:background-color .14s linear, border-color .14s linear, transform .18s cubic-bezier(.18,1.5,.35,1);
+    animation:detail-item-in .38s cubic-bezier(.16,.9,.24,1) both;
+  }
+  @keyframes detail-item-in{
+    from{transform:translateX(42px) skewX(-4deg); opacity:0}
+    to{transform:none; opacity:1}
+  }
+  .detail-item .di-text{min-width:0; flex:1}
+  .detail-item .di-title{
+    display:block; font-family:"Barlow Condensed",sans-serif; font-weight:800;
+    font-style:italic; font-size:1.85rem; line-height:1; letter-spacing:.05em;
+  }
+  .detail-item .di-sub{display:block; margin-top:.18rem; font-weight:600; font-size:.98rem; color:#c9c9d1}
+  .detail-key{
+    flex:none; background:#ffffff; color:#0b0b0d; min-width:44px; text-align:center;
+    font-family:"Barlow Condensed",sans-serif; font-weight:800; font-size:1.15rem;
+    line-height:1; padding:.42rem .5rem .46rem; border:2px solid #0b0b0d;
+  }
+  a.detail-item.download{background:var(--red-dark); border-color:#ffffff}
+  a.detail-item.download .di-sub{color:#ffd9d4}
+  .detail-item:hover,.detail-item:focus-visible{border-color:#ffffff}
+  button.detail-item[aria-expanded="true"]{background:var(--red-dark); border-color:#ffffff}
+  button.detail-item[aria-expanded="true"] .di-sub{color:#ffd9d4}
+  .detail-item:active{transform:scale(.98)}
+  .detail-item.disabled{background:#2a2a31; color:#b3b3be; cursor:not-allowed}
+  .detail-panel{
+    background:#1d1d24; border:2px solid #4a4a55; border-top:5px solid var(--red);
+    padding:1.05rem 1.2rem 1.15rem; margin:0 .4rem;
+    animation:detail-panel-in .3s cubic-bezier(.16,.9,.24,1) both;
+  }
+  @keyframes detail-panel-in{
+    from{transform:translateY(-10px); opacity:0}
+    to{transform:none; opacity:1}
+  }
+  .detail-panel p{margin:0; font-size:1.06rem; font-weight:500; line-height:1.6; color:#f0f0f4}
+  .detail-panel p + p{margin-top:.7rem}
+  .detail-facts{
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; margin-top:1rem;
+  }
+  .detail-fact{background:#15151a; padding:.55rem .75rem; min-width:0}
+  .detail-fact span{
+    display:block; font-family:"Barlow Condensed",sans-serif; font-weight:800;
+    font-style:italic; font-size:.92rem; letter-spacing:.14em; color:#ff7a6e;
+  }
+  .detail-fact b{display:block; margin-top:.1rem; font-size:1rem; overflow-wrap:break-word}
+  .detail-basis-text{font-size:1.18rem !important; font-weight:700 !important}
+  .detail-shot{margin:0; text-align:center}
+  .detail-shot img{
+    display:block; margin:0 auto; width:min(420px,100%); height:auto;
+    border:3px solid #ffffff; box-shadow:8px 8px 0 var(--red-dark);
+    background:#15151a; padding:.5rem;
+  }
+  .detail-shot figcaption{
+    margin-top:.8rem; font-family:"Barlow Condensed",sans-serif; font-weight:800;
+    font-style:italic; font-size:1.15rem; letter-spacing:.08em; color:#c9c9d1;
+  }
+  @media (max-width:719px){
+    .detail-card{padding:.95rem .85rem 1.1rem; box-shadow:8px 8px 0 rgba(11,11,13,.45)}
+    .detail-head{gap:.9rem}
+    .detail-cover{width:min(128px,36vw)}
+    .detail-meta{font-size:.98rem}
+    .detail-by{font-size:.95rem}
+    .detail-item{min-height:66px; padding:.6rem 1rem .65rem 1.3rem}
+    .detail-item .di-title{font-size:1.55rem}
+    .detail-item .di-sub{font-size:.92rem}
+    .detail-ready{font-size:1.08rem}
+    .detail-genre-chip{font-size:.95rem}
+    .detail-panel{margin:0 .15rem; padding:.9rem .95rem 1rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .detail-card,.detail-item,.detail-panel{animation:none}
+  }
+
   @media (max-width:980px){
     .games{grid-template-columns:repeat(3,minmax(0,1fr))}
     .platform-chips{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -1110,9 +1290,10 @@
 
     <!-- GAME -->
     <div class="pane" data-pane="GAME" hidden>
+     <div id="gameListWrap">
       <h2 class="sec-title" style="--tilt:-5deg">GA<span class="b">ME</span></h2>
       <div class="sec-rule" aria-hidden="true"><i></i><b></b></div>
-      <p class="sec-sub">Patch Bahasa Indonesia buatan <strong>Bil</strong>. Tekan <strong>Download Patch</strong> buat membuka file patch-nya.</p>
+      <p class="sec-sub">Patch Bahasa Indonesia buatan <strong>Bil</strong>. Ketuk salah satu game buat lihat <strong>Download, Deskripsi, Sinopsis, dan Basis Game</strong>-nya.</p>
       <div class="game-tools">
         <div class="search-box">
           <label class="sr-only" for="gameSearch">Cari game atau patch</label>
@@ -1132,6 +1313,8 @@
         <p id="gamesEmptyText">Tidak ada game yang cocok.</p>
         <button class="big-btn" id="resetGameFilter" type="button">LIHAT SEMUA GAME</button>
       </div>
+     </div>
+     <div id="gameDetail" hidden></div>
     </div>
 
     <!-- REQUEST -->
@@ -1924,14 +2107,157 @@
     "katekyoo-hitman-reborn-battle-arena-2":"Sekuel Battle Arena, karakter dan jurus baru dari arc masa depan.",
     "katekyoo-hitman-reborn-kizuna-no-tag-battle":"Bertarung berpasangan 2 lawan 2 bareng para penjaga Vongola.",
     "gachitora":"Guru baru di sekolah penuh berandalan, berantem sambil ngajarin muridnya.",
-    "kurohyou-2-english":"Kiryu Kazuma muda berjuang di Osaka, dari petarung jalanan jadi legenda.",
-    "kurohyou-2":"Kiryu Kazuma muda berjuang di Osaka, dari petarung jalanan jadi legenda.",
+    "kurohyou-2-english":"Tatsuya Ukyo kembali terseret masalah dunia bawah tanah di Osaka.",
+    "kurohyou-2":"Tatsuya Ukyo kembali terseret masalah dunia bawah tanah di Osaka.",
     "queens-blade-spiral-chaos":"Para ratu petarung bertarung di turnamen Queen's Blade, strategi ala Super Robot Wars.",
     "inazuma-eleven-2-blizzard":"Tim Raimon lawan alien yang menyerbu Jepang, sepak bola RPG.",
     "mario-luigi-partners-in-time":"Mario-Luigi dewasa + versi bayi lawan Shroob yang menyerbu Kerajaan Jamur."
   };
   function descOf(g){
     return DESKRIPSI[g[4]] || "";
+  }
+
+  /* Genre, deskripsi, dan sinopsis singkat SEMUA game, tampil di halaman
+     detail saat kartunya diketuk. Kolom: genre, deskripsi (tentang
+     gamenya), sinopsis (jalan ceritanya). Game baru wajib ditambah di
+     sini juga, satu baris per slug. */
+  var DETAIL_INFO = {
+    "phoenix-wright-ace-attorney-undub":["Petualangan / Misteri Pengadilan", "Selidiki TKP, kumpulkan bukti, lalu bongkar kebohongan saksi di persidangan lewat interogasi.", "Phoenix Wright, pengacara pemula, membela klien-kliennya dari tuduhan pembunuhan sambil berhadapan dengan jaksa legendaris Miles Edgeworth."],
+    "phoenix-wright-justice-for-all-undub":["Petualangan / Misteri Pengadilan", "Kasus-kasus baru dengan Magatama untuk melihat Psyche-Lock, rahasia yang disembunyikan orang yang kamu ajak bicara.", "Phoenix kembali ke pengadilan melawan Franziska von Karma, sementara Maya Fey terseret ke dalam kasus yang mengancam nyawanya."],
+    "phoenix-wright-trials-and-tribulations-undub":["Petualangan / Misteri Pengadilan", "Seri penutup trilogi Phoenix Wright, dengan kasus kilas balik saat Mia Fey masih jadi pengacara pemula.", "Rahasia masa lalu Mia, Dahlia Hawthorne, dan jaksa misterius Godot terungkap dalam persidangan terakhir Phoenix."],
+    "gachitora":["Aksi / Berantem Sekolah", "Berantem ala Kenka Banchou sambil jadi guru: hajar berandalan, lalu bimbing murid-muridmu di kelas.", "Guru baru di sekolah penuh berandalan harus membuktikan dirinya, di dalam kelas maupun di jalanan."],
+    "liburan-musim-panas-nakalku":["Visual Novel Dewasa", "Cerita liburan musim panas yang nakal dengan pilihan dialog. Terjemahan Indonesia parsial mengikuti versi APK-nya.", "Liburan musim panas berubah jadi rangkaian kejadian nakal yang tidak terduga."],
+    "katekyo-hitman-reborn-battle-arena":["Fighting 3D", "Tsuna dan kawan-kawan bertarung di arena 3D, lengkap dengan jurus khas masing-masing penjaga Vongola.", "Para calon penerus keluarga mafia Vongola saling berhadapan dalam pertarungan arena."],
+    "katekyoo-hitman-reborn-battle-arena-2":["Fighting 3D", "Sekuel Battle Arena dengan karakter dan jurus baru dari arc masa depan.", "Tsuna dan para penjaganya bertarung menghadapi musuh-musuh dari masa depan yang kelam."],
+    "katekyoo-hitman-reborn-kizuna-no-tag-battle":["Fighting 3D / Tag Battle", "Bertarung berpasangan 2 lawan 2, ganti-gantian karakter dan gabungkan jurus tim.", "Ikatan Tsuna dengan para penjaga Vongola diuji dalam pertarungan tag team."],
+    "apollo-justice-ace-attorney-undub":["Petualangan / Misteri Pengadilan", "Pengacara baru Apollo Justice memakai gelang untuk merasakan kebiasaan gugup saksi saat berbohong.", "Tujuh tahun setelah Phoenix Wright kehilangan lisensinya, Apollo membela klien pertamanya dan membuka rahasia lama."],
+    "ace-attorney-investigations-miles-edgeworth-undub":["Petualangan / Investigasi", "Main sebagai jaksa Miles Edgeworth: periksa TKP, sambungkan Logic, dan sanggah keterangan tersangka di tempat.", "Edgeworth menyelidiki jaringan penyelundupan internasional yang menyeret orang-orang terdekatnya."],
+    "kurohyou-2":["Aksi / Petualangan", "Jelajahi Osaka, berantem di jalanan, dan naikkan gaya bertarung Tatsuya lewat berbagai aliran bela diri.", "Tatsuya Ukyo kembali terseret masalah dunia bawah tanah, kali ini di Osaka, dan harus membuktikan dirinya lagi dari nol."],
+    "kurohyou-2-english":["Aksi / Petualangan", "Jelajahi Osaka, berantem di jalanan, dan naikkan gaya bertarung Tatsuya lewat berbagai aliran bela diri.", "Tatsuya Ukyo kembali terseret masalah dunia bawah tanah, kali ini di Osaka, dan harus membuktikan dirinya lagi dari nol."],
+    "queens-blade-spiral-chaos":["Strategi RPG", "Pertarungan taktik di papan ala Super Robot Wars, para petarung perempuan Queen's Blade saling berhadapan.", "Turnamen Queen's Blade mempertemukan para ratu petarung dari berbagai negeri demi takhta."],
+    "mario-luigi-partners-in-time":["RPG", "Mario dan Luigi dewasa bertarung bareng versi bayi mereka, jurus Bros. dipakai bergantian dua generasi.", "Ras alien Shroob menyerbu Kerajaan Jamur di masa lalu, dan Mario bersaudara harus menyelamatkan dua zaman sekaligus."],
+    "inazuma-eleven-2-blizzard":["RPG Sepak Bola", "Sepak bola RPG: susun tim Raimon, pakai jurus spesial, dan menangkan pertandingan melawan tim-tim kuat.", "Tim Raimon melawan penyerbu yang mengaku alien dan menghancurkan sekolah-sekolah di Jepang."],
+    "black-rock-shooter":["RPG / Shooter", "Bertarung sebagai Black Rock Shooter dengan meriam raksasa, bidik musuh dan atur panas senjata.", "Di tahun 2032, Black Rock Shooter terbangun di Bumi yang sudah dikuasai penjajah dari luar angkasa."],
+    "the-sims-2-psp":["Simulasi Kehidupan / Petualangan", "Hidup di kota aneh Strangetown, jaga kebutuhan dan kewarasan Sim-mu sambil menyelesaikan misi warga.", "Sim-mu terdampar di Strangetown, kota penuh rahasia, alien, dan kejadian supranatural."],
+    "rj01505455":["RPG Dewasa", "Game Android dewasa dengan adegan animasi gambar. Terjemahan Indonesia parsial, patch saja, sediakan game aslinya sendiri.", "Cerita dewasa yang berjalan lewat eksplorasi dan adegan-adegan animasi."],
+    "gyaru-hypno":["Visual Novel Dewasa", "Visual novel dewasa bertema hipnosis dengan pilihan-pilihan yang mengubah jalannya cerita.", "Seorang pemuda mencoba hipnosis pada gyaru populer di sekolahnya, dan keadaan berubah di luar dugaan."],
+    "pokemon-emerald-3ds":["RPG", "Pokémon Emerald versi port native 3DS: jelajahi Hoenn, kumpulkan Pokémon, dan tantang delapan Gym.", "Team Magma dan Team Aqua membangkitkan Groudon dan Kyogre, dan hanya Rayquaza yang bisa menghentikan kekacauan cuaca Hoenn."],
+    "popolocrois":["RPG", "RPG klasik yang hangat: jelajahi kerajaan PoPoLoCrois bareng Pangeran Pietro dan kawan-kawannya.", "Pangeran Pietro berangkat mencari ibunya, Ratu Sania, yang jiwanya terperangkap oleh raja iblis es."],
+    "shakkin-tengoku":["Visual Novel Dewasa", "Visual novel dewasa bertema utang. Patch saja, sediakan game aslinya sendiri dan pilih bahasa IDN.", "Terjerat utang besar, tokoh utama harus mencari jalan keluar dari orang-orang yang menagihnya."],
+    "zelda-phantom-hourglass":["Aksi / Petualangan", "Petualangan Zelda dengan kendali layar sentuh: berlayar antar pulau, selesaikan dungeon, dan gambar rute di peta.", "Link berlayar bersama Kapten Linebeck untuk menyelamatkan Tetra dari Kapal Hantu."],
+    "zelda-spirit-tracks":["Aksi / Petualangan", "Naik kereta melintasi Hyrule baru, gambar relnya, dan selesaikan dungeon bareng roh Putri Zelda.", "Rel kereta di seluruh negeri menghilang, dan Link bersama roh Zelda melawan Chancellor Cole yang mencuri tubuh sang putri."],
+    "god-hand":["Beat 'em Up", "Berantem tangan kosong yang brutal dan kocak: susun kombo sendiri dan lepaskan kekuatan God Hand.", "Gene yang kehilangan lengannya mendapat God Hand, tangan berkekuatan dewa, dan diburu para iblis yang mengincarnya."],
+    "ash-archaic-sealed-heat":["Strategi RPG", "Pertarungan taktik dengan sistem ASH: bangkitkan prajurit yang gugur jadi api untuk bertarung lagi.", "Putri Aisha memimpin pasukan melawan kerajaan yang membakar negerinya, dengan api ASH yang bisa menghidupkan kembali yang mati."],
+    "final-fantasy-viii-disc-1":["RPG", "RPG legendaris dengan sistem Junction: pasang Guardian Force dan sihir ke status karaktermu.", "Squall Leonhart lulus jadi SeeD dan ditugaskan membantu Rinoa serta kelompok perlawanan di Timber."],
+    "final-fantasy-viii-disc-2":["RPG", "Lanjutan Disc 1: sistem Junction, Triple Triad, dan pertarungan melawan pasukan Galbadia.", "Squall dan kawan-kawan ditangkap, lalu Garden mereka jadi sasaran serangan misil."],
+    "final-fantasy-viii-disc-3":["RPG", "Lanjutan Disc 2: jelajahi Esthar dan hadapi kekacauan Lunar Cry.", "Rinoa koma setelah dirasuki penyihir, dan Squall membawanya ke Esthar demi mencari cara menyelamatkannya."],
+    "final-fantasy-viii-disc-4":["RPG", "Disc terakhir: hadapi Ultimecia dalam kompresi waktu yang mencampur semua zaman.", "Penyihir dari masa depan Ultimecia ingin memadatkan seluruh waktu, dan Squall harus menghentikannya."],
+    "falling-undercover":["Visual Novel Dewasa", "Visual novel dewasa bertema penyamaran. Patch saja, sediakan game aslinya sendiri dan pilih bahasa Spanyol.", "Sebuah penyamaran yang berisiko membawa tokoh utama masuk ke situasi yang makin rumit."],
+    "pokemon-ruby":["RPG", "Jelajahi Hoenn, tangkap Pokémon, kalahkan delapan Gym, dan jadi Champion.", "Team Magma ingin memperluas daratan dengan membangkitkan Groudon, Pokémon legendaris penguasa tanah."],
+    "pokemon-sapphire":["RPG", "Jelajahi Hoenn, tangkap Pokémon, kalahkan delapan Gym, dan jadi Champion.", "Team Aqua ingin memperluas lautan dengan membangkitkan Kyogre, Pokémon legendaris penguasa laut."],
+    "pokemon-emerald":["RPG", "Versi lengkap Ruby dan Sapphire: Battle Frontier, kedua tim jahat, dan Rayquaza sebagai penengah.", "Groudon dan Kyogre bangkit bersamaan dan mengacaukan cuaca Hoenn, hanya Rayquaza yang bisa menenangkan keduanya."],
+    "pokemon-leafgreen":["RPG", "Remake Pokémon Green: petualangan Kanto dengan grafis GBA, tangkap Pokémon dan kalahkan Team Rocket.", "Perjalanan dari Pallet Town jadi Champion Kanto sambil menggagalkan rencana Team Rocket."],
+    "pokemon-unbound":["RPG Fan Game", "Fan game Pokémon besar: wilayah Borrius baru, misi sampingan, dan Pokémon dari banyak generasi.", "Organisasi Aklove memburu Hoopa dan mengancam Borrius, dan kamu terseret ke tengah konfliknya."],
+    "pokemon-heartgold":["RPG", "Remake Gold: jelajahi Johto dan Kanto, Pokémon pertamamu mengikutimu di luar Poké Ball.", "Team Rocket bangkit lagi di Johto, dan Ho-Oh sang burung pelangi menunggu di Bell Tower."],
+    "pokemon-soulsilver":["RPG", "Remake Silver: jelajahi Johto dan Kanto, Pokémon pertamamu mengikutimu di luar Poké Ball.", "Team Rocket bangkit lagi di Johto, dan Lugia sang penjaga laut menunggu di Whirl Islands."],
+    "pokemon-diamond":["RPG", "Petualangan Sinnoh dengan Pokémon generasi keempat dan Underground untuk menggali fosil.", "Team Galactic ingin menciptakan ulang dunia dengan kekuatan Dialga, penguasa waktu."],
+    "pokemon-pearl":["RPG", "Petualangan Sinnoh dengan Pokémon generasi keempat dan Underground untuk menggali fosil.", "Team Galactic ingin menciptakan ulang dunia dengan kekuatan Palkia, penguasa ruang."],
+    "pokemon-platinum":["RPG", "Versi lengkap Diamond dan Pearl: Distortion World, Battle Frontier, dan cerita Team Galactic yang diperluas.", "Cyrus membuka gerbang ke Distortion World dan Giratina menyeretnya masuk, Sinnoh terancam hancur."],
+    "pokemon-mystery-dungeon-blue-rescue-team":["Roguelike / RPG", "Masuk dungeon yang berubah-ubah sebagai Pokémon, bentuk tim penyelamat dan tolong Pokémon yang terjebak.", "Manusia yang berubah jadi Pokémon membentuk tim penyelamat di tengah bencana alam yang makin parah."],
+    "pokemon-mystery-dungeon-explorers-of-time":["Roguelike / RPG", "Jelajahi dungeon acak sebagai Pokémon, selesaikan misi guild, dan ungkap rahasia Time Gear.", "Kamu terbangun sebagai Pokémon tanpa ingatan, sementara waktu di dunia mulai berhenti di berbagai tempat."],
+    "pokemon-mystery-dungeon-explorers-of-sky":["Roguelike / RPG", "Versi lengkap Explorers of Time dan Darkness, ditambah episode spesial para karakter pendukung.", "Kamu terbangun sebagai Pokémon tanpa ingatan, sementara waktu di dunia mulai berhenti di berbagai tempat."],
+    "pokemon-blue":["RPG", "Pokémon generasi pertama: tangkap 151 Pokémon, kalahkan delapan Gym Kanto, dan hadapi rivalmu.", "Perjalanan jadi Pokémon Master di Kanto sambil menggagalkan Team Rocket dan menangkap Mewtwo."],
+    "pokemon-yellow":["RPG", "Versi anime dari generasi pertama: Pikachu mengikutimu dan menolak masuk Poké Ball.", "Bersama Pikachu, jelajahi Kanto, kalahkan Team Rocket, dan jadi Champion."],
+    "pokemon-mystery-dungeon-red-rescue-team":["Roguelike / RPG", "Versi GBA dari Blue Rescue Team: dungeon acak, tim penyelamat Pokémon, dan misi-misi penyelamatan.", "Manusia yang berubah jadi Pokémon membentuk tim penyelamat di tengah bencana alam yang makin parah."],
+    "pokemon-crystal":["RPG", "Versi lengkap Gold dan Silver: Suicune jadi pusat cerita, ada Battle Tower dan animasi Pokémon.", "Eusine memburu Suicune ke seluruh Johto, sementara Team Rocket mencoba bangkit kembali."],
+    "pokemon-silver":["RPG", "Jelajahi Johto lalu lanjut ke Kanto, dengan Pokémon legendaris Lugia menunggumu.", "Perjalanan jadi Champion sambil menghentikan Team Rocket yang kembali beraksi di Johto."],
+    "conception":["RPG / Dungeon", "Masuk dungeon Granvania bareng Star Children yang kamu lahirkan bersama para gadis bintang.", "Itsuki terpanggil ke dunia Granvania dan harus membersihkan dungeon dari Impurities agar bisa pulang."],
+    "okamiden":["Aksi / Petualangan", "Gambar dengan Celestial Brush di layar sentuh untuk bertarung dan memecahkan teka-teki.", "Chibiterasu, anak Amaterasu, bersama Kuni melawan kegelapan yang kembali mengancam Nippon."],
+    "danball-senki-w":["Aksi RPG / Robot", "Kustomisasi LBX, robot kecilmu, dan bertarung di arena dengan senjata dan armor pilihanmu.", "Ban dan kawan-kawannya menghadapi ancaman baru yang memakai LBX untuk menguasai dunia."],
+    "persona-1":["RPG", "RPG Persona pertama: jelajahi Mikage-cho, negosiasi dengan iblis, dan bangkitkan Persona para siswa St. Hermelin.", "Permainan ramalan Persona jadi nyata, dan kota Mikage-cho berubah dipenuhi iblis akibat eksperimen SEBEC."],
+    "trails-in-the-sky":["RPG", "RPG cerita kuat: jadi Bracer, ambil misi warga, dan bertarung dengan sistem Orbment.", "Estelle dan Joshua berkeliling Liberl sebagai Bracer pemula sambil mencari ayah mereka yang hilang."],
+    "999":["Visual Novel / Escape Room", "Sembilan orang terjebak, sembilan pintu bernomor: pecahkan ruang pelarian dan pilih pintu dengan hati-hati.", "Junpei dan delapan orang lain diculik Zero dan dipaksa memainkan Nonary Game di kapal yang akan tenggelam."],
+    "dqm-caravan-heart":["RPG / Monster", "Kumpulkan dan latih monster, kelola karavanmu, dan jelajahi dunia Dragon Quest.", "Pangeran Kiefer kecil berangkat dengan karavan monster untuk mencari cara menyembuhkan penyakit ayahnya."],
+    "yugioh-arc-v":["Kartu / Duel", "Duel kartu Yu-Gi-Oh! lengkap dengan karakter ARC-V dan berbagai metode summon.", "Duelis dari berbagai dimensi saling berhadapan dalam turnamen dan perang antar dimensi."],
+    "hajime-no-ippo":["Olahraga / Tinju", "Naik ring sebagai Ippo Makunouchi, latih pukulan dan rebut gelar tinju Jepang.", "Ippo, anak penjual ikan yang pemalu, masuk dunia tinju profesional dan mengejar arti kekuatan sejati."],
+    "persona-2-ep":["RPG", "Rumor jadi kenyataan di Sumaru City: kumpulkan rumor, negosiasi dengan iblis, dan pakai Persona.", "Maya Amano dan kawan-kawannya melawan Nyarlathotep yang memanipulasi rumor untuk menghancurkan dunia."],
+    "nayuta-no-kiseki":["Aksi RPG", "Aksi RPG cepat dengan pergantian musim di pulau-pulau Lost Heaven dan pendamping kecil bernama Noi.", "Nayuta dan Noi menjelajahi reruntuhan yang jatuh dari langit dan rahasia dunia Lost Heaven."],
+    "captain-tsubasa":["Olahraga / Sepak Bola", "Sepak bola dengan perintah ala RPG: pilih dribble, umpan, atau tembakan super khas Tsubasa.", "Tsubasa Ozora dan tim Jepang mengejar mimpi juara dunia melawan tim-tim kuat dari berbagai negara."],
+    "pokemon-boundless-black-2":["RPG Fan Game", "Versi Definitive dari Boundless Black 2: Unova yang diperluas, Pokémon lebih banyak, dan tantangan lebih berat.", "Dua tahun setelah kejadian Black dan White, Team Plasma baru kembali mengancam Unova."],
+    "kurohyou":["Aksi / Petualangan", "Jelajahi Kamurocho, berantem di jalanan, dan ikuti turnamen bela diri bawah tanah Dragon Heat.", "Tatsuya Ukyo dituduh membunuh dan dipaksa ikut turnamen Dragon Heat demi membersihkan namanya."],
+    "fire-emblem-sacred-stones":["Strategi RPG", "Pertarungan taktik di papan: gerakkan pasukan, promosikan kelas, dan jaga unitmu jangan sampai gugur.", "Eirika dan Ephraim, pewaris Renais, melawan invasi Grado dan kebangkitan Raja Iblis di Magvel."],
+    "7th-dragon-2020":["RPG", "Bentuk Unit 13, pilih kelas karaktermu, dan buru naga-naga yang menguasai Tokyo tahun 2020.", "Naga menyerbu Tokyo dan manusia hampir punah, Unit 13 jadi harapan terakhir untuk merebut kota."],
+    "monster-hunter-p3rd":["Aksi / Berburu", "Berburu monster raksasa di Yukumo Village, buat senjata dan armor dari hasil buruanmu.", "Desa Yukumo terancam Zinogre dan monster-monster baru, pemburu harus melindungi desa pemandian air panas itu."],
+    "persona-3-portable-undub":["RPG", "Sekolah di siang hari, panjat menara Tartarus di Dark Hour, dan bangun Social Link dengan teman-temanmu.", "SEES melawan Shadows yang muncul di Dark Hour, jam tersembunyi yang tidak disadari kebanyakan orang."],
+    "akibas-trip-plus":["Aksi / Petualangan", "Jelajahi Akihabara dan kalahkan Synthister, vampir yang lemah terhadap sinar matahari, dengan melepas pakaian mereka.", "Nanashi jadi Synthister dan bergabung dengan Akiba Freedom Fighters untuk melindungi Akihabara."],
+    "persona-2-is":["RPG", "Rumor jadi kenyataan di Sumaru City: sebarkan rumor, negosiasi dengan iblis, dan bangkitkan Persona.", "Tatsuya Suou dan teman-teman lamanya dihantui dosa masa kecil dan sosok Joker yang mengabulkan keinginan gelap."],
+    "digimon-adventure":["RPG", "Ikuti cerita anime Digimon Adventure: Tai dan kawan-kawan bersama partner Digimon mereka di Dunia Digital.", "Tujuh anak terpanggil ke Dunia Digital dan harus menyelamatkannya dari para Digimon jahat."],
+    "tactics-ogre":["Strategi RPG", "Pertarungan taktik dengan pilihan cerita bercabang yang mengubah jalan dan akhir kisah Denam.", "Denam Pavel terseret perang saudara di Valeria dan harus memilih antara kesetiaan, keadilan, dan dendam."],
+    "fate-extra":["RPG / Dungeon", "Perang Cawan Suci di dunia digital Moon Cell: pilih Servant-mu dan menangkan duel satu lawan satu tiap minggu.", "Kamu terbangun tanpa ingatan di sekolah virtual dan dipaksa ikut Holy Grail War, kalah berarti mati."],
+    "digimon-redigitize":["RPG / Monster", "Rawat Digimon partner-mu, latih, beri makan, dan bertarung di Dunia Digital.", "Taiga terseret ke Dunia Digital dan harus mencari jalan pulang bersama Digimon partner-nya."],
+    "kh-birth-by-sleep":["Aksi RPG", "Main sebagai Terra, Aqua, dan Ventus dengan Command Deck yang bisa kamu susun sendiri.", "Tiga murid Keyblade berpisah mengejar Master Xehanort dan Unversed yang mengancam berbagai dunia."],
+    "dissidia-012":["Fighting / RPG", "Petarung Final Fantasy dari berbagai seri bertarung dengan sistem Brave dan HP attack.", "Para pejuang Cosmos melawan Chaos dalam siklus perang ke-12, dengan Lightning dan kawan-kawan baru ikut bertarung."],
+    "tales-of-destiny-2":["RPG", "Pertarungan Tales yang cepat dengan Kyle, anak Stahn dan Rutee, dan gadis misterius Reala.", "Kyle bermimpi jadi pahlawan seperti ayahnya, lalu bertemu Reala yang dikejar sosok dari masa depan."],
+    "disgaea-aod":["Strategi RPG", "SRPG kocak di Netherworld: angkat dan lempar temanmu, masuk Item World, dan naikkan level sampai ribuan.", "Laharl bangun dari tidur dua tahun dan mendapati takhta Overlord ayahnya diperebutkan banyak iblis."],
+    "gods-eater-burst":["Aksi / Berburu", "Berburu Aragami dengan God Arc yang bisa berubah jadi pedang, pistol, dan perisai.", "Para God Eater Fenrir bertarung melawan Aragami yang memakan dunia, dengan Alisa dan unit pertama di garis depan."],
+    "crisis-core":["Aksi RPG", "Main sebagai Zack Fair dengan sistem DMW, roda slot yang memicu limit break dan kenangan.", "Zack, SOLDIER kelas dua yang ceria, terseret tragedi Angeal, Genesis, dan Sephiroth."],
+    "gta-chinatown-wars":["Aksi / Dunia Terbuka", "GTA di Liberty City versi NDS: misi triad, perdagangan barang, dan minigame layar sentuh.", "Huang Lee datang ke Liberty City membawa pedang pusaka Yu Jian, tapi dirampok dan dibiarkan mati."],
+    "animal-crossing-ww":["Simulasi Kehidupan", "Hidup santai di desa hewan: mancing, tangkap serangga, dekor rumah, dan berteman dengan warga.", "Kamu pindah ke desa baru dan menjalani hari-hari tenang bersama para tetangga hewan."],
+    "mugen-no-frontier-exceed":["RPG", "RPG crossover Super Robot Wars dan Namco: kombo udara berantai dengan karakter-karakter tamu.", "Haken dan Kaguya kembali menjelajahi Endless Frontier menghadapi ancaman baru dari dunia lain."],
+    "blue-dragon-plus":["Strategi / Real-Time", "Strategi real-time dengan Shu dan bayangan naga birunya, gerakkan pasukan di layar sentuh.", "Setahun setelah Nene kalah, bayangan-bayangan aneh muncul lagi dan Shu harus menyelidiki sumbernya."],
+    "love-plus":["Simulasi Kencan", "Simulasi kencan real-time dengan Nene, Manaka, atau Rinko, mengikuti jam dan kalender aslimu.", "Kenal, dekati, dan jalin hubungan dengan salah satu dari tiga gadis di kota Towano."],
+    "kh-358-2-days":["Aksi RPG", "Main sebagai Roxas selama 358 hari di Organization XIII, susun panel kemampuanmu sendiri.", "Roxas menjalankan misi harian bersama Axel dan Xion, sambil mempertanyakan siapa dirinya sebenarnya."],
+    "hotel-dusk":["Petualangan / Misteri", "Pegang NDS menyamping seperti buku, periksa Hotel Dusk dan interogasi para tamunya.", "Mantan detektif Kyle Hyde menginap di kamar 215 Hotel Dusk, kamar yang konon mengabulkan keinginan."],
+    "dqm-joker":["RPG / Monster", "Rekrut monster dengan Scout, gabungkan mereka jadi lebih kuat, dan ikut turnamen Joker.", "Kamu kabur dari markas ayahmu dan ikut tantangan Joker untuk membuktikan diri sebagai monster scout."],
+    "devil-survivor-2":["Strategi RPG", "Pertarungan taktik plus lelang iblis: summon iblis lewat aplikasi di ponselmu.", "Situs Nicaea memperlihatkan video kematian teman-temanmu, dan Septentriones menyerbu Jepang selama tujuh hari."],
+    "devil-survivor":["Strategi RPG", "Pertarungan taktik plus lelang iblis di Tokyo yang dikunci total selama tujuh hari.", "Tokyo dikepung dan iblis berkeliaran, kamu harus bertahan dan memilih jalan keselamatan manusia."],
+    "smt-gba":["RPG", "Shin Megami Tensei pertama: rekrut dan gabungkan iblis di Tokyo yang hancur oleh perang nuklir.", "Dunia runtuh oleh iblis dan rudal, kamu memilih berpihak pada Law, Chaos, atau jalan tengah."],
+    "summon-night-3":["Aksi RPG", "Tempa senjata sendiri dan bertarung real-time bersama summon beast pendampingmu.", "Seorang pandai besi muda terseret konflik perebutan senjata legendaris dan kekuatan summon."],
+    "lustflame-bonsai":["Visual Novel Dewasa", "Visual novel dewasa bertema bonsai dan api hasrat, dengan pilihan yang mengubah jalannya cerita.", "Perawatan bonsai yang tidak biasa membuka hubungan yang makin panas dan rumit."],
+    "ntr-inn":["RPG Dewasa", "RPG dewasa berlatar penginapan di dunia lain, jelajahi dan jalankan penginapannya.", "Terpanggil ke dunia lain, tokoh utama mengelola penginapan dengan para tamu dan pekerja yang menggoda."],
+    "the-queen":["Visual Novel Dewasa", "Visual novel dewasa bertema ratu dan istana, dengan pilihan-pilihan yang mengubah nasib tokohnya.", "Intrik istana dan hubungan terlarang mengelilingi sang ratu."],
+    "sisters-connect":["Visual Novel Dewasa", "Visual novel dewasa tentang para saudari yang kembali terhubung, dengan pilihan dialog.", "Hubungan para saudari yang lama renggang perlahan berubah jadi sesuatu yang lain."],
+    "christa-and-tonyo":["Visual Novel Dewasa", "Visual novel dewasa tentang Christa dan Tonyo, dengan pilihan yang menentukan akhir cerita.", "Christa dan Tonyo menjalani hubungan yang makin dekat dan penuh godaan."],
+    "rural-homecoming-2":["Visual Novel Dewasa", "Sekuel cerita pulang kampung, visual novel dewasa berlatar desa yang tenang.", "Kepulangan ke desa membawa kembali kenangan lama dan hubungan yang belum selesai."],
+    "kurea-struggle":["RPG Dewasa", "RPG dewasa tentang perjuangan Kurea, dengan eksplorasi dan pertarungan.", "Kurea berjuang melewati rintangan dan godaan demi mencapai tujuannya."],
+    "seasons-of-loss":["Visual Novel Dewasa", "Visual novel dewasa bertema kehilangan yang berjalan mengikuti pergantian musim.", "Kehilangan orang tersayang mengubah hidup tokoh utama dari musim ke musim."],
+    "the-rural-homecomings":["Visual Novel Dewasa", "Visual novel dewasa tentang pulang ke kampung halaman dan orang-orang yang menunggu di sana.", "Pulang ke desa setelah lama merantau, tokoh utama bertemu lagi dengan wajah-wajah lama."],
+    "the-well-keeper":["RPG Dewasa", "RPG dewasa berlatar desa dan sumur tua yang dijaga turun-temurun.", "Penjaga sumur desa menyimpan rahasia yang tidak boleh diketahui warga lain."],
+    "the-lust-voyage":["Visual Novel Dewasa", "Visual novel dewasa bertema perjalanan jauh dengan pilihan-pilihan cerita.", "Sebuah perjalanan panjang berubah jadi rangkaian pertemuan yang menggoda."],
+    "arrival-of-the-goddess":["RPG Dewasa", "RPG dewasa fantasi tentang kedatangan seorang dewi ke dunia manusia.", "Seorang dewi turun ke dunia manusia dan mengubah hidup orang-orang di sekitarnya."],
+    "night-of-revenge":["Aksi RPG Dewasa", "Aksi RPG side-scrolling yang gelap: bertarung melewati kastil penuh monster.", "Seorang perempuan bersenjata memasuki kastil terkutuk demi membalas dendam."],
+    "tenants-of-the-dead":["RPG Horor Dewasa", "RPG horor dewasa berlatar gedung tempat tinggal yang diteror mayat hidup.", "Para penghuni gedung terjebak bersama mayat hidup dan harus mencari jalan keluar."],
+    "seed-my-wife":["Visual Novel Dewasa", "Visual novel dewasa bertema pasangan suami istri dengan pilihan-pilihan cerita.", "Hubungan sepasang suami istri diuji oleh keinginan dan godaan dari luar."],
+    "scheming-women-of-levia":["Visual Novel Dewasa", "Visual novel dewasa bertema intrik para perempuan di negeri Levia.", "Para perempuan Levia saling menyusun rencana dan menjebak satu sama lain."],
+    "ntr-hunter":["Visual Novel Dewasa", "Visual novel dewasa tentang rahasia Hisako, dengan pilihan yang mengubah akhir cerita.", "Rahasia Hisako perlahan terbongkar oleh orang yang memburunya."],
+    "camp-with-mom-extend":["Visual Novel Dewasa", "Visual novel dewasa bertema berkemah, versi Extend dengan adegan tambahan.", "Perkemahan keluarga berubah jadi liburan yang jauh dari kata biasa."],
+    "chona":["Visual Novel Dewasa", "Visual novel dewasa tentang Chona, dengan pilihan dialog yang menentukan jalannya cerita.", "Chona menjalani hari-harinya yang berubah sejak bertemu tokoh utama."],
+    "kakaitan-legend-dx":["Aksi RPG Dewasa", "Aksi RPG dewasa versi DX, jelajahi dan bertarung melewati daerah-daerah berbahaya.", "Legenda lama bangkit lagi dan tokoh utama harus menghadapi bahaya yang menyertainya."],
+    "otherworld-harem-island":["RPG Dewasa", "RPG dewasa isekai di pulau terpencil, patch saja dan sediakan game aslinya sendiri.", "Terlempar ke pulau di dunia lain, tokoh utama hidup bersama para gadis yang juga terdampar di sana."],
+    "yukines-tale-of-vengeance":["RPG Dewasa", "RPG Maker dewasa tentang balas dendam Yukine. Terjemahan Indonesia parsial, patch saja.", "Yukine menempuh jalan balas dendam atas kehancuran hidupnya, dengan harga yang harus dibayar."],
+    "ore-no-imouto-portable-disc-2":["Visual Novel", "Disc 2 visual novel OreImo: rute-rute lanjutan Kirino dan kawan-kawan dengan pilihan dialog.", "Kyosuke melanjutkan hari-harinya menghadapi adiknya Kirino dan rahasia hobi otaku-nya."],
+    "my-busty-mom-and-a-summer-in-the-city":["Visual Novel Dewasa", "Visual novel dewasa bertema musim panas di kota. Terjemahan Indonesia parsial, patch saja.", "Musim panas di kota bersama sosok ibu yang menggoda mengubah liburan tokoh utama."],
+    "lego-legends-of-chima-lavals-journey":["Aksi / Petualangan", "Petualangan LEGO Chima: main sebagai Laval dan kawan-kawan, pecahkan teka-teki dan kumpulkan Chi.", "Laval dari suku Singa melawan Cragger dari suku Buaya yang merebut Chi, sumber kekuatan Chima."],
+    "assassins-creed-bloodlines":["Aksi / Petualangan", "Main sebagai Altaïr di Siprus: menyusup, memanjat, dan membunuh target Templar.", "Altaïr memburu sisa-sisa Templar di Siprus setelah kejadian di game pertamanya."],
+    "monster-hunter-freedom-unite":["Aksi / Berburu", "Berburu monster raksasa dari Pokke Village, buat senjata dan armor, dan hadapi quest G-Rank.", "Pemburu baru di Pokke Village naik pangkat dari memburu Velocidrome sampai monster legendaris."],
+    "frontier-gate-boost-plus":["RPG / Dungeon", "RPG dungeon dengan partner yang bertarung bersamamu, kumpulkan material dan tempa perlengkapan.", "Para petualang guild menjelajahi Frontier, wilayah berbahaya di seberang gerbang raksasa."],
+    "super-robot-taisen-og-saga-endless-frontier":["RPG", "RPG crossover Super Robot Wars: kombo udara berantai Haken, Kaguya, dan karakter tamu lainnya.", "Haken Browning dan Kaguya Nanbu menjelajahi Endless Frontier yang terhubung ke banyak dunia."],
+    "fate-extra-ccc":["RPG / Dungeon", "Sekuel Fate/Extra di sisi jauh Moon Cell, dengan Sakura dan BB sebagai pusat cerita.", "BB membajak Holy Grail War dan menyeret para Master ke Far Side of the Moon yang berbahaya."],
+    "professor-layton-unwound-future":["Puzzle / Petualangan", "Pecahkan lebih dari seratus teka-teki bersama Layton dan Luke di London masa depan.", "Surat dari Luke masa depan membawa Layton ke London sepuluh tahun kemudian yang dikuasai dirinya yang jahat."],
+    "tonari-no-bakunyuu-okusan":["Visual Novel Dewasa", "Visual novel dewasa tentang istri tetangga sebelah. Patch saja, sediakan game aslinya sendiri.", "Hubungan dengan istri tetangga sebelah perlahan berubah melewati batas."],
+    "initial-d-street-stage":["Balap", "Balap jalanan di jalur gunung Jepang, lawan para pembalap Initial D dan upgrade mobilmu.", "Takumi Fujiwara dengan AE86-nya menantang pembalap-pembalap tercepat di jalur gunung."],
+    "7th-dragon":["RPG", "Buat guild dan karaktermu sendiri, lalu buru naga-naga yang menguasai dunia Eden.", "Naga menyerbu Eden dan para petualang membentuk guild untuk merebut kembali dunia manusia."],
+    "trauma-center-2":["Simulasi / Operasi", "Operasi pasien dengan layar sentuh: sayat, jahit, dan lawan penyakit GUILT yang bermutasi.", "Derek Stiles kembali menghadapi GUILT yang muncul lagi setelah dianggap musnah."],
+    "trauma-center":["Simulasi / Operasi", "Operasi pasien dengan layar sentuh memakai Healing Touch, kemampuan Derek memperlambat waktu.", "Dokter muda Derek Stiles melawan GUILT, penyakit buatan teroris medis Caduceus."],
+    "castlevania-aria-of-sorrow":["Aksi RPG / Metroidvania", "Jelajahi kastil Dracula, serap jiwa monster untuk memakai kemampuan mereka.", "Soma Cruz terbangun di kastil Dracula saat gerhana matahari 2035 dan harus mencari jalan keluar."],
+    "legend-of-mana":["Aksi RPG", "Bangun peta Fa'Diel sendiri dengan meletakkan artefak, lalu jalani kisah-kisah pendek di dalamnya.", "Pohon Mana terbakar dan dunia terpecah jadi artefak, kamu mengembalikan Fa'Diel sepotong demi sepotong."],
+    "phantasy-star-portable-2-infinity":["Aksi RPG", "Aksi RPG berburu di Gurhal dengan karakter baru Nagisa dan ras Dumans.", "Ancaman baru muncul di sistem Gurhal dan para GUARDIANS harus menghentikannya."],
+    "ni-no-kuni":["RPG", "RPG Studio Ghibli: Oliver dan Drippy menjelajahi dunia lain, bertarung dengan Imajinn.", "Oliver pergi ke dunia lain untuk menyelamatkan ibunya dengan mengalahkan penyihir Shadar."],
+    "phantasy-star-portable":["Aksi RPG", "Aksi RPG berburu di Gurhal bersama Vivienne, android baru di GUARDIANS.", "Organisasi GUARDIANS melawan SEED yang menginfeksi sistem Gurhal."],
+    "ore-no-imouto-portable":["Visual Novel", "Visual novel OreImo Disc 1: ikuti Kyosuke dan Kirino dengan pilihan dialog yang bercabang.", "Kyosuke menemukan rahasia adiknya Kirino, siswi teladan yang diam-diam otaku berat."]
+  };
+  function detailOf(g){
+    return DETAIL_INFO[g[4]] || ["Game", "", ""];
   }
 
   var COVER_TILTS = [-6, 4, -3, 5, -5, 3];
@@ -1981,7 +2307,7 @@
     }).filter(function(row){
       if (activePlatform !== "SEMUA" && row.g[1] !== activePlatform) return false;
       if (badgeQuery) return row.badge === badgeQuery;
-      var hay = normText(row.g[0] + " " + row.g[1] + " " + row.g[2] + " " + basisOf(row.g) + " " + descOf(row.g) + " patch " + row.badge);
+      var hay = normText(row.g[0] + " " + row.g[1] + " " + row.g[2] + " " + basisOf(row.g) + " " + descOf(row.g) + " " + detailOf(row.g).join(" ") + " patch " + row.badge);
       return words.every(function(w){ return hay.indexOf(w) !== -1; });
     });
     /* Di daftar SEMUA, game ber-stiker aktif naik ke depan (NEW lalu UPDATE),
@@ -2032,7 +2358,8 @@
           '<span class="cover-name">' + g[0].toUpperCase() + '</span>' + badgeHTML +
         '</div>';
     }
-    return '<div class="game-card-shell"><article class="game-card" data-platform="' + g[1] + '">' + cover +
+    return '<div class="game-card-shell"><article class="game-card" data-platform="' + g[1] +
+      '" data-idx="' + i + '">' + cover +
       '<div class="game-body">' +
         '<h3>' + g[0] + '</h3>' +
         '<div class="game-meta"><b>' + g[1] + '</b> · ' + g[2] +
@@ -2041,6 +2368,7 @@
         '</div>' +
         (descOf(g) ? '<p class="game-desc">' + descOf(g) + '</p>' : '') +
         (basisOf(g) ? '<div class="game-basis"><b>Basis:</b> ' + basisOf(g) + '</div>' : '') +
+        '<button class="game-detail-hint" type="button" aria-label="Lihat detail ' + g[0] + '">LIHAT DETAIL \u203a</button>' +
         '<div class="dl-btn">' + btn + '</div>' +
       '</div>' +
       '</article></div>';
@@ -2224,6 +2552,157 @@
   });
   var lenis = null;
   renderGames(null);
+
+  /* ---------- Halaman detail per game ----------
+     Ketuk kartu mana pun (selain tombol Download-nya) membuka detail
+     gaya referensi: cover besar, platform/genre/Bahasa Indonesia,
+     judul, versi, label PATCH READY, lalu menu miring DOWNLOAD,
+     DESKRIPSI, SINOPSIS, BASIS GAME, SCREENSHOT. Search dan filter
+     tidak disentuh, jadi kembali ke daftar persis seperti sebelumnya,
+     termasuk posisi scroll-nya. */
+  var gameDetailEl = document.getElementById("gameDetail");
+  var gameListWrapEl = document.getElementById("gameListWrap");
+  var detailOpen = false;
+  var detailScrollTop = 0;
+  var detailCardIdx = -1;
+  function escHtml(s){
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")
+      .replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  function detailItemHTML(key, title, sub, panelHTML, delay){
+    return '<button class="detail-item" type="button" style="animation-delay:' + delay + 'ms"' +
+      ' aria-expanded="false" aria-controls="detailPanel-' + key + '" data-detail-toggle="' + key + '">' +
+      '<span class="di-text"><span class="di-title">' + title + '</span>' +
+      '<span class="di-sub">' + sub + '</span></span>' +
+      '<span class="detail-key" aria-hidden="true">' + key.toUpperCase() + '</span></button>' +
+      '<div class="detail-panel" id="detailPanel-' + key + '" hidden>' + panelHTML + '</div>';
+  }
+  function openGameDetail(idx){
+    var g = GAMES[idx];
+    if (!g) return;
+    var info = detailOf(g);
+    var genre = info[0], deskripsi = info[1], sinopsis = info[2];
+    var badge = badgeOf(g);
+    var badgeHTML = badge
+      ? '<span class="patch-badge badge-' + badge + '">' + BADGES[badge] + '</span>' : '';
+    var coverSrc = COVERS[g[4]] || "";
+    var basis = basisOf(g);
+    var basisNote = g[1] === "ANDROID"
+      ? "Patch-nya saja, game aslinya sediakan sendiri sesuai basis di atas."
+      : "Siapkan basis di atas yang bersih, lalu pasang patch-nya. Jangan ditumpuk di atas patch lama atau savestate lama.";
+    var downloadHTML = g[3]
+      ? '<a class="detail-item download" style="animation-delay:0ms" href="' + g[3] +
+        '" target="_blank" rel="noopener noreferrer" aria-label="Download Patch ' + escHtml(g[0]) + '">' +
+        '<span class="di-text"><span class="di-title">DOWNLOAD</span>' +
+        '<span class="di-sub">Ambil Patch-nya &middot; ' + escHtml(g[2]) + '</span></span>' +
+        '<span class="detail-key" aria-hidden="true">X</span></a>'
+      : '<button class="detail-item disabled" type="button" disabled aria-disabled="true">' +
+        '<span class="di-text"><span class="di-title">PATCH MENYUSUL</span>' +
+        '<span class="di-sub">Link download-nya belum ada</span></span>' +
+        '<span class="detail-key" aria-hidden="true">X</span></button>';
+    var factsHTML = '<div class="detail-facts">' +
+      '<div class="detail-fact"><span>PLATFORM</span><b>' + escHtml(g[1]) + '</b></div>' +
+      '<div class="detail-fact"><span>GENRE</span><b>' + escHtml(genre) + '</b></div>' +
+      '<div class="detail-fact"><span>VERSI PATCH</span><b>' + escHtml(g[2]) + '</b></div>' +
+      '<div class="detail-fact"><span>BAHASA</span><b>Bahasa Indonesia</b></div></div>';
+    gameDetailEl.innerHTML =
+      '<button class="detail-back" id="detailBackBtn" type="button">' +
+        '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12 H5 M12 3 L4 12 L12 21" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"/></svg>' +
+        'KEMBALI KE DAFTAR</button>' +
+      '<article class="detail-card" aria-label="Detail ' + escHtml(g[0]) + '">' +
+        '<div class="detail-ribbon">' +
+          '<span class="detail-ready">&#9733; PATCH READY // BAHASA INDONESIA</span>' +
+          '<span class="detail-genre-chip">' + escHtml(genre.toUpperCase()) + '</span>' +
+        '</div>' +
+        '<div class="detail-head">' +
+          '<div class="detail-cover">' +
+            (coverSrc ? '<img src="' + coverSrc + '" alt="Cover ' + escHtml(g[0]) + '" decoding="async" />' : '') +
+            badgeHTML +
+          '</div>' +
+          '<div class="detail-head-text">' +
+            '<div class="detail-meta">' + escHtml(g[1]) + ' // ' + escHtml(genre.toUpperCase()) + ' // BAHASA INDONESIA</div>' +
+            '<h3 class="detail-title">' + escHtml(g[0].toUpperCase()) + '</h3>' +
+            '<p class="detail-by">Patch Bahasa Indonesia oleh <b>Bil</b></p>' +
+            '<span class="detail-ver">' + escHtml(g[2]) + (badge ? ' &middot; ' + BADGES[badge] : '') + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="detail-command"><h3>COMMAND // PILIH AKSI</h3><span>' + escHtml(g[2].toUpperCase()) + '</span></div>' +
+        '<div class="detail-menu">' +
+          downloadHTML +
+          detailItemHTML("l1", "DESKRIPSI", "Tentang Game Ini",
+            '<p>' + escHtml(deskripsi) + '</p>' + factsHTML, 60) +
+          detailItemHTML("r1", "SINOPSIS", "Jalan Cerita",
+            '<p>' + escHtml(sinopsis) + '</p>', 120) +
+          detailItemHTML("l2", "BASIS GAME", "Basis yang Dibutuhkan",
+            '<p class="detail-basis-text">' + escHtml(basis) + '</p><p>' + basisNote + '</p>', 180) +
+          detailItemHTML("r2", "SCREENSHOT", "Cover Game",
+            '<figure class="detail-shot">' +
+              (coverSrc ? '<img src="' + coverSrc + '" alt="Cover ' + escHtml(g[0]) + '" loading="lazy" decoding="async" />' : '') +
+              '<figcaption>' + escHtml(g[0].toUpperCase()) + ' &middot; ' + escHtml(g[1]) + '</figcaption>' +
+            '</figure>', 240) +
+        '</div>' +
+      '</article>';
+    if (!detailOpen) detailScrollTop = section ? section.scrollTop : 0;
+    detailOpen = true;
+    detailCardIdx = idx;
+    gameListWrapEl.hidden = true;
+    gameDetailEl.hidden = false;
+    document.getElementById("backBtn").hidden = true;
+    if (section) section.scrollTop = 0;
+    if (lenis && lenis.resize) lenis.resize();
+    if (lenis && lenis.scrollTo) lenis.scrollTo(0, {immediate:true});
+    playSound("confirm");
+    var back = document.getElementById("detailBackBtn");
+    back.addEventListener("click", function(){ closeGameDetail(true); });
+    gameDetailEl.querySelectorAll("[data-detail-toggle]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var panel = document.getElementById(btn.getAttribute("aria-controls"));
+        var open = btn.getAttribute("aria-expanded") === "true";
+        btn.setAttribute("aria-expanded", open ? "false" : "true");
+        panel.hidden = open;
+        playSound("move");
+        if (lenis && lenis.resize) lenis.resize();
+      });
+    });
+    /* Deskripsi langsung terbuka, menu lainnya tinggal diketuk. */
+    var first = gameDetailEl.querySelector('[data-detail-toggle="l1"]');
+    if (first){
+      first.setAttribute("aria-expanded", "true");
+      document.getElementById("detailPanel-l1").hidden = false;
+    }
+    back.focus({preventScroll:true});
+  }
+  function resetGameDetail(){
+    detailOpen = false;
+    detailCardIdx = -1;
+    gameDetailEl.hidden = true;
+    gameDetailEl.innerHTML = "";
+    gameListWrapEl.hidden = false;
+    document.getElementById("backBtn").hidden = false;
+  }
+  function closeGameDetail(focusCard){
+    if (!detailOpen) return;
+    var idx = detailCardIdx;
+    resetGameDetail();
+    playSound("back");
+    if (section) section.scrollTop = detailScrollTop;
+    if (lenis && lenis.resize) lenis.resize();
+    if (lenis && lenis.scrollTo) lenis.scrollTo(detailScrollTop, {immediate:true});
+    if (ST) requestAnimationFrame(function(){ ST.refresh(); });
+    if (focusCard){
+      var hint = gameListEl.querySelector('.game-card[data-idx="' + idx + '"] .game-detail-hint');
+      if (hint) hint.focus({preventScroll:true});
+    }
+  }
+  gameListEl.addEventListener("click", function(e){
+    var card = e.target.closest(".game-card");
+    if (!card) return;
+    /* Tombol Download tetap download, sisanya membuka detail. */
+    if (e.target.closest("a")) return;
+    if (e.target.closest("button") && !e.target.closest(".game-detail-hint")) return;
+    openGameDetail(parseInt(card.getAttribute("data-idx"), 10));
+  });
+
 
   /* ---------- Transisi sapuan kuas + section ----------
      Kuas menyapu menutupi layar, halaman diganti pas tertutup penuh, lalu
@@ -2558,6 +3037,7 @@
       brushWipe(-1, function(){
         stopLenis();
         cleanupSectionMotion();
+        resetGameDetail();
         section.hidden = true;
         sectionOpen = false;
         homeEl.inert = false;
@@ -2589,7 +3069,10 @@
   document.addEventListener("keydown", function(e){
     var tag = (e.target && e.target.tagName) || "";
     if (sectionOpen){
-      if (e.key === "Escape") goHome();
+      if (e.key === "Escape"){
+        if (detailOpen) closeGameDetail(true);
+        else goHome();
+      }
       return;
     }
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
