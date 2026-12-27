@@ -449,7 +449,7 @@
     top:calc(.45rem + env(safe-area-inset-top, 0px));
     right:max(.55rem, env(safe-area-inset-right, 0px));
     width:46px; padding:0; background:none; border:0;
-    transform:rotate(-2deg);
+    transform:rotate(-2deg) translateZ(0); will-change:transform;
     filter:drop-shadow(2px 3px 0 rgba(11,11,13,.45));
     transition:transform .16s cubic-bezier(.18,1.5,.35,1);
     backface-visibility:hidden; -webkit-backface-visibility:hidden;
@@ -465,9 +465,9 @@
     pointer-events:none;
   }
   @media (hover:hover) and (pointer:fine){
-    .bgm-btn:hover{transform:rotate(-2deg) scale(1.06)}
+    .bgm-btn:hover{transform:rotate(-2deg) translateZ(0) scale(1.06)}
   }
-  .bgm-btn:active{transform:rotate(-2deg) scale(.93)}
+  .bgm-btn:active{transform:rotate(-2deg) translateZ(0) scale(.93)}
   .bgm-btn.is-muted img{filter:grayscale(1) brightness(.75)}
   .bgm-btn.is-muted .bgm-state{color:#ff9d92; text-shadow:2px 2px 0 rgba(0,0,0,.85)}
   @media (max-width:480px){
@@ -487,11 +487,15 @@
   /* Background section diam di tempat sementara isinya scroll:
      sinar + halftone + kota yang sama, tanpa ledakan putih di belakang judul */
   .sec-bg{position:fixed; inset:0; z-index:0; overflow:hidden; overflow:clip; pointer-events:none}
-  .sec-bg .skyline{height:30dvh}
-  .sec-bg .skyline.back{height:35dvh}
+  /* svh (bukan dvh): tinggi background + padding atas tidak ikut berubah
+     saat bar URL HP menyusut/muncul habis scroll, jadi tidak ada lompatan
+     repaint yang terlihat seperti kedip. dvh tetap jadi cadangan. */
+  .sec-bg .skyline{height:30dvh; height:30svh}
+  .sec-bg .skyline.back{height:35dvh; height:35svh}
   .sec-inner{
     position:relative; z-index:2; max-width:1160px; margin:0 auto;
     padding:4dvh 5vw calc(3.5rem + var(--bottom-safe));
+    padding-top:4svh;
   }
   .back-btn{
     display:inline-flex; align-items:center; gap:.5rem;
@@ -600,6 +604,36 @@
   /* Animasi HOME berhenti total saat section terbuka (tidak terlihat),
      dan semua animasi berhenti saat tab disembunyikan. */
   body.section-open #home *,body.tab-hidden *{animation-play-state:paused !important}
+  /* Anti kedip habis scroll di HP: selama section discroll, animasi
+     background fixed + badge dibekukan dan transisi/:active tombol
+     dinetralkan, jadi tidak ada repaint ekstra di atas konten yang
+     bergerak. Begitu scroll berhenti, semua jalan lagi seperti semula;
+     tampilan diamnya tidak berubah sama sekali. */
+  body.is-scrolling .sec-bg *,body.is-scrolling .patch-badge,
+  body.is-scrolling .detail-star{animation-play-state:paused !important}
+  body.is-scrolling .game-card-shell,body.is-scrolling .game-cover img,
+  body.is-scrolling .dl-btn a,body.is-scrolling .dl-btn button,
+  body.is-scrolling .back-btn,body.is-scrolling .big-btn,
+  body.is-scrolling .platform-chip,body.is-scrolling .bgm-btn,
+  body.is-scrolling .pwa-install-btn,
+  body.is-scrolling .detail-back,body.is-scrolling .dm-download,
+  body.is-scrolling .dm-card-head{transition:none !important}
+  /* Tombol tetap (kucing BGM + pasang PWA) ikut dinetralkan: jari yang
+     mulai scroll di atasnya tidak membuatnya menyusut-berkedip. */
+  body.is-scrolling .bgm-btn:active{transform:rotate(-2deg) translateZ(0)}
+  body.is-scrolling .pwa-install-btn:active{transform:none}
+  body.is-scrolling .dl-btn a:active,
+  body.is-scrolling .dl-btn button.dl-open:active{
+    background:var(--red-dark); color:#ffffff; transform:none}
+  body.is-scrolling .back-btn:active,
+  body.is-scrolling .detail-back:active{transform:rotate(-2deg)}
+  body.is-scrolling .big-btn:active{transform:rotate(-1.5deg)}
+  body.is-scrolling .dm-download:active{transform:rotate(-.7deg)}
+  body.is-scrolling .dm-card-head:active{transform:rotate(-.5deg)}
+  @media (hover:none) and (pointer:coarse){
+    /* Kartu jauh di luar layar tidak ikut di-paint saat scroll HP. */
+    .game-card-shell{content-visibility:auto; contain-intrinsic-size:auto 340px}
+  }
   /* Shell tanpa clip-path supaya bayangan hover bisa mengikuti bentuk
      card; grid dan ukuran card-nya sendiri tidak berubah. */
   .game-card-shell{
@@ -1274,8 +1308,8 @@
     .tape-track{font-size:1.12rem}
     .skyline{height:33dvh}
     .skyline.back{height:38dvh}
-    .sec-bg .skyline{height:28dvh}
-    .sec-bg .skyline.back{height:32dvh}
+    .sec-bg .skyline{height:28dvh; height:28svh}
+    .sec-bg .skyline.back{height:32dvh; height:32svh}
     .hide-phone{display:none}
     .side-number{display:none}
     .halftone.tl{width:70vw}
@@ -1312,7 +1346,7 @@
     .game-card h3{font-size:1.32rem}
     .game-meta{font-size:.86rem}
     .dl-btn button,.dl-btn a{font-size:1rem; min-height:48px}
-    .sec-inner{padding-top:3dvh}
+    .sec-inner{padding-top:3dvh; padding-top:3svh}
     .form-panel{padding:1.15rem 1.05rem 1.3rem}
   }
   @media (max-width:400px){
@@ -1670,6 +1704,11 @@
   var G = window.gsap || null;
   var ST = (G && window.ScrollTrigger) || null;
   if (G && ST) G.registerPlugin(ST);
+  /* HP sentuh: scroll native saja. Lenis + animasi kartu berbasis
+     ScrollTrigger/IO dimatikan di sini karena repaint-nya bikin tombol
+     dan kartu kedip habis scroll; desktop tetap seperti semula. */
+  var coarsePointer = window.matchMedia("(hover: none) and (pointer: coarse)");
+  function isCoarse(){ return coarsePointer.matches; }
   if (G) G.ticker.lagSmoothing(0);
 
   var items = {};
@@ -2881,6 +2920,7 @@
   }
   function animateCards(mode){
     cleanupCardMotion();
+    if (isCoarse()) return;   /* HP: kartu tampil langsung, tanpa repaint scroll */
     var cards = Array.prototype.slice.call(gameListEl.querySelectorAll(".game-card-shell"));
     if (!cards.length){
       if (!gamesEmptyEl.hidden){
@@ -2929,7 +2969,7 @@
 
   /* Lazy render kartu: daftar 133 game tidak dibuat sekaligus. Batch
      pertama 24 kartu, sisanya menyusul per 24 saat penanda di bawah
-     daftar mendekati layar (800px sebelum terlihat), jadi scroll HP
+     daftar mendekati layar (1600px sebelum terlihat), jadi scroll HP
      tidak pernah menunggu pembuatan DOM dan gambar cover sekaligus.
      Pencarian/filter tetap menghitung dari data lengkap, jumlah hasil
      dan urutannya sama persis seperti sebelumnya. */
@@ -2942,13 +2982,14 @@
   }
   function appendCardChunk(animate){
     if (renderedRows >= pendingRows.length){ stopCardLoader(); return; }
-    var slice = pendingRows.slice(renderedRows, renderedRows + CARD_CHUNK);
+    var slice = pendingRows.slice(renderedRows,
+      renderedRows + (isCoarse() ? 12 : CARD_CHUNK));
     renderedRows += slice.length;
     var html = slice.map(gameCardHTML).join("");
     var before = gameListEl.querySelectorAll(".game-card-shell").length;
     if (cardSentinel) cardSentinel.insertAdjacentHTML("beforebegin", html);
     else gameListEl.insertAdjacentHTML("beforeend", html);
-    if (animate){
+    if (animate && !isCoarse()){
       var shells = Array.prototype.slice.call(
         gameListEl.querySelectorAll(".game-card-shell")).slice(before);
       shells.forEach(function(card, i){
@@ -2979,7 +3020,7 @@
     cardLoadObserver = new IntersectionObserver(function(entries){
       if (entries.some(function(e){ return e.isIntersecting; }))
         appendCardChunk(true);
-    }, {root: section, rootMargin: "0px 0px 800px 0px"});
+    }, {root: section, rootMargin: "0px 0px 1600px 0px"});
     cardLoadObserver.observe(cardSentinel);
   }
   function renderGames(mode){
@@ -3256,7 +3297,7 @@
     if (section) section.scrollTop = detailScrollTop;
     if (lenis && lenis.resize) lenis.resize();
     if (lenis && lenis.scrollTo) lenis.scrollTo(detailScrollTop, {immediate:true});
-    if (ST) requestAnimationFrame(function(){ ST.refresh(); });
+    if (ST && !isCoarse()) requestAnimationFrame(function(){ ST.refresh(); });
     if (focusCard){
       var card = gameListEl.querySelector('.game-card[data-idx="' + idx + '"]');
       if (card) card.focus({preventScroll:true});
@@ -3338,6 +3379,19 @@
      kanan, kembali ke HOME arahnya dibalik. Overlay selalu disembunyikan
      di akhir, jadi tidak pernah nyangkut menghalangi tap. */
   var section = document.getElementById("section");
+  /* Tandai selama section discroll (termasuk momentum setelah jari
+     lepas); CSS membekukan animasi background/badge dan menetralkan
+     :active tombol selama tanda ini ada, lalu lepas 140ms setelah
+     scroll benar-benar berhenti. */
+  var scrollIdleTimer = 0;
+  section.addEventListener("scroll", function(){
+    if (!document.body.classList.contains("is-scrolling"))
+      document.body.classList.add("is-scrolling");
+    clearTimeout(scrollIdleTimer);
+    scrollIdleTimer = setTimeout(function(){
+      document.body.classList.remove("is-scrolling");
+    }, 140);
+  }, {passive:true});
   var wipeCanvas = document.getElementById("wipeCanvas");
   var wipeCtx = wipeCanvas.getContext("2d");
   var brushImg = new Image();
@@ -3370,7 +3424,7 @@
   }
   function startLenis(){
     stopLenis();
-    if (!window.Lenis) return;
+    if (!window.Lenis || isCoarse()) return;   /* HP: scroll native, tanpa ticker rAF */
     try {
       lenis = new window.Lenis({
         wrapper: section,
