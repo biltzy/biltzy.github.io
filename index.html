@@ -759,10 +759,10 @@
   .games-empty p{margin:.6rem 0 1.1rem; font-weight:600; color:#d7d7df; line-height:1.5}
   .games-empty .big-btn{background:var(--red-dark); font-size:1.15rem; min-height:52px}
 
-  /* ============ DETAIL GAME — klik kartu, menu miring ala referensi ============
-     Satu kartu hitam besar: pita PATCH READY, cover + judul, lalu menu
-     miring DOWNLOAD / DESKRIPSI / SINOPSIS / BASIS GAME / SCREENSHOT.
-     Tanpa bar persen: statusnya cukup label PATCH READY. */
+  /* ============ DETAIL GAME — khas Bil, Persona 5 ============
+     Hero pecahan merah: cover besar miring, judul raksasa menimpa,
+     bintang & shard beterbangan, tombol DOWNLOAD merah besar, lalu
+     kartu robek putih-merah DESKRIPSI / SINOPSIS / BASIS GAME. */
   .game-card{cursor:pointer}
   .game-card:focus-visible{outline:3px solid #ffffff; outline-offset:3px}
   .game-detail-hint{
@@ -782,160 +782,193 @@
     transition:transform .2s cubic-bezier(.18,1.5,.35,1);
   }
   .detail-back:active{transform:rotate(-2deg) scale(.95)}
-  .detail-card{
-    margin-top:1.5rem; background:var(--ink); color:#ffffff;
-    border:3px solid #ffffff; box-shadow:12px 12px 0 rgba(11,11,13,.45);
-    padding:1.15rem 1.15rem 1.35rem; position:relative; overflow:hidden; overflow:clip;
-    background-image:radial-gradient(circle, rgba(248,23,8,.20) 1.6px, transparent 2.1px);
-    background-size:18px 18px;
-    animation:detail-in .42s cubic-bezier(.16,.9,.24,1) both;
+
+  /* --- Hero pecahan merah --- */
+  .detail-hero{
+    position:relative; margin-top:1.6rem; color:#ffffff;
+    background:var(--red-dark);
+    background-image:radial-gradient(circle, rgba(11,11,13,.28) 1.7px, transparent 2.3px);
+    background-size:17px 17px;
+    clip-path:polygon(0 2.2%,4% 0,97% 1.2%,100% 0,99.2% 96%,100% 100%,3% 98.6%,0 100%,.8% 55%);
+    padding:2rem 1.4rem 2.3rem;
+    animation:detail-hero-in .45s cubic-bezier(.16,.9,.24,1) both;
   }
-  @keyframes detail-in{
-    from{transform:translate3d(46px,18px,0) skewX(-3deg); opacity:0}
+  @keyframes detail-hero-in{
+    from{transform:translate3d(-56px,14px,0) rotate(-1.4deg); opacity:0}
     to{transform:none; opacity:1}
   }
-  .detail-ribbon{
-    display:flex; align-items:center; flex-wrap:wrap; gap:.6rem .8rem;
-    border-bottom:4px solid var(--red); padding-bottom:.95rem;
+  .detail-shard{position:absolute; background:var(--ink); pointer-events:none}
+  .detail-shard.s1{width:46%; height:26px; top:14px; right:-30px; transform:rotate(-7deg)}
+  .detail-shard.s2{width:30%; height:14px; bottom:26px; left:-24px; transform:rotate(-5deg); background:#ffffff}
+  .detail-shard.s3{width:120px; height:10px; top:46%; right:-34px; transform:rotate(38deg)}
+  .detail-star{
+    position:absolute; color:#ffffff; pointer-events:none; line-height:1;
+    font-family:"Barlow Condensed",sans-serif; font-weight:800;
+    animation:detail-star-spin 7s linear infinite;
   }
-  .detail-ready{
-    background:var(--red-dark); color:#ffffff;
-    font-family:"Barlow Condensed",sans-serif; font-weight:800; font-style:italic;
-    font-size:1.28rem; line-height:1; letter-spacing:.06em; white-space:nowrap;
-    padding:.42rem 1.15rem .46rem 1rem;
-    clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);
-    transform:rotate(-1.2deg);
-  }
-  .detail-genre-chip{
-    margin-left:auto; background:#ffd500; color:#0b0b0d;
-    font-family:"Barlow Condensed",sans-serif; font-weight:800; font-style:italic;
-    font-size:1.08rem; line-height:1.05; letter-spacing:.05em; text-align:center;
-    padding:.4rem .95rem .44rem; border:2px solid #0b0b0d;
-    box-shadow:3px 3px 0 rgba(255,255,255,.85);
-    transform:rotate(2deg) skewX(-8deg);
-  }
-  .detail-head{
-    display:flex; gap:1.25rem; align-items:flex-start; margin-top:1.15rem;
-    border-bottom:2px dashed #4a4a55; padding-bottom:1.2rem;
+  .detail-star.st1{font-size:5.2rem; top:-14px; right:6%; color:var(--ink); opacity:.9}
+  .detail-star.st2{font-size:2.6rem; bottom:12%; right:16%}
+  .detail-star.st3{font-size:1.7rem; top:38%; left:2.5%}
+  @keyframes detail-star-spin{to{transform:rotate(360deg)}}
+  .detail-hero-main{
+    position:relative; display:flex; gap:1.6rem; align-items:center;
   }
   .detail-cover{
-    flex:none; width:min(190px,38vw); aspect-ratio:1/1.06; position:relative;
-    background:#15151a; border:3px solid #ffffff;
-    box-shadow:7px 7px 0 var(--red-dark); transform:rotate(-2deg);
+    flex:none; width:min(252px,44vw); aspect-ratio:1/1.06; position:relative; z-index:2;
+    background:#15151a; border:5px solid #ffffff;
+    box-shadow:12px 12px 0 var(--ink);
+    animation:detail-cover-in .55s cubic-bezier(.18,1.4,.35,1) .06s both;
+  }
+  @keyframes detail-cover-in{
+    from{transform:rotate(7deg) translateY(-34px) scale(.9); opacity:0}
+    to{transform:rotate(-4deg); opacity:1}
   }
   .detail-cover img{
     position:absolute; inset:0; width:100%; height:100%;
-    object-fit:contain; padding:.45rem; display:block;
+    object-fit:contain; padding:.55rem; display:block;
   }
-  .detail-cover .patch-badge{top:.5rem; right:.4rem}
-  .detail-head-text{min-width:0; flex:1}
-  .detail-meta{
+  .detail-cover .patch-badge{top:.55rem; right:-.7rem; transform:rotate(5deg)}
+  .detail-head-text{min-width:0; flex:1; position:relative; z-index:3}
+  .detail-chips{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center}
+  .detail-chip{
     font-family:"Barlow Condensed",sans-serif; font-weight:800; font-style:italic;
-    font-size:1.12rem; letter-spacing:.1em; color:#ff7a6e; line-height:1.25;
+    font-size:1.05rem; letter-spacing:.08em; line-height:1; padding:.38rem .85rem .42rem;
+    clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%);
   }
+  .detail-chip.plat{background:var(--ink); color:#ffffff; transform:rotate(-1.5deg)}
+  .detail-chip.genre{background:#ffd500; color:#0b0b0d; transform:rotate(1.6deg)}
+  .detail-chip.ver{background:#ffffff; color:var(--red-dark); transform:rotate(-1deg)}
   .detail-title{
-    margin:.35rem 0 0; font-family:"Barlow Condensed",sans-serif; font-weight:800;
-    font-style:italic; font-size:clamp(2.1rem,7.5vw,3.9rem); line-height:.95;
-    color:#ffffff; text-shadow:.045em .05em 0 var(--red-dark);
-    overflow-wrap:break-word; transform:rotate(-1deg); transform-origin:left center;
+    margin:.7rem 0 0 -1.2rem; font-family:"Barlow Condensed",sans-serif; font-weight:800;
+    font-style:italic; font-size:clamp(2.9rem,9.5vw,5.6rem); line-height:.9;
+    color:#ffffff; text-shadow:.05em .055em 0 var(--ink);
+    overflow-wrap:break-word; transform:rotate(-2deg); transform-origin:left center;
+    animation:detail-title-in .5s cubic-bezier(.16,.9,.24,1) .14s both;
   }
-  .detail-by{margin:.8rem 0 0; font-weight:600; font-size:1.02rem; color:#d7d7df}
-  .detail-by b{color:#ffffff}
-  .detail-ver{
-    display:inline-block; margin-top:.65rem; background:#ffffff; color:#0b0b0d;
-    font-family:"Barlow Condensed",sans-serif; font-weight:800; font-style:italic;
-    font-size:1.15rem; letter-spacing:.08em; padding:.22rem .8rem .26rem;
-    clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);
+  @keyframes detail-title-in{
+    from{transform:rotate(-2deg) translateX(64px) skewX(-6deg); opacity:0}
+    to{transform:rotate(-2deg); opacity:1}
   }
-  .detail-command{
-    display:flex; align-items:baseline; justify-content:space-between; gap:1rem;
-    margin-top:1.25rem;
+  .detail-by{
+    display:inline-block; margin:1.05rem 0 0; background:#ffffff; color:#0b0b0d;
+    font-weight:700; font-size:1.02rem; padding:.4rem 1.15rem .45rem .9rem;
+    clip-path:polygon(0 0,100% 12%,calc(100% - 12px) 100%,0 88%);
+    transform:rotate(-1.2deg); box-shadow:none;
+    filter:drop-shadow(5px 5px 0 rgba(11,11,13,.8));
   }
-  .detail-command h3{
-    margin:0; font-family:"Barlow Condensed",sans-serif; font-weight:800;
-    font-style:italic; font-size:1.55rem; letter-spacing:.1em; color:#c9c9d1;
+  .detail-by b{color:var(--red-dark)}
+
+  /* --- Tombol DOWNLOAD raksasa --- */
+  .detail-download{
+    position:relative; display:flex; align-items:center; gap:1.1rem;
+    margin:1.7rem .2rem 0; min-height:96px; padding:.9rem 1.6rem 1rem 1.9rem;
+    background:var(--red); color:#ffffff; text-decoration:none; border:0; width:calc(100% - .4rem);
+    text-align:left; cursor:pointer;
+    clip-path:polygon(26px 0,100% 6%,calc(100% - 26px) 100%,0 94%);
+    filter:drop-shadow(9px 9px 0 var(--ink));
+    transform:rotate(-1deg);
+    transition:transform .18s cubic-bezier(.18,1.5,.35,1), background-color .14s linear;
+    animation:detail-dl-in .5s cubic-bezier(.18,1.4,.35,1) .2s both;
   }
-  .detail-command span{
-    font-family:"Barlow Condensed",sans-serif; font-weight:800; font-style:italic;
-    font-size:1.55rem; letter-spacing:.06em; color:#ffd500; white-space:nowrap;
+  @keyframes detail-dl-in{
+    from{transform:rotate(-1deg) translateY(38px) scale(.94); opacity:0}
+    to{transform:rotate(-1deg); opacity:1}
   }
-  .detail-menu{margin-top:.85rem; display:flex; flex-direction:column; gap:.7rem}
-  .detail-item{
-    display:flex; align-items:center; gap:1rem; width:100%; text-align:left;
-    background:#15151a; color:#ffffff; border:2px solid #4a4a55; min-height:72px;
-    padding:.7rem 1.3rem .75rem 1.6rem; text-decoration:none;
-    clip-path:polygon(18px 0,100% 0,calc(100% - 18px) 100%,0 100%);
-    transition:background-color .14s linear, border-color .14s linear, transform .18s cubic-bezier(.18,1.5,.35,1);
-    animation:detail-item-in .38s cubic-bezier(.16,.9,.24,1) both;
+  a.detail-download:hover,a.detail-download:focus-visible{
+    background:var(--red-dark); transform:rotate(-1deg) translate(-3px,-3px) scale(1.012);
   }
-  @keyframes detail-item-in{
-    from{transform:translateX(42px) skewX(-4deg); opacity:0}
-    to{transform:none; opacity:1}
+  a.detail-download:active{transform:rotate(-1deg) scale(.975)}
+  .detail-download .dl-star{
+    flex:none; font-family:"Barlow Condensed",sans-serif; font-weight:800;
+    font-size:3.4rem; line-height:1; color:#ffffff;
+    text-shadow:.06em .06em 0 var(--ink); transform:rotate(-12deg);
   }
-  .detail-item .di-text{min-width:0; flex:1}
-  .detail-item .di-title{
+  .detail-download .dl-text{min-width:0; flex:1}
+  .detail-download .dl-title{
     display:block; font-family:"Barlow Condensed",sans-serif; font-weight:800;
-    font-style:italic; font-size:1.85rem; line-height:1; letter-spacing:.05em;
+    font-style:italic; font-size:clamp(2.5rem,8vw,3.6rem); line-height:.92; letter-spacing:.04em;
+    text-shadow:.045em .05em 0 var(--ink);
   }
-  .detail-item .di-sub{display:block; margin-top:.18rem; font-weight:600; font-size:.98rem; color:#c9c9d1}
-  .detail-key{
-    flex:none; background:#ffffff; color:#0b0b0d; min-width:44px; text-align:center;
-    font-family:"Barlow Condensed",sans-serif; font-weight:800; font-size:1.15rem;
-    line-height:1; padding:.42rem .5rem .46rem; border:2px solid #0b0b0d;
+  .detail-download .dl-sub{display:block; margin-top:.25rem; font-weight:700; font-size:1.02rem; color:#ffe3df}
+  .detail-download .dl-arrow{
+    flex:none; font-family:"Barlow Condensed",sans-serif; font-weight:800; font-style:italic;
+    font-size:3rem; line-height:1; text-shadow:.06em .06em 0 var(--ink);
   }
-  a.detail-item.download{background:var(--red-dark); border-color:#ffffff}
-  a.detail-item.download .di-sub{color:#ffd9d4}
-  .detail-item:hover,.detail-item:focus-visible{border-color:#ffffff}
-  button.detail-item[aria-expanded="true"]{background:var(--red-dark); border-color:#ffffff}
-  button.detail-item[aria-expanded="true"] .di-sub{color:#ffd9d4}
-  .detail-item:active{transform:scale(.98)}
-  .detail-item.disabled{background:#2a2a31; color:#b3b3be; cursor:not-allowed}
-  .detail-panel{
-    background:#1d1d24; border:2px solid #4a4a55; border-top:5px solid var(--red);
-    padding:1.05rem 1.2rem 1.15rem; margin:0 .4rem;
-    animation:detail-panel-in .3s cubic-bezier(.16,.9,.24,1) both;
+  .detail-download.disabled{
+    background:#2a2a31; color:#b3b3be; cursor:not-allowed;
   }
-  @keyframes detail-panel-in{
-    from{transform:translateY(-10px); opacity:0}
-    to{transform:none; opacity:1}
+  .detail-download.disabled .dl-sub{color:#9a9aa6}
+  .detail-download.disabled .dl-star,.detail-download.disabled .dl-title{color:#b3b3be}
+
+  /* --- Kartu robek putih-merah --- */
+  .detail-cards{margin-top:1.9rem; display:flex; flex-direction:column; gap:1.35rem}
+  .detail-torn{
+    background:#ffffff; color:#141419;
+    clip-path:polygon(0 1.6%,3% 0,97.5% .8%,100% 0,99.4% 97%,100% 100%,2.5% 99.2%,0 100%,.6% 50%);
+    filter:drop-shadow(8px 8px 0 rgba(11,11,13,.5));
+    animation:detail-torn-in .45s cubic-bezier(.16,.9,.24,1) both;
   }
-  .detail-panel p{margin:0; font-size:1.06rem; font-weight:500; line-height:1.6; color:#f0f0f4}
-  .detail-panel p + p{margin-top:.7rem}
+  .detail-torn:nth-child(odd){transform:rotate(-.55deg)}
+  .detail-torn:nth-child(even){transform:rotate(.5deg)}
+  @keyframes detail-torn-in{
+    from{transform:translateY(34px) rotate(1.2deg); opacity:0}
+    to{opacity:1}
+  }
+  .detail-torn-head{
+    display:flex; align-items:center; gap:1rem; width:100%; text-align:left;
+    background:var(--red-dark); color:#ffffff; border:0; cursor:pointer;
+    padding:.85rem 1.35rem .9rem 1.5rem; min-height:70px;
+    clip-path:polygon(0 0,100% 4%,99.6% 92%,0 100%);
+    transition:background-color .14s linear;
+  }
+  .detail-torn-head:hover,.detail-torn-head:focus-visible{background:var(--red)}
+  .detail-torn-head .dt-text{min-width:0; flex:1}
+  .detail-torn-head .dt-title{
+    display:block; font-family:"Barlow Condensed",sans-serif; font-weight:800;
+    font-style:italic; font-size:2rem; line-height:.95; letter-spacing:.05em;
+    text-shadow:.05em .055em 0 var(--ink);
+  }
+  .detail-torn-head .dt-sub{display:block; margin-top:.15rem; font-weight:700; font-size:.95rem; color:#ffd9d4}
+  .detail-torn-head .dt-mark{
+    flex:none; width:40px; height:40px; display:grid; place-items:center;
+    background:#ffffff; color:var(--red-dark);
+    font-family:"Barlow Condensed",sans-serif; font-weight:800; font-size:1.7rem; line-height:1;
+    transform:rotate(45deg); transition:transform .25s cubic-bezier(.18,1.5,.35,1);
+  }
+  .detail-torn-head .dt-mark i{font-style:normal; transform:rotate(-45deg)}
+  .detail-torn-head[aria-expanded="true"] .dt-mark{transform:rotate(135deg); background:var(--ink); color:#ffffff}
+  .detail-torn-body{padding:1.15rem 1.45rem 1.35rem}
+  .detail-torn-body p{margin:0; font-size:1.07rem; font-weight:500; line-height:1.62; color:#23232b}
+  .detail-torn-body p + p{margin-top:.7rem}
   .detail-facts{
-    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; margin-top:1rem;
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; margin-top:1.05rem;
   }
-  .detail-fact{background:#15151a; padding:.55rem .75rem; min-width:0}
+  .detail-fact{background:#f1f1f4; border-top:4px solid var(--red-dark); padding:.55rem .75rem; min-width:0}
   .detail-fact span{
     display:block; font-family:"Barlow Condensed",sans-serif; font-weight:800;
-    font-style:italic; font-size:.92rem; letter-spacing:.14em; color:#ff7a6e;
+    font-style:italic; font-size:.92rem; letter-spacing:.14em; color:var(--red-dark);
   }
-  .detail-fact b{display:block; margin-top:.1rem; font-size:1rem; overflow-wrap:break-word}
-  .detail-basis-text{font-size:1.18rem !important; font-weight:700 !important}
-  .detail-shot{margin:0; text-align:center}
-  .detail-shot img{
-    display:block; margin:0 auto; width:min(420px,100%); height:auto;
-    border:3px solid #ffffff; box-shadow:8px 8px 0 var(--red-dark);
-    background:#15151a; padding:.5rem;
-  }
-  .detail-shot figcaption{
-    margin-top:.8rem; font-family:"Barlow Condensed",sans-serif; font-weight:800;
-    font-style:italic; font-size:1.15rem; letter-spacing:.08em; color:#c9c9d1;
-  }
+  .detail-fact b{display:block; margin-top:.1rem; font-size:1rem; color:#141419; overflow-wrap:break-word}
+  .detail-basis-text{font-size:1.22rem !important; font-weight:800 !important; color:#0b0b0d !important}
   @media (max-width:719px){
-    .detail-card{padding:.95rem .85rem 1.1rem; box-shadow:8px 8px 0 rgba(11,11,13,.45)}
-    .detail-head{gap:.9rem}
-    .detail-cover{width:min(128px,36vw)}
-    .detail-meta{font-size:.98rem}
-    .detail-by{font-size:.95rem}
-    .detail-item{min-height:66px; padding:.6rem 1rem .65rem 1.3rem}
-    .detail-item .di-title{font-size:1.55rem}
-    .detail-item .di-sub{font-size:.92rem}
-    .detail-ready{font-size:1.08rem}
-    .detail-genre-chip{font-size:.95rem}
-    .detail-panel{margin:0 .15rem; padding:.9rem .95rem 1rem}
+    .detail-hero{padding:1.5rem 1rem 1.8rem}
+    .detail-hero-main{gap:1rem}
+    .detail-cover{width:min(158px,42vw); border-width:4px; box-shadow:8px 8px 0 var(--ink)}
+    .detail-title{margin-left:-.5rem; font-size:clamp(2.3rem,11vw,3.4rem)}
+    .detail-by{font-size:.93rem}
+    .detail-chip{font-size:.95rem}
+    .detail-star.st1{font-size:3.4rem}
+    .detail-download{min-height:84px; padding:.8rem 1.1rem .85rem 1.4rem; gap:.8rem}
+    .detail-download .dl-star{font-size:2.5rem}
+    .detail-download .dl-arrow{font-size:2.2rem}
+    .detail-download .dl-sub{font-size:.93rem}
+    .detail-torn-head{padding:.75rem 1.05rem .8rem 1.2rem; min-height:62px}
+    .detail-torn-head .dt-title{font-size:1.65rem}
+    .detail-torn-body{padding:1rem 1.1rem 1.15rem}
   }
   @media (prefers-reduced-motion:reduce){
-    .detail-card,.detail-item,.detail-panel{animation:none}
+    .detail-hero,.detail-cover,.detail-title,.detail-download,.detail-torn,.detail-star{animation:none}
+    .detail-cover{transform:rotate(-4deg)}
   }
 
   @media (max-width:980px){
@@ -2325,7 +2358,7 @@
     var g = row.g, i = row.i;
     var n = (i+1 < 10 ? "0" : "") + (i+1);
     var btn = g[3]
-      ? '<a href="' + g[3] + '" target="_blank" rel="noopener noreferrer" aria-label="Download Patch ' + g[0] + '">Download Patch</a>'
+      ? '<a href="' + g[3] + '" target="_blank" rel="noopener noreferrer" aria-label="Download ' + g[0] + '">Download</a>'
       : '<button type="button" disabled aria-disabled="true">PATCH MENYUSUL</button>';
     var badge = typeof row.badge === "string" ? row.badge : badgeOf(g);
     var badgeHTML = badge
@@ -2555,11 +2588,10 @@
 
   /* ---------- Halaman detail per game ----------
      Ketuk kartu mana pun (selain tombol Download-nya) membuka detail
-     gaya referensi: cover besar, platform/genre/Bahasa Indonesia,
-     judul, versi, label PATCH READY, lalu menu miring DOWNLOAD,
-     DESKRIPSI, SINOPSIS, BASIS GAME, SCREENSHOT. Search dan filter
-     tidak disentuh, jadi kembali ke daftar persis seperti sebelumnya,
-     termasuk posisi scroll-nya. */
+     khas Bil: hero pecahan merah cover besar miring + judul raksasa,
+     tombol DOWNLOAD besar, kartu robek DESKRIPSI / SINOPSIS /
+     BASIS GAME. Search dan filter tidak disentuh, jadi kembali ke
+     daftar persis seperti sebelumnya, termasuk posisi scroll-nya. */
   var gameDetailEl = document.getElementById("gameDetail");
   var gameListWrapEl = document.getElementById("gameListWrap");
   var detailOpen = false;
@@ -2569,13 +2601,14 @@
     return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")
       .replace(/>/g,"&gt;").replace(/"/g,"&quot;");
   }
-  function detailItemHTML(key, title, sub, panelHTML, delay){
-    return '<button class="detail-item" type="button" style="animation-delay:' + delay + 'ms"' +
+  function detailCardHTML(key, title, sub, panelHTML, delay){
+    return '<section class="detail-torn" style="animation-delay:' + delay + 'ms">' +
+      '<button class="detail-torn-head" type="button"' +
       ' aria-expanded="false" aria-controls="detailPanel-' + key + '" data-detail-toggle="' + key + '">' +
-      '<span class="di-text"><span class="di-title">' + title + '</span>' +
-      '<span class="di-sub">' + sub + '</span></span>' +
-      '<span class="detail-key" aria-hidden="true">' + key.toUpperCase() + '</span></button>' +
-      '<div class="detail-panel" id="detailPanel-' + key + '" hidden>' + panelHTML + '</div>';
+      '<span class="dt-text"><span class="dt-title">' + title + '</span>' +
+      '<span class="dt-sub">' + sub + '</span></span>' +
+      '<span class="dt-mark" aria-hidden="true"><i>+</i></span></button>' +
+      '<div class="detail-torn-body" id="detailPanel-' + key + '" hidden>' + panelHTML + '</div></section>';
   }
   function openGameDetail(idx){
     var g = GAMES[idx];
@@ -2591,15 +2624,16 @@
       ? "Patch-nya saja, game aslinya sediakan sendiri sesuai basis di atas."
       : "Siapkan basis di atas yang bersih, lalu pasang patch-nya. Jangan ditumpuk di atas patch lama atau savestate lama.";
     var downloadHTML = g[3]
-      ? '<a class="detail-item download" style="animation-delay:0ms" href="' + g[3] +
-        '" target="_blank" rel="noopener noreferrer" aria-label="Download Patch ' + escHtml(g[0]) + '">' +
-        '<span class="di-text"><span class="di-title">DOWNLOAD</span>' +
-        '<span class="di-sub">Ambil Patch-nya &middot; ' + escHtml(g[2]) + '</span></span>' +
-        '<span class="detail-key" aria-hidden="true">X</span></a>'
-      : '<button class="detail-item disabled" type="button" disabled aria-disabled="true">' +
-        '<span class="di-text"><span class="di-title">PATCH MENYUSUL</span>' +
-        '<span class="di-sub">Link download-nya belum ada</span></span>' +
-        '<span class="detail-key" aria-hidden="true">X</span></button>';
+      ? '<a class="detail-download" href="' + g[3] +
+        '" target="_blank" rel="noopener noreferrer" aria-label="Download ' + escHtml(g[0]) + '">' +
+        '<span class="dl-star" aria-hidden="true">&#9733;</span>' +
+        '<span class="dl-text"><span class="dl-title">DOWNLOAD</span>' +
+        '<span class="dl-sub">Patch Bahasa Indonesia &middot; ' + escHtml(g[2]) + '</span></span>' +
+        '<span class="dl-arrow" aria-hidden="true">&raquo;</span></a>'
+      : '<button class="detail-download disabled" type="button" disabled aria-disabled="true">' +
+        '<span class="dl-star" aria-hidden="true">&#9733;</span>' +
+        '<span class="dl-text"><span class="dl-title">PATCH MENYUSUL</span>' +
+        '<span class="dl-sub">Link download-nya belum ada</span></span></button>';
     var factsHTML = '<div class="detail-facts">' +
       '<div class="detail-fact"><span>PLATFORM</span><b>' + escHtml(g[1]) + '</b></div>' +
       '<div class="detail-fact"><span>GENRE</span><b>' + escHtml(genre) + '</b></div>' +
@@ -2609,37 +2643,38 @@
       '<button class="detail-back" id="detailBackBtn" type="button">' +
         '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12 H5 M12 3 L4 12 L12 21" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"/></svg>' +
         'KEMBALI KE DAFTAR</button>' +
-      '<article class="detail-card" aria-label="Detail ' + escHtml(g[0]) + '">' +
-        '<div class="detail-ribbon">' +
-          '<span class="detail-ready">&#9733; PATCH READY // BAHASA INDONESIA</span>' +
-          '<span class="detail-genre-chip">' + escHtml(genre.toUpperCase()) + '</span>' +
-        '</div>' +
-        '<div class="detail-head">' +
-          '<div class="detail-cover">' +
-            (coverSrc ? '<img src="' + coverSrc + '" alt="Cover ' + escHtml(g[0]) + '" decoding="async" />' : '') +
-            badgeHTML +
+      '<article aria-label="Detail ' + escHtml(g[0]) + '">' +
+        '<div class="detail-hero">' +
+          '<span class="detail-shard s1" aria-hidden="true"></span>' +
+          '<span class="detail-shard s2" aria-hidden="true"></span>' +
+          '<span class="detail-shard s3" aria-hidden="true"></span>' +
+          '<span class="detail-star st1" aria-hidden="true">&#9733;</span>' +
+          '<span class="detail-star st2" aria-hidden="true">&#9733;</span>' +
+          '<span class="detail-star st3" aria-hidden="true">&#9733;</span>' +
+          '<div class="detail-hero-main">' +
+            '<div class="detail-cover">' +
+              (coverSrc ? '<img src="' + coverSrc + '" alt="Cover ' + escHtml(g[0]) + '" decoding="async" />' : '') +
+              badgeHTML +
+            '</div>' +
+            '<div class="detail-head-text">' +
+              '<div class="detail-chips">' +
+                '<span class="detail-chip plat">' + escHtml(g[1]) + '</span>' +
+                '<span class="detail-chip genre">' + escHtml(genre.toUpperCase()) + '</span>' +
+                '<span class="detail-chip ver">' + escHtml(g[2]) + (badge ? ' &middot; ' + BADGES[badge] : '') + '</span>' +
+              '</div>' +
+              '<h3 class="detail-title">' + escHtml(g[0].toUpperCase()) + '</h3>' +
+              '<p class="detail-by">Patch Bahasa Indonesia oleh <b>Bil</b> &#9733;</p>' +
+            '</div>' +
           '</div>' +
-          '<div class="detail-head-text">' +
-            '<div class="detail-meta">' + escHtml(g[1]) + ' // ' + escHtml(genre.toUpperCase()) + ' // BAHASA INDONESIA</div>' +
-            '<h3 class="detail-title">' + escHtml(g[0].toUpperCase()) + '</h3>' +
-            '<p class="detail-by">Patch Bahasa Indonesia oleh <b>Bil</b></p>' +
-            '<span class="detail-ver">' + escHtml(g[2]) + (badge ? ' &middot; ' + BADGES[badge] : '') + '</span>' +
-          '</div>' +
         '</div>' +
-        '<div class="detail-command"><h3>COMMAND // PILIH AKSI</h3><span>' + escHtml(g[2].toUpperCase()) + '</span></div>' +
-        '<div class="detail-menu">' +
-          downloadHTML +
-          detailItemHTML("l1", "DESKRIPSI", "Tentang Game Ini",
-            '<p>' + escHtml(deskripsi) + '</p>' + factsHTML, 60) +
-          detailItemHTML("r1", "SINOPSIS", "Jalan Cerita",
-            '<p>' + escHtml(sinopsis) + '</p>', 120) +
-          detailItemHTML("l2", "BASIS GAME", "Basis yang Dibutuhkan",
-            '<p class="detail-basis-text">' + escHtml(basis) + '</p><p>' + basisNote + '</p>', 180) +
-          detailItemHTML("r2", "SCREENSHOT", "Cover Game",
-            '<figure class="detail-shot">' +
-              (coverSrc ? '<img src="' + coverSrc + '" alt="Cover ' + escHtml(g[0]) + '" loading="lazy" decoding="async" />' : '') +
-              '<figcaption>' + escHtml(g[0].toUpperCase()) + ' &middot; ' + escHtml(g[1]) + '</figcaption>' +
-            '</figure>', 240) +
+        downloadHTML +
+        '<div class="detail-cards">' +
+          detailCardHTML("deskripsi", "DESKRIPSI", "Tentang Game Ini",
+            '<p>' + escHtml(deskripsi) + '</p>' + factsHTML, 260) +
+          detailCardHTML("sinopsis", "SINOPSIS", "Jalan Cerita",
+            '<p>' + escHtml(sinopsis) + '</p>', 340) +
+          detailCardHTML("basis", "BASIS GAME", "Basis yang Dibutuhkan",
+            '<p class="detail-basis-text">' + escHtml(basis) + '</p><p>' + basisNote + '</p>', 420) +
         '</div>' +
       '</article>';
     if (!detailOpen) detailScrollTop = section ? section.scrollTop : 0;
@@ -2665,10 +2700,10 @@
       });
     });
     /* Deskripsi langsung terbuka, menu lainnya tinggal diketuk. */
-    var first = gameDetailEl.querySelector('[data-detail-toggle="l1"]');
+    var first = gameDetailEl.querySelector('[data-detail-toggle="deskripsi"]');
     if (first){
       first.setAttribute("aria-expanded", "true");
-      document.getElementById("detailPanel-l1").hidden = false;
+      document.getElementById("detailPanel-deskripsi").hidden = false;
     }
     back.focus({preventScroll:true});
   }
