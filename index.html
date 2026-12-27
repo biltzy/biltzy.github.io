@@ -1663,7 +1663,7 @@
      walau play() dipanggil dari handler klik. Jadi tap pertama membuka
      AudioContext dan mendekode semua SFX kecil ini jadi buffer; setelah
      itu playSound memutar buffer-nya sinkron di handler klik yang sama
-     (DOWNLOAD kartu, tombol kembali, GAME), tanpa menunggu load apa pun.
+     (DOWNLOAD kartu, tombol kembali detail), tanpa menunggu load apa pun.
      Elemen Audio di atas tetap jadi cadangan bila WebAudio tidak ada. */
   var audioUnlocked = false, lastMoveAt = 0;
   var audioCtx = null, sfxBuffers = {};
@@ -3019,9 +3019,10 @@
      animasi, audionya tetap bunyi. */
   var dlTransitionEl = document.getElementById("dlTransition");
   var dlTransRunning = false;
-  /* Satu transisi splash Persona 5 untuk tiga momen: pencet GAME di
-     menu awal, DOWNLOAD di kartu daftar, dan tombol kembali dari
-     detail. Bunyinya (bila diminta) diputar sinkron di handler klik
+  /* Satu transisi splash Persona 5 untuk dua momen saja: DOWNLOAD
+     di kartu daftar masuk detail, dan tombol kembali dari detail ke
+     daftar. Menu awal tidak ikut — di sana transisi kuas normal.
+     Bunyinya (bila diminta) diputar sinkron di handler klik
      pemanggilnya, halaman diganti pas layar tertutup penuh (750ms),
      lalu shard menyapu keluar membuka halaman tujuan. Reduced-motion
      langsung ganti halaman tanpa animasi, audionya tetap bunyi. */
@@ -3372,10 +3373,11 @@
   }
   function openSection(id){
     if (transitioning || sectionOpen) return;
-    /* GAME: audio download buatan Bil bunyi sinkron di handler klik
-       ini juga, tidak menunggu transisinya jalan. Menu lain tetap
-       bunyi confirm + open seperti sebelumnya. */
-    playSound(id === "GAME" ? "download" : "confirm");
+    /* Menu awal (GAME dll) transisi normal seperti biasa: bunyi
+       confirm + open lama dan sapuan kuas, tanpa splash dan tanpa
+       audio download. Splash + audio download hanya untuk DOWNLOAD
+       di kartu masuk detail dan tombol kembali dari detail. */
+    playSound("confirm");
     juiceConfirm(items[id].querySelector(".label"));
     function swap(){
       document.querySelectorAll(".pane").forEach(function(p){
@@ -3387,23 +3389,18 @@
       document.body.classList.add("section-open");
       if (id === "GAME" && !gamesRendered) renderGames(null);
       startLenis();
-      /* Judul + kartu fade/slide masuk selagi shard splash menyapu
-         keluar membuka daftarnya. */
+      /* Judul + kartu fade/slide masuk selagi sapuan kuas membuka
+         halamannya. */
       animateSection(id);
       homeEl.inert = true;
-      if (id !== "GAME") playSound("open");
+      playSound("open");
     }
     function done(){
       transitioning = false;
       document.getElementById("backBtn").focus({preventScroll:true});
     }
     function begin(){
-      if (id === "GAME"){
-        /* Splash Persona 5 yang sama dengan DOWNLOAD kartu. */
-        if (!runSplashTransition(swap, null, done)) done();
-      } else {
-        brushWipe(1, swap, done);
-      }
+      brushWipe(1, swap, done);
     }
     /* Shake confirm-nya sempat terasa dulu, baru transisi menyapu */
     transitioning = true; setTimeout(begin, 90);
