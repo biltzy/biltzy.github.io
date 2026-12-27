@@ -138,6 +138,9 @@
     -webkit-tap-highlight-color:transparent;
   }
   button{font-family:inherit; cursor:pointer; min-height:2rem}
+  /* Anti kedip di HP: tap tombol tidak menyeleksi teks dan tidak
+     menunggu double-tap zoom, jadi tidak ada repaint ekstra. */
+  button,a{touch-action:manipulation; -webkit-user-select:none; user-select:none}
   button:disabled{cursor:not-allowed}
   :focus-visible{outline:3px solid var(--white); outline-offset:3px}
   input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--red); outline-offset:1px}
@@ -161,6 +164,7 @@
     mask-image:radial-gradient(circle at 74% 34%, #000 0 24%, transparent 64%);
     transform-origin:74% 34%;
     animation:rays-sway 16s ease-in-out infinite alternate;
+    will-change:transform; backface-visibility:hidden;
   }
   @keyframes rays-sway{from{transform:rotate(-3deg)} to{transform:rotate(3deg)}}
   /* Cincin gelombang keluar dari belakang karakter. Cuma border yang
@@ -171,7 +175,7 @@
   }
   .circle-waves i{
     position:absolute; inset:0; border:3px solid rgba(255,255,255,.72);
-    border-radius:50%; opacity:0;
+    border-radius:50%; opacity:0; will-change:transform,opacity;
     animation:circle-wave 5.4s cubic-bezier(.16,.6,.35,1) infinite;
   }
   .circle-waves i:nth-child(2){border-color:rgba(11,11,13,.52); animation-delay:1.8s}
@@ -215,6 +219,7 @@
   .burst{
     position:absolute; right:-3vw; top:3dvh; width:min(55vw,900px); aspect-ratio:1020/720;
     animation:burst-sway 9s ease-in-out infinite alternate;
+    will-change:transform; backface-visibility:hidden;
   }
   .burst svg{display:block; width:100%; height:100%}
   @keyframes burst-sway{
@@ -239,7 +244,8 @@
   /* Siluet kota dua lapis, yang belakang bergeser pelan (parallax) */
   .skyline{position:absolute; left:0; bottom:0; width:100%; height:36dvh; display:block}
   #home .skyline{bottom:calc(46px + var(--bottom-safe))}
-  .skyline.back{height:42dvh; animation:city-drift 15s ease-in-out infinite alternate}
+  .skyline.back{height:42dvh; animation:city-drift 15s ease-in-out infinite alternate;
+    will-change:transform; backface-visibility:hidden}
   @keyframes city-drift{from{transform:translate3d(-10px,0,0)} to{transform:translate3d(10px,0,0)}}
   /* Serpihan, garis kecepatan, dan bintang melayang */
   .drift{position:absolute; inset:0; will-change:transform}
@@ -348,10 +354,10 @@
     position:absolute; z-index:1; left:-.42em; right:-.85em; top:-11%; bottom:-13%;
     opacity:0; transform:scaleX(.4); transform-origin:left center;
     transition:opacity .08s linear, transform .24s cubic-bezier(.18,1.35,.35,1);
-    pointer-events:none;
+    pointer-events:none; backface-visibility:hidden;
   }
   .slash .s-white,.slash .s-black{
-    position:absolute; inset:0;
+    position:absolute; inset:0; will-change:clip-path; backface-visibility:hidden;
     clip-path:polygon(1% 72%,4% 18%,12% 24%,22% 6%,58% 10%,86% 0,100% 22%,95% 58%,99% 74%,82% 88%,40% 84%,14% 100%,5% 88%);
   }
   .slash .s-white{background:#ffffff}
@@ -413,7 +419,9 @@
     transition:transform .18s cubic-bezier(.18,1.5,.35,1), background-color .14s linear, color .14s linear;
   }
   .pwa-install-btn .pwa-star{color:var(--red); font-style:normal}
-  .pwa-install-btn:hover{background:var(--ink); color:#ffffff}
+  @media (hover:hover) and (pointer:fine){
+    .pwa-install-btn:hover{background:var(--ink); color:#ffffff}
+  }
   .pwa-install-btn:active{transform:scale(.95)}
   .pwa-close{
     background:var(--ink); color:#ffffff; border:0; min-width:44px; min-height:50px;
@@ -443,7 +451,8 @@
     width:46px; padding:0; background:none; border:0;
     transform:rotate(-2deg);
     filter:drop-shadow(2px 3px 0 rgba(11,11,13,.45));
-    transition:transform .16s cubic-bezier(.18,1.5,.35,1), filter .14s linear;
+    transition:transform .16s cubic-bezier(.18,1.5,.35,1);
+    backface-visibility:hidden; -webkit-backface-visibility:hidden;
     -webkit-tap-highlight-color:transparent;
   }
   .bgm-btn img{display:block; width:100%; height:auto; pointer-events:none}
@@ -455,7 +464,9 @@
     color:#ffffff; text-shadow:2px 2px 0 var(--red);
     pointer-events:none;
   }
-  .bgm-btn:hover{transform:rotate(-2deg) scale(1.06)}
+  @media (hover:hover) and (pointer:fine){
+    .bgm-btn:hover{transform:rotate(-2deg) scale(1.06)}
+  }
   .bgm-btn:active{transform:rotate(-2deg) scale(.93)}
   .bgm-btn.is-muted img{filter:grayscale(1) brightness(.75)}
   .bgm-btn.is-muted .bgm-state{color:#ff9d92; text-shadow:2px 2px 0 rgba(0,0,0,.85)}
@@ -567,7 +578,9 @@
   }
   .platform-chip span{font-size:.88rem; font-weight:700; color:#bdbdc7; white-space:nowrap}
   .platform-chip i{margin-left:auto; font-style:normal; font-size:.8rem; color:var(--red)}
-  .platform-chip:hover{border-color:#ffffff}
+  @media (hover:hover) and (pointer:fine){
+    .platform-chip:hover{border-color:#ffffff}
+  }
   .platform-chip.active{background:var(--red-dark); border-color:#ffffff}
   .platform-chip.active span{color:#ffd9d4}
   .platform-chip.active i{color:#ffffff}
@@ -591,7 +604,8 @@
      card; grid dan ukuran card-nya sendiri tidak berubah. */
   .game-card-shell{
     position:relative; min-width:0; display:flex;
-    transition:transform .22s cubic-bezier(.18,1.25,.3,1), filter .22s ease;
+    transition:transform .22s cubic-bezier(.18,1.25,.3,1);
+    backface-visibility:hidden; -webkit-backface-visibility:hidden;
   }
   .game-card{
     background:var(--ink); color:#ffffff; min-width:0; flex:1;
@@ -665,6 +679,7 @@
     box-shadow:3px 3px 0 rgba(11,11,13,.85);
     transform:rotate(6deg) skewX(-8deg);
     animation:badge-pop 2.4s ease-in-out infinite;
+    will-change:transform; backface-visibility:hidden;
   }
   .patch-badge::before{content:"★ "; font-size:.8em}
   .badge-new{background:#ffd500}
@@ -726,8 +741,10 @@
   /* DOWNLOAD di kartu daftar font normal lama (Barlow Condensed dari
      aturan .dl-btn di atas). Font menu utama (Bil Menu) khusus
      DOWNLOAD besar di detail. */
-  .dl-btn a:hover,.dl-btn a:active,
-  .dl-btn button.dl-open:hover,.dl-btn button.dl-open:active{background:#ffffff; color:#0b0b0d}
+  .dl-btn a:active,.dl-btn button.dl-open:active{background:#ffffff; color:#0b0b0d}
+  @media (hover:hover) and (pointer:fine){
+    .dl-btn a:hover,.dl-btn button.dl-open:hover{background:#ffffff; color:#0b0b0d}
+  }
   .dl-btn button{background:#2a2a31; color:#b3b3be}
   .games-empty{
     margin-top:1.4rem; background:var(--ink); color:#ffffff; padding:1.4rem;
@@ -756,6 +773,7 @@
     clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);
     transform:rotate(-2deg); filter:drop-shadow(6px 6px 0 rgba(11,11,13,.55));
     transition:transform .2s cubic-bezier(.18,1.5,.35,1);
+    backface-visibility:hidden; -webkit-backface-visibility:hidden;
   }
   .detail-back:active{transform:rotate(-2deg) scale(.95)}
 
@@ -781,6 +799,7 @@
     position:absolute; color:#ffffff; pointer-events:none; line-height:1;
     font-family:"Barlow Condensed",sans-serif; font-weight:800;
     animation:detail-star-spin 7s linear infinite;
+    will-change:transform; backface-visibility:hidden;
   }
   .detail-star.st1{font-size:5.2rem; top:-14px; right:6%; color:var(--red); opacity:.95}
   .detail-star.st2{font-size:2.6rem; bottom:12%; right:16%}
@@ -865,10 +884,16 @@
     clip-path:polygon(0 6%,97% 0,100% 88%,92% 100%,1.5% 96%,0 40%);
     filter:drop-shadow(8px 8px 0 rgba(11,11,13,.55));
     transform:rotate(-.7deg);
+    backface-visibility:hidden; -webkit-backface-visibility:hidden;
     transition:transform .18s cubic-bezier(.18,1.5,.35,1), background-color .14s linear;
   }
-  .dm-download:hover,.dm-download:focus-visible{
+  .dm-download:focus-visible{
     background:var(--red-dark); transform:rotate(-.7deg) translate(-3px,-3px) scale(1.008);
+  }
+  @media (hover:hover) and (pointer:fine){
+    .dm-download:hover{
+      background:var(--red-dark); transform:rotate(-.7deg) translate(-3px,-3px) scale(1.008);
+    }
   }
   .dm-download:active{transform:rotate(-.7deg) scale(.98)}
   .dm-download.disabled{background:#2a2a31; color:#c9c9d2; cursor:not-allowed; border:0; text-align:left}
@@ -901,9 +926,13 @@
     clip-path:polygon(0 4%,98.5% 0,100% 92%,97% 100%,1% 97%,0 30%);
     filter:drop-shadow(7px 7px 0 rgba(11,11,13,.5));
     transform:rotate(-.5deg);
+    backface-visibility:hidden; -webkit-backface-visibility:hidden;
     transition:transform .18s cubic-bezier(.18,1.5,.35,1);
   }
-  .dm-card-head:hover,.dm-card-head:focus-visible{transform:rotate(-.5deg) translate(-3px,-3px)}
+  .dm-card-head:focus-visible{transform:rotate(-.5deg) translate(-3px,-3px)}
+  @media (hover:hover) and (pointer:fine){
+    .dm-card-head:hover{transform:rotate(-.5deg) translate(-3px,-3px)}
+  }
   .dm-card-head:active{transform:rotate(-.5deg) scale(.985)}
   .dm-deskripsi .dm-card-head{background:#fff1ef; color:#0b0b0d}
   .dm-basis .dm-card-head{background:#0b0b0d; color:#ffffff}
@@ -1133,7 +1162,7 @@
     .game-card-shell:hover,.game-card-shell:focus-within{
       z-index:2; transform:translateY(-7px) rotate(-.6deg);
       filter:drop-shadow(10px 12px 0 rgba(11,11,13,.38));
-      transition:transform .22s cubic-bezier(.18,1.25,.3,1), filter .22s ease;
+      transition:transform .22s cubic-bezier(.18,1.25,.3,1);
       transition-delay:0ms;
     }
     .game-card-shell:hover .game-cover img,
@@ -2834,7 +2863,7 @@
     clearMotion(gamesEmptyEl);
     if (G){
       G.killTweensOf(cards);
-      G.set(cards, {clearProps:"transform,opacity,visibility"});
+      G.set(cards, {clearProps:"transform,opacity,visibility,transition"});
     }
   }
   function animateCardsFallback(cards, mode){
@@ -2868,6 +2897,7 @@
     }
     if (G && ST && section){
       try {
+        cards.forEach(function(card){ card.style.transition = "none"; });
         G.set(cards, {y:46, autoAlpha:0,
                       rotation:function(i){ return i % 2 ? 1.6 : -1.6; }});
         var first = true;
@@ -2880,7 +2910,10 @@
               y:0, autoAlpha:1, rotation:0, duration:.68,
               delay: first && mode === "scroll" ? .48 : 0,
               stagger:.065, ease:"back.out(1.35)",
-              overwrite:true, clearProps:"transform,opacity,visibility"
+              overwrite:true, clearProps:"transform,opacity,visibility",
+              onComplete:function(){
+                batch.forEach(function(card){ card.style.transition = ""; });
+              }
             });
             first = false;
           }
