@@ -11,11 +11,13 @@
  * berubah, cache diganti dan halaman dikabari untuk muat ulang sekali,
  * jadi pengunjung tidak pernah nyangkut di versi lama. Library animasi dari
  * CDN ikut disimpan saat pertama dimuat supaya offline tetap beranimasi;
- * link download dan situs lain tidak pernah disentuh.
+ * URL-nya berversi tetap (gsap@3.15, lenis@1.3.27) jadi tidak dicek ulang
+ * ke server pada tiap kunjungan. Link download dan situs lain tidak
+ * pernah disentuh.
  */
 "use strict";
 
-var CACHE_VERSION = "bil-patch-v1";
+var CACHE_VERSION = "bil-patch-v2";
 var CACHE_NAME = CACHE_VERSION + "-static";
 var INDEX_URL = new URL("./index.html", self.location.href).href;
 var CORE = [
@@ -76,10 +78,13 @@ function kabariUpdate() {
 }
 
 /* Cache-first + revalidasi di belakang layar. `kunci` adalah URL yang
- * dipakai sebagai kunci cache, `kabari` true cuma untuk index.html. */
-function cacheFirst(event, kunci, kabari) {
+ * dipakai sebagai kunci cache, `kabari` true cuma untuk index.html.
+ * `revalidasi` false untuk file berversi tetap (library CDN): yang
+ * tersimpan dipakai apa adanya tanpa fetch pengecekan tiap kunjungan. */
+function cacheFirst(event, kunci, kabari, revalidasi) {
   return caches.open(CACHE_NAME).then(function (cache) {
     return cache.match(kunci).then(function (tersimpan) {
+      if (tersimpan && revalidasi === false) return tersimpan;
       var dariServer = fetch(new Request(kunci, {
         cache: "no-cache",
         credentials: "same-origin"
@@ -139,7 +144,7 @@ self.addEventListener("fetch", function (event) {
    * situs lain lewat apa adanya. */
   if (url.protocol === "https:" && CDN_HOSTS.indexOf(url.hostname) !== -1) {
     event.respondWith(
-      cacheFirst(event, url.href, false).catch(function () {
+      cacheFirst(event, url.href, false, false).catch(function () {
         return caches.match(url.href);
       })
     );
