@@ -738,9 +738,8 @@
 
   /* ============ DETAIL GAME — khas Bil, Persona 5 ============
      Hero HITAM: cover miring + chip platform/genre/versi + judul
-     raksasa. Di bawahnya menu battle Persona: panel hitam miring
-     DOWNLOAD / SINOPSIS / BASIS GAME / CARA PASANG / GALERI di atas
-     latar merah tua, sublabel strip putih, ikon tombol PS. */
+     raksasa. Di bawahnya panel normal: DOWNLOAD merah besar,
+     DESKRIPSI terang, BASIS GAME hitam. */
   .game-card{cursor:pointer}
   .game-card:focus-visible{outline:3px solid #ffffff; outline-offset:3px}
   #gameDetail{margin-top:.4rem}
@@ -830,132 +829,110 @@
     from{transform:rotate(-2deg) translateX(64px) skewX(-6deg); opacity:0}
     to{transform:rotate(-2deg); opacity:1}
   }
-  /* --- Battle-menu Persona: DOWNLOAD / SINOPSIS / BASIS GAME /
-     CARA PASANG / GALERI. Panel hitam miring bergantian offset
-     kiri-kanan di atas latar merah tua ke hitam (persis mockup),
-     bayangan merah keras mengikuti bentuk wedge-nya, sublabel
-     strip putih menimpa tepi bawah panel. Isi panel yang dibuka
-     kartu putih lurus supaya teksnya tetap enak dibaca. --- */
-  .battle-menu{
-    position:relative; max-width:1040px; margin:1.5rem auto 0;
-    padding:2.1rem clamp(1rem,4vw,3rem) 3.1rem;
-    background:
-      radial-gradient(circle, rgba(255,255,255,.16) 1.6px, transparent 2.2px),
-      linear-gradient(180deg,#a30d02 0%,#5c0400 52%,#0b0b0d 100%);
-    background-size:17px 17px,100% 100%;
-    clip-path:polygon(0 1.2%,4% 0,96% .7%,100% 0,99.4% 98.6%,100% 100%,3% 99.3%,0 100%,.6% 50%);
+  .detail-byline{
+    display:inline-block; margin-top:1.15rem; background:#ffffff; color:#0b0b0d;
+    font-weight:700; font-size:1.02rem; line-height:1.3;
+    padding:.55rem 1.15rem .6rem;
+    clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);
+    transform:rotate(-1deg);
   }
-  .bm-item{
-    position:relative; margin:0 0 2.7rem; width:var(--bm-w,92%);
-    animation:bm-in .45s cubic-bezier(.16,.9,.24,1) both;
+  .detail-byline b{color:var(--red-dark)}
+  .detail-byline span{color:#0b0b0d}
+  /* --- Panel normal di bawah hero: DOWNLOAD / DESKRIPSI /
+     BASIS GAME. DOWNLOAD merah besar langsung membuka link patch;
+     DESKRIPSI terang dan BASIS GAME hitam bisa dibuka-tutup lewat
+     belah ketupat merah di kanan. Isi panel kartu putih lurus
+     supaya teksnya tetap enak dibaca. --- */
+  .detail-menu{
+    max-width:1040px; margin:1.5rem auto 0;
+    display:flex; flex-direction:column; gap:1.15rem;
   }
-  .bm-item:last-child{margin-bottom:.6rem}
-  .bm-item.bm-right{margin-left:auto}
-  @keyframes bm-in{
-    from{transform:translate3d(-44px,18px,0); opacity:0}
+  .dm-item{animation:dm-in .45s cubic-bezier(.16,.9,.24,1) both}
+  @keyframes dm-in{
+    from{transform:translate3d(-36px,16px,0); opacity:0}
     to{transform:none; opacity:1}
   }
-  .bm-right{animation-name:bm-in-r}
-  @keyframes bm-in-r{
-    from{transform:translate3d(44px,18px,0); opacity:0}
-    to{transform:none; opacity:1}
+  .dm-download{
+    display:flex; align-items:center; gap:1.1rem; width:100%;
+    min-height:104px; padding:1rem 2rem 1.05rem;
+    background:var(--red); color:#ffffff; text-decoration:none;
+    clip-path:polygon(0 6%,97% 0,100% 88%,92% 100%,1.5% 96%,0 40%);
+    filter:drop-shadow(8px 8px 0 rgba(11,11,13,.55));
+    transform:rotate(-.7deg);
+    transition:transform .18s cubic-bezier(.18,1.5,.35,1), background-color .14s linear;
   }
-  .bm-download{--bm-w:98%; --bm-tilt:-2.1deg; --bm-sub:17%}
-  .bm-sinopsis{--bm-w:88%; --bm-tilt:-1.8deg; --bm-sub:21%}
-  .bm-basis{--bm-w:91%; --bm-tilt:-1.6deg; --bm-sub:11%}
-  .bm-cara{--bm-w:88%; --bm-tilt:-1.9deg; --bm-sub:19%}
-  .bm-galeri{--bm-w:91%; --bm-tilt:-1.6deg; --bm-sub:13%}
-  .bm-head{
-    position:relative; display:flex; align-items:center; gap:1rem;
-    width:100%; min-height:104px; padding:1rem 2.3rem 1.5rem;
-    background:none; border:0; color:#ffffff; text-align:left;
-    text-decoration:none; cursor:pointer;
-    transform:rotate(var(--bm-tilt,-2deg));
+  .dm-download:hover,.dm-download:focus-visible{
+    background:var(--red-dark); transform:rotate(-.7deg) translate(-3px,-3px) scale(1.008);
+  }
+  .dm-download:active{transform:rotate(-.7deg) scale(.98)}
+  .dm-download.disabled{background:#2a2a31; color:#c9c9d2; cursor:not-allowed; border:0; text-align:left}
+  .dm-star{
+    flex:none; font-family:"Barlow Condensed",sans-serif; font-weight:800;
+    font-size:3.4rem; line-height:1; transform:rotate(-12deg);
+    text-shadow:.06em .06em 0 rgba(11,11,13,.45);
+  }
+  .dm-download-text{min-width:0; flex:1}
+  .dm-download-title{
+    display:block; font-family:"Bil Menu","Barlow Condensed",sans-serif; font-weight:400;
+    font-size:clamp(2rem,7.4vw,4.1rem); line-height:1; letter-spacing:0;
+    text-shadow:.035em .04em 0 rgba(11,11,13,.45); white-space:nowrap;
+  }
+  .dm-download.disabled .dm-download-title{
+    font-family:"Barlow Condensed",sans-serif; font-weight:800; font-style:italic;
+    font-size:clamp(2.2rem,7vw,3.8rem); text-shadow:none;
+  }
+  .dm-download-sub{display:block; margin-top:.3rem; font-weight:700; font-size:1.05rem; line-height:1.25}
+  .dm-download-arrows{
+    flex:none; font-family:"Barlow Condensed",sans-serif; font-weight:800; font-style:italic;
+    font-size:2.2rem; line-height:1; letter-spacing:-.12em;
+  }
+  .dm-card-head{
+    display:flex; align-items:center; justify-content:space-between; gap:1rem;
+    width:100%; min-height:96px; padding:.95rem 1.6rem 1rem 1.8rem;
+    border:0; text-align:left; cursor:pointer;
+    clip-path:polygon(0 4%,98.5% 0,100% 92%,97% 100%,1% 97%,0 30%);
+    filter:drop-shadow(7px 7px 0 rgba(11,11,13,.5));
+    transform:rotate(-.5deg);
     transition:transform .18s cubic-bezier(.18,1.5,.35,1);
   }
-  /* Muka hitam wedge-nya di ::before supaya sublabel strip putih
-     bisa menimpa keluar tepi bawah tanpa ikut kepotong clip-path.
-     Bayangan merah kerasnya mengikuti bentuk wedge. */
-  .bm-head::before{
-    content:""; position:absolute; inset:0; z-index:0; background:#0b0b0d;
-    clip-path:polygon(0 12%,96% 3%,100% 50%,97% 95%,2% 100%,0 86%);
-    filter:drop-shadow(10px 10px 0 var(--red));
-    transition:background-color .14s linear;
+  .dm-card-head:hover,.dm-card-head:focus-visible{transform:rotate(-.5deg) translate(-3px,-3px)}
+  .dm-card-head:active{transform:rotate(-.5deg) scale(.985)}
+  .dm-deskripsi .dm-card-head{background:#fff1ef; color:#0b0b0d}
+  .dm-basis .dm-card-head{background:#0b0b0d; color:#ffffff}
+  .dm-card-title{
+    display:block; font-family:"Barlow Condensed",sans-serif; font-weight:800; font-style:italic;
+    font-size:clamp(2.1rem,6.4vw,3.2rem); line-height:.95; letter-spacing:.02em; white-space:nowrap;
   }
-  /* Panel offset kanan ujung wedge-nya menghadap kiri, seperti
-     menu battle Persona yang panelnya bertemu di tengah. */
-  .bm-right .bm-head::before{
-    clip-path:polygon(0 50%,4% 5%,98% 0,100% 14%,99% 86%,100% 100%,5% 94%);
+  .dm-basis .dm-card-title{text-shadow:.045em .05em 0 var(--red-dark)}
+  .dm-card-sub{display:block; margin-top:.25rem; font-weight:700; font-size:1.05rem; line-height:1.25}
+  .dm-deskripsi .dm-card-sub{color:var(--red-dark)}
+  .dm-basis .dm-card-sub{color:#ff9a8f}
+  .dm-diamond{
+    flex:none; width:54px; height:54px; display:grid; place-items:center;
+    background:var(--red); transform:rotate(45deg);
+    transition:transform .25s cubic-bezier(.18,1.5,.35,1);
   }
-  .bm-head:hover,.bm-head:focus-visible{
-    transform:rotate(var(--bm-tilt,-2deg)) translate(-3px,-3px) scale(1.012);
-  }
-  .bm-head:hover::before,.bm-head:focus-visible::before{background:#1a1a21}
-  .bm-head:active{transform:rotate(var(--bm-tilt,-2deg)) scale(.975)}
-  .bm-head[aria-expanded="true"]::before{background:#23232b}
-  .bm-head > *{position:relative; z-index:1}
-  .bm-sinopsis .bm-head::after,.bm-cara .bm-head::after{
-    content:"\2605"; position:absolute; z-index:1; right:2.4rem; top:50%;
-    transform:translateY(-58%) rotate(14deg);
-    font-size:2.1rem; line-height:1; color:var(--red);
-  }
-  .bm-title{
+  .dm-diamond span{
+    transform:rotate(-45deg); color:#ffffff;
     font-family:"Barlow Condensed",sans-serif; font-weight:800;
-    font-size:clamp(2.5rem,7vw,4.1rem); line-height:.95; letter-spacing:.02em;
-    color:#ffffff; text-shadow:.045em .05em 0 var(--red-dark);
-    white-space:nowrap;
+    font-size:1.9rem; line-height:1;
+    transition:transform .25s cubic-bezier(.18,1.5,.35,1);
   }
-  /* DOWNLOAD tetap font menu utama Bil Menu, seperti sebelumnya. */
-  .bm-download .bm-title{
-    font-family:"Bil Menu","Barlow Condensed",sans-serif; font-weight:400;
-    font-size:clamp(2rem,7.6vw,4.3rem); letter-spacing:0;
-    text-shadow:.035em .04em 0 var(--red-dark);
-  }
-  .bm-star{
-    flex:none; font-family:"Barlow Condensed",sans-serif; font-weight:800;
-    font-size:3.6rem; line-height:1; color:#ffffff;
-    text-shadow:.06em .06em 0 var(--red-dark); transform:rotate(-12deg);
-  }
-  .bm-icon{flex:none; width:52px; height:52px; display:block}
-  .bm-icon.right{margin-left:auto}
-  .bm-arrow{
-    flex:none; margin-left:auto; width:52px; height:52px; border-radius:50%;
-    border:3px solid #ffffff; display:grid; place-items:center;
-    font-family:"Barlow Condensed",sans-serif; font-weight:800;
-    font-size:1.9rem; line-height:1; color:#ffffff; background:#0b0b0d;
-  }
-  .bm-sub{
-    position:absolute; z-index:2; left:var(--bm-sub,14%); bottom:-.95rem;
-    max-width:82%; background:#ffffff; color:#0b0b0d;
-    font-weight:700; font-size:1.02rem; line-height:1.25;
-    padding:.34rem 1.05rem .4rem;
-    clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);
-    filter:drop-shadow(4px 4px 0 rgba(11,11,13,.65));
-    white-space:nowrap;
-  }
-  .bm-head.disabled{cursor:not-allowed}
-  .bm-head.disabled::before{background:#2a2a31; filter:drop-shadow(10px 10px 0 #55555f)}
-  .bm-head.disabled .bm-title{
-    font-family:"Barlow Condensed",sans-serif; font-weight:800; font-style:italic;
-    font-size:clamp(2.4rem,7vw,4rem); color:#c9c9d2; text-shadow:none;
-  }
-  .bm-head.disabled .bm-star{color:#c9c9d2; text-shadow:none}
-  .bm-head.disabled .bm-sub{background:#d8d8de; color:#33333c}
-  /* Isi panel: kartu putih lurus di bawah head miringnya. */
-  .bm-body{
-    position:relative; margin:1.85rem auto .3rem; width:calc(100% - .6rem);
-    background:#ffffff; color:#141419; padding:1.3rem 1.5rem 1.45rem;
+  .dm-card-head[aria-expanded="true"] .dm-diamond{transform:rotate(135deg)}
+  .dm-card-head[aria-expanded="true"] .dm-diamond span{transform:rotate(-135deg) rotate(45deg)}
+  .dm-body{
+    margin:.75rem .35rem 0; background:#ffffff; color:#141419;
+    padding:1.3rem 1.5rem 1.45rem;
     clip-path:polygon(0 1%,3% 0,98% .6%,100% 0,99.5% 98%,100% 100%,2% 99.4%,0 100%);
     filter:drop-shadow(8px 8px 0 var(--red));
-    transform:rotate(-.35deg);
-    animation:bm-body-in .32s cubic-bezier(.16,.9,.24,1) both;
+    animation:dm-body-in .32s cubic-bezier(.16,.9,.24,1) both;
   }
-  @keyframes bm-body-in{
-    from{transform:rotate(-.35deg) translateY(16px); opacity:0}
-    to{transform:rotate(-.35deg); opacity:1}
+  @keyframes dm-body-in{
+    from{transform:translateY(14px); opacity:0}
+    to{transform:none; opacity:1}
   }
-  .bm-body p{margin:0; font-size:1.07rem; font-weight:500; line-height:1.62; color:#23232b}
-  .bm-body p + p{margin-top:.7rem}
+  .dm-body p{margin:0; font-size:1.07rem; font-weight:500; line-height:1.62; color:#23232b}
+  .dm-body p + p{margin-top:.7rem}
   .detail-facts{
     display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
     gap:.6rem; margin-top:1.05rem;
@@ -968,45 +945,6 @@
   .detail-fact b{display:block; margin-top:.1rem; font-size:1rem; color:#141419; overflow-wrap:break-word}
   .detail-basis-text{font-size:1.25rem !important; font-weight:800 !important; color:#0b0b0d !important;
     border-left:6px solid var(--red); padding-left:.8rem}
-  /* Langkah cara pasang: nomor kotak merah miring. */
-  .bm-steps{margin:0; padding:0; list-style:none; counter-reset:bm-step}
-  .bm-steps li{
-    position:relative; counter-increment:bm-step;
-    padding:.15rem 0 .15rem 3.1rem; font-size:1.05rem; font-weight:500;
-    line-height:1.55; color:#23232b;
-  }
-  .bm-steps li + li{margin-top:.85rem}
-  .bm-steps li::before{
-    content:counter(bm-step); position:absolute; left:0; top:.05rem;
-    width:2.15rem; height:2.15rem; display:grid; place-items:center;
-    background:var(--red); color:#ffffff; transform:rotate(-6deg);
-    font-family:"Barlow Condensed",sans-serif; font-weight:800;
-    font-size:1.35rem; line-height:1;
-    clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);
-  }
-  .bm-note{
-    margin-top:1.1rem !important; background:#ffe9e7; color:#5c0400 !important;
-    font-weight:700 !important; padding:.7rem .95rem;
-    border-left:6px solid var(--red-dark);
-  }
-  /* Galeri: cover besar di panggung hitam halftone. */
-  .bm-gallery{margin:0; text-align:center}
-  .bm-gallery-stage{
-    background:#0b0b0d;
-    background-image:radial-gradient(circle, rgba(248,23,8,.45) 1.7px, transparent 2.3px);
-    background-size:17px 17px; padding:1.4rem 1rem 1.6rem;
-    clip-path:polygon(0 2%,3% 0,97% 1%,100% 0,99.4% 97%,100% 100%,2.5% 99%,0 100%);
-  }
-  .bm-gallery img{
-    display:block; margin:0 auto; max-width:min(420px,100%); max-height:540px;
-    width:auto; height:auto; object-fit:contain;
-    border:5px solid #ffffff; box-shadow:12px 12px 0 var(--red);
-    transform:rotate(-2deg); background:#15151a;
-  }
-  .bm-gallery figcaption{
-    margin-top:1rem; font-weight:700; font-size:1rem; color:#23232b;
-  }
-  .bm-gallery figcaption b{color:var(--red-dark)}
   /* Laptop kecil / tablet: cover jangan makan tempat judul. */
   @media (max-width:980px) and (min-width:720px){
     .detail-hero{padding:1.7rem 1.3rem 2rem}
@@ -1023,7 +961,7 @@
     .detail-hero-main{
       display:grid; column-gap:1rem; row-gap:.6rem; align-items:center;
       grid-template-columns:min(138px,36vw) minmax(0,1fr);
-      grid-template-areas:"cover chips" "title title";
+      grid-template-areas:"cover chips" "title title" "byline byline";
     }
     .detail-head-text{display:contents}
     .detail-cover{grid-area:cover; width:100%; border-width:4px; box-shadow:8px 8px 0 var(--red)}
@@ -1039,25 +977,23 @@
     .detail-shard.s1{height:18px; top:10px}
     .detail-star.st1{font-size:2.8rem; top:-10px; right:2%}
     .detail-star.st2{bottom:6%; right:5%}
-    .battle-menu{padding:1.7rem .8rem 2.5rem; margin-top:1.2rem}
-    .bm-item{margin-bottom:2.35rem}
-    .bm-download{--bm-w:98%; --bm-sub:14%}
-    .bm-sinopsis,.bm-cara{--bm-w:93%; --bm-sub:16%}
-    .bm-basis,.bm-galeri{--bm-w:94%; --bm-sub:9%}
-    .bm-head{min-height:80px; padding:.8rem 1.35rem 1.3rem; gap:.7rem}
-    .bm-title{font-size:clamp(2.15rem,10.5vw,3rem)}
-    .bm-download .bm-title{font-size:clamp(1.8rem,8.8vw,2.6rem)}
-    .bm-head.disabled .bm-title{font-size:clamp(2rem,9.5vw,2.8rem)}
-    .bm-star{font-size:2.3rem}
-    .bm-icon{width:42px; height:42px}
-    .bm-arrow{width:42px; height:42px; font-size:1.5rem; border-width:2.5px}
-    .bm-sub{font-size:.87rem; bottom:-.85rem; padding:.3rem .8rem .36rem}
-    .bm-body{padding:1.05rem 1.1rem 1.2rem; margin-top:1.65rem}
-    .bm-steps li{padding-left:2.7rem; font-size:1rem}
-    .bm-gallery img{max-height:420px}
+    .detail-byline{grid-area:byline; justify-self:end; margin-top:.35rem; font-size:.95rem}
+    .detail-menu{margin-top:1.2rem; gap:1rem}
+    .dm-download{min-height:88px; padding:.85rem 1.25rem .9rem; gap:.8rem}
+    .dm-star{font-size:2.4rem}
+    .dm-download-title{font-size:clamp(1.8rem,8.8vw,2.6rem)}
+    .dm-download.disabled .dm-download-title{font-size:clamp(2rem,9.5vw,2.8rem)}
+    .dm-download-sub{font-size:.95rem}
+    .dm-download-arrows{font-size:1.7rem}
+    .dm-card-head{min-height:84px; padding:.8rem 1.15rem .85rem 1.25rem}
+    .dm-card-title{font-size:clamp(2rem,9.5vw,2.7rem)}
+    .dm-card-sub{font-size:.97rem}
+    .dm-diamond{width:44px; height:44px}
+    .dm-diamond span{font-size:1.55rem}
+    .dm-body{padding:1.05rem 1.1rem 1.2rem}
   }
   @media (prefers-reduced-motion:reduce){
-    .detail-hero,.detail-cover,.detail-title,.detail-star,.bm-item,.bm-body{animation:none}
+    .detail-hero,.detail-cover,.detail-title,.detail-star,.dm-item,.dm-body{animation:none}
     .detail-cover{transform:rotate(-4deg)}
   }
 
@@ -1340,119 +1276,6 @@
     .platform-chip strong{font-size:1.32rem}
     .platform-chip span{font-size:.82rem}
   }
-
-  /* Detail page: tiga menu utama sesuai layout referensi Persona. */
-  .battle-menu.detail-menu{
-    display:grid;
-    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-    align-items:center;
-    gap:1.4rem 1rem;
-    max-width:1040px;
-    padding:2rem clamp(.7rem,2.6vw,2rem) 2.4rem;
-    margin:1.1rem auto 0;
-    background:
-      radial-gradient(circle,rgba(255,255,255,.12) 1.5px,transparent 2.2px),
-      linear-gradient(145deg,#ed1208 0%,#a90000 58%,#ed1208 100%);
-    background-size:17px 17px,100% 100%;
-    clip-path:polygon(0 1%,4% 0,96% 1%,100% 0,99% 98%,100% 100%,2% 99%,0 100%);
-  }
-  .detail-menu .bm-item{width:100%;margin:0;min-width:0}
-  .detail-menu .bm-head{
-    min-height:112px;
-    gap:.55rem;
-    padding:.8rem clamp(.55rem,2vw,1.5rem) 1.45rem;
-  }
-  .detail-menu .bm-title{
-    font-size:clamp(1.75rem,5.8vw,3.65rem);
-    white-space:normal;
-    overflow-wrap:anywhere;
-  }
-  .detail-menu .bm-icon{width:clamp(38px,7vw,52px);height:auto}
-  .detail-menu .bm-star{font-size:clamp(2.2rem,6vw,3.6rem)}
-  .detail-menu .bm-arrow{width:clamp(36px,6vw,52px);height:clamp(36px,6vw,52px)}
-  .detail-menu .bm-sub{
-    left:14%;bottom:-.8rem;max-width:86%;
-    font-size:clamp(.68rem,2.5vw,.95rem);
-    padding:.28rem .55rem .32rem;
-    white-space:normal;
-  }
-  .detail-menu .bm-deskripsi{grid-column:2;grid-row:1}
-  .detail-menu .bm-nav-download{grid-column:1;grid-row:1}
-  .detail-menu .bm-basis{
-    grid-column:1 / -1;
-    width:min(78%,650px);
-    margin:0 auto;
-  }
-  .detail-menu .bm-basis .bm-head{justify-content:center}
-  .detail-menu .bm-basis .bm-sub{left:22%}
-  .detail-download-panel{
-    position:relative;
-    max-width:930px;
-    margin:2.2rem auto 3rem;
-    padding:4.5rem clamp(1.2rem,5vw,3.5rem) 2.2rem;
-    color:#151519;
-    text-align:center;
-    background:linear-gradient(135deg,#fff 0%,#f7f4f4 75%,#fff 100%);
-    border:7px solid #0b0b0d;
-    outline:5px solid #f81708;
-    clip-path:polygon(0 2%,4% 0,97% 1%,100% 4%,98% 96%,100% 100%,3% 98%,0 100%);
-    box-shadow:12px 12px 0 #0b0b0d;
-  }
-  .detail-download-ribbon{
-    position:absolute;left:-.35rem;top:-1.1rem;
-    display:flex;align-items:center;gap:.7rem;
-    padding:.55rem 1.5rem .7rem .8rem;
-    color:#fff;background:#0b0b0d;
-    border:4px solid #fff;
-    transform:rotate(-3deg);
-    box-shadow:7px 7px 0 #f81708;
-    font-family:"Barlow Condensed",sans-serif;
-    font-size:clamp(2rem,6vw,3.4rem);
-    font-style:italic;font-weight:800;line-height:1;
-  }
-  .detail-download-symbol{
-    width:2.8rem;height:2.8rem;display:grid;place-items:center;
-    border:3px solid #fff;border-radius:50%;font-size:2rem;line-height:1;
-  }
-  .detail-download-panel p{
-    margin:0 auto 1.25rem;
-    padding-bottom:1rem;
-    border-bottom:2px solid #bdbdc2;
-    color:#bd1008;
-    font-size:clamp(1.05rem,3.6vw,1.6rem);
-    font-weight:800;
-  }
-  .detail-download-button{
-    display:inline-flex;align-items:center;justify-content:center;gap:.8rem;
-    min-width:min(100%,330px);
-    padding:.85rem 1.35rem;
-    color:#fff;background:#d91008;
-    border:4px solid #fff;
-    box-shadow:5px 5px 0 #0b0b0d;
-    clip-path:polygon(8% 0,100% 0,94% 100%,0 100%);
-    text-decoration:none;
-    font-family:"Barlow Condensed",sans-serif;
-    font-size:clamp(1.55rem,4.8vw,2.35rem);
-    font-style:italic;font-weight:800;
-    transition:transform .16s ease,filter .16s ease;
-  }
-  .detail-download-button:hover{transform:translateY(-3px);filter:brightness(1.12)}
-  .detail-download-button span,.detail-download-button b{font-size:1.5em;line-height:.8}
-  .detail-download-button.disabled{opacity:.65;cursor:not-allowed}
-  @media(max-width:560px){
-    .battle-menu.detail-menu{gap:1.25rem .55rem;padding:1.8rem .45rem 2rem}
-    .detail-menu .bm-head{min-height:94px;padding:.65rem .45rem 1.35rem;gap:.35rem}
-    .detail-menu .bm-title{font-size:clamp(1.45rem,6vw,2.2rem)}
-    .detail-menu .bm-sub{left:10%;max-width:90%;font-size:.68rem}
-    .detail-menu .bm-basis{width:86%}
-    .detail-menu .bm-basis .bm-sub{left:18%}
-    .detail-download-panel{margin:1.8rem .45rem 2.4rem;padding:3.8rem 1rem 1.7rem}
-    .detail-download-ribbon{font-size:2rem}
-  }
-  @media(prefers-reduced-motion:reduce){
-    .detail-download-button{transition:none}
-  }
-
 </style>
 </head>
 <body>
@@ -3157,8 +2980,8 @@
   /* ---------- Halaman detail per game ----------
      Ketuk kartu mana pun membuka detail khas Bil (tombol DOWNLOAD-nya
      lewat transisi Persona 5): hero hitam cover + chip + judul
-     raksasa, lalu panel battle-menu DOWNLOAD / SINOPSIS / BASIS
-     GAME / CARA PASANG / GALERI. Search dan filter tidak
+     raksasa, lalu panel normal DOWNLOAD / DESKRIPSI / BASIS GAME.
+     Search dan filter tidak
      disentuh, jadi kembali ke
      daftar persis seperti sebelumnya, termasuk posisi scroll-nya. */
   var gameDetailEl = document.getElementById("gameDetail");
@@ -3170,73 +2993,16 @@
     return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")
       .replace(/>/g,"&gt;").replace(/"/g,"&quot;");
   }
-  /* Ikon tombol PlayStation buat panel battle-menu, digambar SVG
-     sendiri: segitiga SINOPSIS, d-pad BASIS GAME, silang CARA
-     PASANG, kamera GALERI. */
-  function bmIcon(kind, side){
-    var cls = 'class="bm-icon' + (side === "right" ? " right" : "") + '"';
-    var open = '<svg ' + cls + ' viewBox="0 0 52 52" aria-hidden="true">' +
-      '<circle cx="26" cy="26" r="23" fill="#0b0b0d" stroke="#ffffff" stroke-width="3"/>';
-    if (kind === "triangle"){
-      return open + '<path d="M26 14 L38 35 H14 Z" fill="none" stroke="#3fd4c0" stroke-width="3.4" stroke-linejoin="round"/></svg>';
-    }
-    if (kind === "cross"){
-      return open + '<path d="M18 18 L34 34 M34 18 L18 34" fill="none" stroke="#5aa9ff" stroke-width="4" stroke-linecap="square"/></svg>';
-    }
-    if (kind === "dpad"){
-      return open + '<path d="M22 13 h8 v9 h9 v8 h-9 v9 h-8 v-9 h-9 v-8 h9 Z" fill="#ffffff"/>' +
-      '<circle cx="26" cy="26" r="3" fill="#0b0b0d"/>' +
-      '<path d="M26 14 v6 M26 32 v6 M14 26 h6 M32 26 h6" stroke="#0b0b0d" stroke-width="1.8"/></svg>';
-    }
-    return open + '<rect x="13" y="19" width="26" height="18" fill="none" stroke="#ffffff" stroke-width="3"/>' +
-      '<path d="M20 19 l3-5 h6 l3 5" fill="none" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>' +
-      '<circle cx="26" cy="28" r="5" fill="none" stroke="#ffffff" stroke-width="3"/></svg>';
-  }
-  function battleCardHTML(key, title, sub, icon, side, panelHTML, delay){
-    var right = side === "right" ? "" : " bm-right";
-    var iconHTML = bmIcon(icon, side);
-    return '<section class="bm-item bm-' + key + right + '" style="animation-delay:' + delay + 'ms">' +
-      '<button class="bm-head" type="button"' +
+  /* Panel DESKRIPSI / BASIS GAME: kepala panel diketuk buat
+     membuka-tutup isinya, belah ketupat merahnya berputar. */
+  function detailCardHTML(key, title, sub, panelHTML, delay){
+    return '<section class="dm-item dm-' + key + '" style="animation-delay:' + delay + 'ms">' +
+      '<button class="dm-card-head" type="button"' +
       ' aria-expanded="false" aria-controls="detailPanel-' + key + '" data-detail-toggle="' + key + '">' +
-      (side === "right" ? '<span class="bm-title">' + title + '</span>' + iconHTML
-                        : iconHTML + '<span class="bm-title">' + title + '</span>') +
-      '<span class="bm-sub">' + sub + '</span></button>' +
-      '<div class="bm-body" id="detailPanel-' + key + '" hidden>' + panelHTML + '</div></section>';
-  }
-  /* Panduan pasang umum per platform, basis persis game-nya yang
-     disebut. Langkah halusnya tetap ikut petunjuk di dalam paket
-     patch, karena format paket tiap game bisa beda. */
-  function caraPasangHTML(g, basis){
-    var plat = g[1];
-    var steps;
-    if (plat === "ANDROID"){
-      steps = [
-        "Download APK patch-nya lewat tombol <b>DOWNLOAD</b> di atas, lalu install di HP kamu.",
-        "Basisnya: <b>" + escHtml(basis) + "</b>. Kalau aplikasinya minta impor, siapkan game aslinya sendiri sesuai basis itu, lalu impor lewat menu di dalam aplikasinya.",
-        "Kalau ada pilihan bahasa, pilih <b>Bahasa Indonesia</b> (atau slot yang disebut di basis).",
-        "Buka aplikasinya dan mainkan versi Bahasa Indonesianya."
-      ];
-    } else {
-      var mainkan = {
-        "PSP":"Mainkan ISO hasil patch-nya di PPSSPP atau PSP.",
-        "NDS":"Mainkan ROM hasil patch-nya di emulator NDS atau flashcart.",
-        "3DS":"Mainkan hasil patch-nya sesuai petunjuk paket, di emulator 3DS atau konsolnya.",
-        "GBA":"Mainkan ROM hasil patch-nya di emulator GBA atau konsolnya.",
-        "GB":"Mainkan ROM hasil patch-nya di emulator Game Boy atau konsolnya.",
-        "GBC":"Mainkan ROM hasil patch-nya di emulator Game Boy Color atau konsolnya.",
-        "PS1":"Mainkan hasil patch-nya di emulator PS1 atau konsolnya.",
-        "PS2":"Mainkan hasil patch-nya di PCSX2 atau PS2."
-      }[plat] || "Mainkan hasil patch-nya di emulator atau konsolnya.";
-      if (basis.indexOf("DATA INSTALL") >= 0) mainkan += " <b>DATA INSTALL</b> pilih <b>No</b>.";
-      steps = [
-        "Download patch-nya lewat tombol <b>DOWNLOAD</b> di atas, lalu ekstrak file-nya.",
-        "Siapkan basis yang bersih: <b>" + escHtml(basis) + "</b>.",
-        "Ikuti petunjuk di dalam paket patch buat memasangnya ke basis bersih itu. Jangan ditumpuk di atas patch lama, dan jangan pakai savestate lama.",
-        mainkan
-      ];
-    }
-    return '<ol class="bm-steps"><li>' + steps.join("</li><li>") + "</li></ol>" +
-      '<p class="bm-note">Kalau error atau macet, ulangi dari basis yang bersih dulu sebelum lapor — kebanyakan masalah datang dari basis yang sudah kepatch atau savestate lama.</p>';
+      '<span><span class="dm-card-title">' + title + '</span>' +
+      '<span class="dm-card-sub">' + sub + '</span></span>' +
+      '<span class="dm-diamond" aria-hidden="true"><span>+</span></span></button>' +
+      '<div class="dm-body" id="detailPanel-' + key + '" hidden>' + panelHTML + '</div></section>';
   }
   /* Font judul detail auto-kecil sesuai panjangnya: kata terpanjang
      diukur pakai font aslinya, lalu font dipilih sebesar mungkin
@@ -3315,42 +3081,23 @@
       ? "Patch-nya saja, game aslinya sediakan sendiri sesuai basis di atas."
       : "Siapkan basis di atas yang bersih, lalu pasang patch-nya. Jangan ditumpuk di atas patch lama atau savestate lama.";
     var downloadHTML = g[3]
-      ? '<div class="bm-item bm-download" style="animation-delay:200ms">' +
-        '<a class="bm-head" href="' + g[3] +
+      ? '<div class="dm-item" style="animation-delay:200ms">' +
+        '<a class="dm-download" href="' + g[3] +
         '" target="_blank" rel="noopener noreferrer" aria-label="Download patch ' + escHtml(g[0]) + ' ' + escHtml(g[2]) + '">' +
-        '<span class="bm-star" aria-hidden="true">&#9733;</span>' +
-        '<span class="bm-title">DOWNLOAD</span>' +
-        '<span class="bm-arrow" aria-hidden="true">&#8594;</span>' +
-        '<span class="bm-sub">Patch Bahasa Indonesia &middot; ' + escHtml(g[2]) + '</span></a></div>'
-      : '<div class="bm-item bm-download" style="animation-delay:200ms">' +
-        '<button class="bm-head disabled" type="button" disabled aria-disabled="true">' +
-        '<span class="bm-star" aria-hidden="true">&#9733;</span>' +
-        '<span class="bm-title">PATCH MENYUSUL</span>' +
-        '<span class="bm-sub">Link download-nya belum ada</span></button></div>';
+        '<span class="dm-star" aria-hidden="true">&#9733;</span>' +
+        '<span class="dm-download-text"><span class="dm-download-title">DOWNLOAD</span>' +
+        '<span class="dm-download-sub">Patch Bahasa Indonesia &middot; ' + escHtml(g[2]) + '</span></span>' +
+        '<span class="dm-download-arrows" aria-hidden="true">&raquo;</span></a></div>'
+      : '<div class="dm-item" style="animation-delay:200ms">' +
+        '<button class="dm-download disabled" type="button" disabled aria-disabled="true">' +
+        '<span class="dm-star" aria-hidden="true">&#9733;</span>' +
+        '<span class="dm-download-text"><span class="dm-download-title">PATCH MENYUSUL</span>' +
+        '<span class="dm-download-sub">Link download-nya belum ada</span></span></button></div>';
     var factsHTML = '<div class="detail-facts">' +
       '<div class="detail-fact"><span>PLATFORM</span><b>' + escHtml(g[1]) + '</b></div>' +
       '<div class="detail-fact"><span>GENRE</span><b>' + escHtml(genre) + '</b></div>' +
       '<div class="detail-fact"><span>VERSI PATCH</span><b>' + escHtml(g[2]) + '</b></div>' +
       '<div class="detail-fact"><span>PATCH OLEH</span><b>Bil</b></div></div>';
-    var downloadNavHTML =
-      '<section class="bm-item bm-download bm-nav-download" style="animation-delay:200ms">' +
-        '<button class="bm-head" type="button" data-detail-jump="detail-download-panel">' +
-          '<span class="bm-star" aria-hidden="true">&#8595;</span>' +
-          '<span class="bm-title">DOWNLOAD</span>' +
-          '<span class="bm-arrow" aria-hidden="true">&#187;</span>' +
-          '<span class="bm-sub">Patch Bahasa Indonesia &middot; ' + escHtml(g[2]) + '</span>' +
-        '</button></section>';
-    var downloadPanelHTML =
-      '<section class="detail-download-panel" id="detail-download-panel">' +
-        '<div class="detail-download-ribbon"><span class="detail-download-symbol" aria-hidden="true">&#8595;</span>' +
-          '<span>DOWNLOAD</span></div>' +
-        '<p>Patch Bahasa Indonesia &middot; ' + escHtml(g[2]) + '</p>' +
-        (g[3]
-          ? '<a class="detail-download-button" href="' + g[3] +
-            '" target="_blank" rel="noopener noreferrer" aria-label="Download patch ' +
-            escHtml(g[0]) + ' ' + escHtml(g[2]) + '"><span aria-hidden="true">&#8595;</span> DOWNLOAD <b aria-hidden="true">&#187;</b></a>'
-          : '<span class="detail-download-button disabled" aria-disabled="true">PATCH MENYUSUL</span>') +
-      '</section>';
     gameDetailEl.innerHTML =
       '<button class="detail-back" id="detailBackBtn" type="button">' +
         '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12 H5 M12 3 L4 12 L12 21" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"/></svg>' +
@@ -3378,19 +3125,17 @@
                 (g[0].length > 42 ? ' t-xlong' : g[0].length > 30 ? ' t-long'
                   : g[0].length > 18 ? ' t-med' : '') + '">' +
                 escHtml(g[0].toUpperCase()) + '</h3>' +
+              '<div class="detail-byline">Patch Bahasa Indonesia oleh <b>Bil</b> <span aria-hidden="true">&#9733;</span></div>' +
             '</div>' +
           '</div>' +
         '</div>' +
-        '<div class="battle-menu detail-menu">' +
-          downloadNavHTML +
-          battleCardHTML("deskripsi", "DESKRIPSI", "Tentang Game Ini",
-            "triangle", "right",
+        '<div class="detail-menu">' +
+          downloadHTML +
+          detailCardHTML("deskripsi", "DESKRIPSI", "Tentang Game Ini",
             '<p>' + escHtml(deskripsi) + '</p>' + factsHTML, 280) +
-          battleCardHTML("basis", "BASIS GAME", "Basis yang Dibutuhkan",
-            "dpad", "left",
+          detailCardHTML("basis", "BASIS GAME", "Basis yang Dibutuhkan",
             '<p class="detail-basis-text">' + escHtml(basis) + '</p><p>' + basisNote + '</p>', 360) +
         '</div>' +
-        downloadPanelHTML +
       '</article>';
     if (!detailOpen) detailScrollTop = section ? section.scrollTop : 0;
     detailOpen = true;
@@ -3405,36 +3150,16 @@
     if (!quiet) playSound("confirm");
     var back = document.getElementById("detailBackBtn");
     back.addEventListener("click", function(){ closeGameDetail(true, true); });
-    /* Menu battle: semua panel tertutup di awal seperti mockup,
-       ketuk satu buat membuka isinya, panel lain ikut tertutup. */
+    /* Panel DESKRIPSI / BASIS GAME tertutup di awal, ketuk kepalanya
+       buat membuka-tutup isinya masing-masing. */
     gameDetailEl.querySelectorAll("[data-detail-toggle]").forEach(function(btn){
       btn.addEventListener("click", function(){
         var panel = document.getElementById(btn.getAttribute("aria-controls"));
         var open = btn.getAttribute("aria-expanded") === "true";
-        gameDetailEl.querySelectorAll("[data-detail-toggle]").forEach(function(other){
-          other.setAttribute("aria-expanded", "false");
-          document.getElementById(other.getAttribute("aria-controls")).hidden = true;
-        });
-        if (!open){
-          btn.setAttribute("aria-expanded", "true");
-          panel.hidden = false;
-        }
+        btn.setAttribute("aria-expanded", open ? "false" : "true");
+        panel.hidden = open;
         playSound("move");
         if (lenis && lenis.resize) lenis.resize();
-      });
-    });
-    gameDetailEl.querySelectorAll("[data-detail-jump]").forEach(function(btn){
-      btn.addEventListener("click", function(){
-        var target = document.getElementById(btn.getAttribute("data-detail-jump"));
-        if (!target) return;
-        if (section && lenis && lenis.scrollTo){
-          var rect = target.getBoundingClientRect();
-          var hostRect = section.getBoundingClientRect();
-          lenis.scrollTo(section.scrollTop + rect.top - hostRect.top - 24, {duration:.65});
-        } else {
-          target.scrollIntoView({behavior:"smooth", block:"center"});
-        }
-        playSound("move");
       });
     });
     back.focus({preventScroll:true});
