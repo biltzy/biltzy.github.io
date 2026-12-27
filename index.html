@@ -734,19 +734,11 @@
     clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);
   }
   .dl-btn a,.dl-btn button.dl-open{background:var(--red-dark); color:#ffffff; cursor:pointer}
-  /* DOWNLOAD di kartu pakai font menu utama (Bil Menu, yang dipakai
-     GAME/REQUEST di HOME), bukan Barlow Condensed. Ukurannya ikut
-     lebar layar karena font ini jauh lebih lebar: di HP dua kolom
-     tetap muat satu baris, di desktop tidak kekecilan. */
-  .dl-btn button.dl-open{
-    font-family:"Bil Menu","Barlow Condensed",sans-serif; font-weight:400;
-    font-style:normal; font-size:clamp(1rem,5.2vw,1.45rem);
-    letter-spacing:0; line-height:.95;
-    text-shadow:.04em .04em 0 var(--ink);
-  }
+  /* DOWNLOAD di kartu daftar font normal lama (Barlow Condensed dari
+     aturan .dl-btn di atas). Font menu utama (Bil Menu) khusus
+     DOWNLOAD besar di detail. */
   .dl-btn a:hover,.dl-btn a:active,
   .dl-btn button.dl-open:hover,.dl-btn button.dl-open:active{background:#ffffff; color:#0b0b0d}
-  .dl-btn button.dl-open:hover,.dl-btn button.dl-open:active{text-shadow:.04em .04em 0 var(--red)}
   .dl-btn button{background:#2a2a31; color:#b3b3be}
   .games-empty{
     margin-top:1.4rem; background:var(--ink); color:#ffffff; padding:1.4rem;
@@ -885,8 +877,8 @@
     text-shadow:.06em .06em 0 var(--ink); transform:rotate(-12deg);
   }
   .detail-download .dl-text{min-width:0; flex:1}
-  /* DOWNLOAD besar di detail juga font menu utama (Bil Menu), sama
-     kayak DOWNLOAD di kartu. Font ini lebar, jadi ukurannya lebih
+  /* DOWNLOAD besar di detail font menu utama (Bil Menu); DOWNLOAD
+     di kartu daftar tetap font normal. Font ini lebar, jadi ukurannya lebih
      kecil dari Barlow Condensed sebelumnya supaya tetap satu baris
      di HP bareng bintang dan panahnya. */
   .detail-download .dl-title{
