@@ -647,10 +647,11 @@
   body.is-scrolling .big-btn:active{transform:rotate(-1.5deg)}
   body.is-scrolling .dm-download:active{transform:rotate(-.7deg)}
   body.is-scrolling .dm-card-head:active{transform:rotate(-.5deg)}
-  @media (hover:none) and (pointer:coarse){
-    /* Kartu jauh di luar layar tidak ikut di-paint saat scroll HP. */
-    .game-card-shell{content-visibility:auto; contain-intrinsic-size:auto 340px}
-  }
+  /* SENGAJA tanpa content-visibility di HP: dengan itu Chrome melewatkan
+     paint kartu di luar layar, dan saat scroll cepat kartu yang baru
+     masuk tampil kosong/transparan bergantian (background merah tembus)
+     sampai render-nya menyusul. Kartu dibuat bertahap per chunk oleh JS,
+     jadi DOM tetap ringan tanpa mengorbankan paint. */
   /* Shell tanpa clip-path supaya bayangan hover bisa mengikuti bentuk
      card; grid dan ukuran card-nya sendiri tidak berubah. */
   .game-card-shell{
@@ -1209,16 +1210,30 @@
                transform .68s cubic-bezier(.18,1.25,.3,1);
     transition-delay:var(--motion-delay,0ms);
   }
-  /* HP: animasi kartu scroll versi ringan — transform/opacity saja,
-     durasi pendek, sekali masuk lalu kelasnya dibersihkan JS. Tanpa
-     filter/bayangan, jadi tidak memicu repaint berat atau kedip tombol. */
-  @media (hover:none) and (pointer:coarse){
-    .game-card-shell.motion-ready{will-change:transform,opacity}
-    .game-card-shell.motion-ready.motion-in{
-      transition:opacity .45s ease,
-                 transform .58s cubic-bezier(.18,1.25,.3,1);
-      transition-delay:var(--motion-delay,0ms);
+  /* HP: kartu TIDAK dianimasikan masuk sama sekali — langsung tampil
+     solid. Fade/transform masuk bikin kartu terlihat transparan dan
+     background merah tembus bergantian saat scroll (kedip), apalagi
+     dengan stagger; transform juga memaksa layer + raster ulang per
+     kartu pas ia masuk layar, jadi tile-nya terlambat dan celahnya
+     merah. Shell diberi background solid sewarna kartu (clip-path
+     sama persis) supaya tidak ada celah tembus kalau paint isi kartu
+     terlambat menyusul scroll. Badge NEW/UPDATE diam di HP (animasi
+     denyutnya per kartu ikut membebani paint), filter drop-shadow
+     cover dilepas dengan alasan yang sama. Deteksinya tidak cuma
+     hover/pointer: sebagian browser HP melaporkan hover:hover,
+     jadi lebar layar HP ikut jadi penanda. */
+  @media (pointer:coarse), (max-width:719px){
+    .game-card-shell{
+      background:var(--ink); transition:none;
+      clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%);
     }
+    .game-card-shell:focus-within{clip-path:none}
+    .game-card-shell.motion-ready,
+    .game-card-shell.motion-ready.motion-in{
+      opacity:1; transform:none; transition:none;
+    }
+    .game-cover img{filter:none; transition:none}
+    .patch-badge{animation:none; will-change:auto}
   }
   @media (hover:hover) and (pointer:fine){
     .game-card-shell:hover,.game-card-shell:focus-within{
@@ -1732,10 +1747,13 @@
   var G = window.gsap || null;
   var ST = (G && window.ScrollTrigger) || null;
   if (G && ST) G.registerPlugin(ST);
-  /* HP sentuh: scroll native saja (tanpa Lenis/ScrollTrigger).
-     Animasi kartu tetap jalan versi ringan IO+CSS transform/opacity,
-     sekali masuk; anti-kedip tombol di CSS is-scrolling tetap berlaku. */
-  var coarsePointer = window.matchMedia("(hover: none) and (pointer: coarse)");
+  /* HP sentuh: scroll native saja (tanpa Lenis/ScrollTrigger) dan
+     kartu tampil solid tanpa animasi masuk, supaya tidak kedip
+     tembus background saat scroll. Deteksinya tidak cuma
+     hover/pointer: sebagian browser HP melaporkan hover:hover
+     sehingga jalur fade desktop sempat jalan di HP dan kartunya
+     transparan bergantian; lebar layar HP ikut jadi penanda. */
+  var coarsePointer = window.matchMedia("(pointer: coarse), (max-width: 719px)");
   function isCoarse(){ return coarsePointer.matches; }
   if (G) G.ticker.lagSmoothing(0);
 
@@ -2854,7 +2872,7 @@
          dipasang pas card dibuat, lazy-load supaya daftar game ringan */
       cover = '<div class="game-cover cover-' + (i % 6) + '">' +
         '<span class="cover-shard" aria-hidden="true"></span><span class="cover-dots" aria-hidden="true"></span>' +
-        '<img src="' + coverSrc + '" alt="Cover ' + g[0] + '" loading="lazy" decoding="async" fetchpriority="low" />' +
+        '<img src="' + coverSrc + '" alt="Cover ' + g[0] + '" loading="eager" decoding="async" />' +
         '<span class="platform-badge">' + g[1] + '</span>' + badgeHTML +
       '</div>';
     } else {
@@ -2917,7 +2935,7 @@
     requestAnimationFrame(function(){
       requestAnimationFrame(function(){ el.classList.add("motion-in"); });
     });
-    setTimeout(function(){ clearMotion(el); }, (delay || 0) + 1150);
+    setTimeout(function(){ clearMotion(el); }, (delay || 0) + 950);
   }
   function observeMotion(elements, opts){
     opts = opts || {};
@@ -2964,24 +2982,23 @@
     var light = isCoarse();
     cards.forEach(function(card, i){
       prepareMotion(card, {
-        "--motion-y": light ? (mode === "filter" ? "24px" : "40px")
+        "--motion-y": light ? (mode === "filter" ? "18px" : "26px")
                             : (mode === "filter" ? "30px" : "46px"),
-        "--motion-rot": (i % 2 ? 1 : -1) * (light ? 1.3 : 1.6) + "deg"
+        "--motion-rot": (i % 2 ? 1 : -1) * (light ? 1 : 1.6) + "deg"
       });
     });
     var observer = observeMotion(cards, {
       baseDelay: mode === "scroll" ? (light ? 340 : 480) : 0,
-      stagger: light ? 35 : 65, threshold: .07, rootMargin: "0px 0px -6% 0px"
+      stagger: light ? 20 : 65,
+      threshold: light ? 0 : .07,
+      rootMargin: light ? "0px 0px 8% 0px" : "0px 0px -6% 0px"
     });
     if (observer) cardObservers.push(observer);
   }
   function animateCards(mode){
     cleanupCardMotion();
     var cards = Array.prototype.slice.call(gameListEl.querySelectorAll(".game-card-shell"));
-    if (isCoarse()){   /* HP: IO+CSS ringan saja, tanpa GSAP/ScrollTrigger */
-      if (cards.length) animateCardsFallback(cards, mode);
-      return;
-    }
+    if (isCoarse()) return;   /* HP: kartu solid langsung, tanpa animasi masuk (anti kedip) */
     if (!cards.length){
       if (!gamesEmptyEl.hidden){
         if (G){
@@ -3029,8 +3046,9 @@
 
   /* Lazy render kartu: daftar 140 game tidak dibuat sekaligus. Batch
      pertama 24 kartu, sisanya menyusul per 24 saat penanda di bawah
-     daftar mendekati layar (1600px sebelum terlihat), jadi scroll HP
-     tidak pernah menunggu pembuatan DOM dan gambar cover sekaligus.
+     daftar mendekati layar (HP 4200px, desktop 1600px sebelum
+     terlihat), jadi scroll tidak pernah menunggu pembuatan DOM dan
+     gambar cover sekaligus, dan kartunya sudah ter-paint sebelum masuk.
      Pencarian/filter tetap menghitung dari data lengkap, jumlah hasil
      dan urutannya sama persis seperti sebelumnya. */
   var CARD_CHUNK = 24;
@@ -3049,18 +3067,20 @@
     var before = gameListEl.querySelectorAll(".game-card-shell").length;
     if (cardSentinel) cardSentinel.insertAdjacentHTML("beforebegin", html);
     else gameListEl.insertAdjacentHTML("beforeend", html);
-    if (animate){
+    if (animate && !isCoarse()){   /* HP: chunk baru langsung solid, tanpa animasi masuk */
       var light = isCoarse();
       var shells = Array.prototype.slice.call(
         gameListEl.querySelectorAll(".game-card-shell")).slice(before);
       shells.forEach(function(card, i){
         prepareMotion(card, {
-          "--motion-y": light ? "40px" : "46px",
-          "--motion-rot": (i % 2 ? 1 : -1) * (light ? 1.3 : 1.6) + "deg"
+          "--motion-y": light ? "26px" : "46px",
+          "--motion-rot": (i % 2 ? 1 : -1) * (light ? 1 : 1.6) + "deg"
         });
       });
       var observer = observeMotion(shells, {
-        stagger: light ? 30 : 45, threshold: .05, rootMargin: "0px 0px -5% 0px"
+        stagger: light ? 18 : 45,
+        threshold: light ? 0 : .05,
+        rootMargin: light ? "0px 0px 8% 0px" : "0px 0px -5% 0px"
       });
       if (observer) cardObservers.push(observer);
     }
@@ -3081,7 +3101,8 @@
     cardLoadObserver = new IntersectionObserver(function(entries){
       if (entries.some(function(e){ return e.isIntersecting; }))
         appendCardChunk(true);
-    }, {root: section, rootMargin: "0px 0px 1600px 0px"});
+    }, {root: section,
+        rootMargin: isCoarse() ? "0px 0px 4200px 0px" : "0px 0px 1600px 0px"});
     cardLoadObserver.observe(cardSentinel);
   }
   function renderGames(mode){
