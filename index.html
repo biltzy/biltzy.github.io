@@ -621,12 +621,19 @@
   /* Animasi HOME berhenti total saat section terbuka (tidak terlihat),
      dan semua animasi berhenti saat tab disembunyikan. */
   body.section-open #home *,body.tab-hidden *{animation-play-state:paused !important}
-  /* Anti kedip habis scroll di HP: selama section discroll, animasi
-     background fixed + badge dibekukan dan transisi/:active tombol
-     dinetralkan, jadi tidak ada repaint ekstra di atas konten yang
-     bergerak. Begitu scroll berhenti, semua jalan lagi seperti semula;
-     tampilan diamnya tidak berubah sama sekali. */
-  body.is-scrolling .sec-bg *,body.is-scrolling .patch-badge,
+  /* Anti kedip habis scroll di HP: selama section discroll, transisi/
+     :active tombol dinetralkan, jadi tidak ada repaint ekstra di atas
+     konten yang bergerak. Background tetap beranimasi (lihat di bawah)
+     supaya scroll tidak terasa kaku. */
+  /* Lapisan background yang kecil/terlihat hidup (band, halftone,
+     serpihan, bintang) TETAP jalan selama scroll — membekukan semuanya
+     bikin animasi terasa kaku: diam total pas jari bergerak, lalu
+     menyentak jalan lagi pas berhenti. Yang dibekukan hanya lapisan
+     raksasa yang geraknya lambat (sinar berputar + kota belakang),
+     freeze-nya tidak kelihatan tapi menghemat compositor paling banyak. */
+  body.is-scrolling .sec-bg .bg-rays,
+  body.is-scrolling .sec-bg .skyline.back,
+  body.is-scrolling .patch-badge,
   body.is-scrolling .detail-star{animation-play-state:paused !important}
   body.is-scrolling .game-card-shell:not(.motion-in),body.is-scrolling .game-cover img,
   body.is-scrolling .dl-btn a,body.is-scrolling .dl-btn button,
@@ -1230,18 +1237,58 @@
     }
     .game-card-shell:focus-within{clip-path:none}
     .game-card-shell.motion-ready,.games-empty.motion-ready{
-      opacity:1;
-      transform:translate3d(var(--motion-x,0px),var(--motion-y,54px),0)
-        rotate(var(--motion-rot,-1.7deg)) scale(var(--motion-scale,.955));
+      opacity:1; will-change:transform;
+      transform:translate3d(var(--motion-x,0px),var(--motion-y,30px),0)
+        rotate(var(--motion-rot,-.8deg)) scale(var(--motion-scale,.99));
     }
     .game-card-shell.motion-ready.motion-in,
     .games-empty.motion-ready.motion-in{
       opacity:1; transform:none;
-      transition:transform .72s cubic-bezier(.18,1.25,.3,1);
+      /* easeOutQuint tanpa overshoot: meluncur cepat lalu mendarat
+         halus, tidak memantul kaku seperti back-out sebelumnya. */
+      transition:transform .5s cubic-bezier(.22,1,.36,1);
       transition-delay:var(--motion-delay,0ms);
     }
     .game-cover img{filter:none; transition:none}
     .patch-badge{animation:none; will-change:auto}
+  }
+  /* Teknik utama HP (scroll-driven animation, ala GSAP ScrollTrigger
+     scrub / Lenis di github.com/topics/scroll-animation): progres
+     animasi kartu nempel langsung ke posisi scroll dan dihitung
+     compositor, bukan JS. Jadi kartu naik mengikuti jari persis,
+     tidak telat mulai, tidak melawan arah scroll, dan tidak ada
+     callback IntersectionObserver/transisi yang membebani main
+     thread selama scroll — itu yang bikin animasi lama terasa kaku.
+     Opacity tidak disentuh sama sekali: selalu 1 solid, anti kedip.
+     Browser tanpa dukungan (Firefox/Safari lama) tetap lewat jalur
+     IntersectionObserver + transisi lembut di atas. */
+  @media (pointer:coarse), (max-width:719px){
+    @supports (animation-timeline:view()){
+      .game-card-shell{
+        --rise-rot:-.8deg;
+        /* Timing LINEAR wajib buat scrub: easing ease-out bikin gerak
+           numpuk di awal range lalu berhenti, jadi kartu terasa
+           menyentak lalu kaku tidak mengikuti jari. Linear = posisi
+           kartu sebanding persis dengan posisi scroll. Range
+           diperpanjang sampai kartu lewat penuh (cover 40%) supaya
+           geraknya tidak selesai sebelum kartu benar-benar terlihat. */
+        animation:card-rise linear both;
+        animation-timeline:view(block);
+        animation-range:entry 0% cover 40%;
+      }
+      .game-card-shell:nth-child(even){--rise-rot:.8deg}
+      /* Kelas IO tidak dipakai di jalur ini; netralkan supaya tidak
+         ada transisi/transform sisa yang melawan scrub. */
+      .game-card-shell.motion-ready,.game-card-shell.motion-ready.motion-in{
+        transform:none; transition:none; will-change:auto;
+      }
+    }
+  }
+  @keyframes card-rise{
+    /* Tanpa scale: scale memaksa gambar/teks di-resample tiap frame
+       scroll. Naik + miring tipis saja, murni compositor. */
+    from{transform:translate3d(0,36px,0) rotate(var(--rise-rot,-.8deg))}
+    to{transform:none}
   }
   @media (hover:hover) and (pointer:fine){
     .game-card-shell:hover,.game-card-shell:focus-within{
@@ -1764,6 +1811,10 @@
      transparan bergantian; lebar layar HP ikut jadi penanda. */
   var coarsePointer = window.matchMedia("(pointer: coarse), (max-width: 719px)");
   function isCoarse(){ return coarsePointer.matches; }
+  /* HP dengan scroll-driven animation: kartu dianimasikan CSS murni
+     (animation-timeline:view), JS tidak perlu mengamati tiap kartu. */
+  var scrollDrivenCards = !!(window.CSS && CSS.supports &&
+    CSS.supports("animation-timeline: view()"));
   if (G) G.ticker.lagSmoothing(0);
 
   var items = {};
@@ -2304,7 +2355,7 @@
     ["Pokémon Boundless Black 2 Definitive","NDS","v1.5.8","https://pixeldrain.com/u/d1ErG4bZ","pokemon-boundless-black-2","","update","2026-12-24T16:00+08:00"],
     ["Kurohyou","PSP","v1.0.3","https://pixeldrain.com/u/ryEi1sc3","kurohyou","","update","2026-12-22T14:36+08:00"],
     ["Fire Emblem: The Sacred Stones","GBA","v1.0.2","https://pixeldrain.com/u/YzhuzgUK","fire-emblem-sacred-stones","","update","2026-12-17T19:16+08:00"],
-    ["7th Dragon 2020","PSP","v1.0.7","","7th-dragon-2020",""],
+    ["7th Dragon 2020","PSP","v1.0.7","https://pixeldrain.com/u/TaQfX2Ge","7th-dragon-2020",""],
     ["Monster Hunter Portable 3rd HD","PSP","v1.0.6","https://pixeldrain.com/u/iWrMtt75","monster-hunter-p3rd",""],
     ["Persona 3 Portable Undub Remix","PSP","v1.0.1","https://pixeldrain.com/u/HVbS1PZU","persona-3-portable-undub","","update","2026-12-16T20:12+08:00"],
     ["Akiba's Trip Plus","PSP","v1.0.6","https://pixeldrain.com/u/raXP117j","akibas-trip-plus","","update","2026-12-16T20:12+08:00"],
@@ -2362,7 +2413,7 @@
     ["Professor Layton and the Unwound Future","NDS","v1.0","https://pixeldrain.com/u/ij1AgVCJ","professor-layton-unwound-future","","new","2026-12-18T19:51+08:00"],
     ["Tonari no Bakunyuu Okusan","ANDROID","v1.0.4","https://pixeldrain.com/u/diTbf2hQ","tonari-no-bakunyuu-okusan","TONARI","new","2026-12-18T14:45+08:00"],
     ["Initial D - Street Stage","PSP","v1.0.3","https://pixeldrain.com/u/HAWkDSKp","initial-d-street-stage","","new","2026-12-18T13:12+08:00"],
-    ["7th Dragon","NDS","v1.0.1","","7th-dragon","","new","2026-12-18T12:25+08:00"],
+    ["7th Dragon","NDS","v1.0.1","https://pixeldrain.com/u/W6wWqfg9","7th-dragon","","new","2026-12-18T12:25+08:00"],
     ["Trauma Center: Under the Knife 2","NDS","v1.0","https://pixeldrain.com/u/PfRnwvQ5","trauma-center-2","","new","2026-12-24T15:01+08:00"],
     ["Trauma Center: Under the Knife","NDS","v1.0","https://pixeldrain.com/u/pEeYTWNY","trauma-center","","new","2026-12-24T15:01+08:00"],
     ["Ore no Imouto Portable Disc 1","PSP","v1.0.1","https://pixeldrain.com/u/vhiJUFEj","ore-no-imouto-portable","","new","2026-12-18T07:56+08:00"],
@@ -2942,9 +2993,10 @@
   }
   function revealMotion(el, delay){
     el.style.setProperty("--motion-delay", (delay || 0) + "ms");
-    requestAnimationFrame(function(){
-      requestAnimationFrame(function(){ el.classList.add("motion-in"); });
-    });
+    /* Satu rAF cukup: keadaan awal sudah ter-paint sebelum observer
+       memanggil ini. Double rAF lama menunda mulai animasi dua frame
+       sehingga geraknya terasa telat/kaku mengikuti scroll. */
+    requestAnimationFrame(function(){ el.classList.add("motion-in"); });
     el._motionTimer = setTimeout(function(){ clearMotion(el); },
                                  (delay || 0) + 1400);
   }
@@ -2993,24 +3045,25 @@
     var light = isCoarse();
     cards.forEach(function(card, i){
       prepareMotion(card, light ? {
-        /* HP: luncuran besar dari bawah-samping, miring, membesar —
-           jelas kelihatan, tapi opacity tetap 1 solid (anti kedip). */
-        "--motion-x": (i % 2 ? 22 : -22) + "px",
-        "--motion-y": mode === "filter" ? "40px" : "54px",
-        "--motion-rot": (i % 2 ? 1.7 : -1.7) + "deg",
-        "--motion-scale": ".955"
+        /* HP (fallback tanpa scroll-driven): naik halus dari bawah,
+           miring tipis, opacity tetap 1 solid (anti kedip). Jarak
+           kecil supaya tidak terasa melompat melawan scroll. */
+        "--motion-x": (i % 2 ? 8 : -8) + "px",
+        "--motion-y": mode === "filter" ? "26px" : "30px",
+        "--motion-rot": (i % 2 ? .8 : -.8) + "deg",
+        "--motion-scale": ".99"
       } : {
         "--motion-y": mode === "filter" ? "30px" : "46px",
         "--motion-rot": (i % 2 ? 1.6 : -1.6) + "deg"
       });
     });
     var observer = observeMotion(cards, {
-      baseDelay: mode === "scroll" ? (light ? 340 : 480) : 0,
-      stagger: light ? 45 : 65,
+      baseDelay: mode === "scroll" ? (light ? 140 : 480) : 0,
+      stagger: light ? 18 : 65,
       threshold: light ? 0 : .07,
-      /* HP: picu setelah kartu masuk 10% layar, supaya geraknya
-         benar-benar terlihat, bukan selesai di bawah layar. */
-      rootMargin: light ? "0px 0px -10% 0px" : "0px 0px -6% 0px"
+      /* HP: picu begitu kartu mulai masuk layar (4%), jangan tunggu
+         10% — menunggu bikin kartu diam dulu lalu menyentak naik. */
+      rootMargin: light ? "0px 0px -4% 0px" : "0px 0px -6% 0px"
     });
     if (observer) cardObservers.push(observer);
   }
@@ -3020,9 +3073,10 @@
     if (isCoarse()){
       /* HP: animasi masuk transform saja, opacity selalu 1 solid.
          Jalur GSAP di bawah memakai autoAlpha (fade) yang bikin
-         kartu transparan bergantian saat scroll, jadi HP selalu
-         lewat jalur CSS/IntersectionObserver ini. */
-      if (cards.length) animateCardsFallback(cards, mode);
+         kartu transparan bergantian saat scroll, jadi HP tidak
+         pernah lewat GSAP. Browser modern: scroll-driven CSS
+         (scrub nempel scroll, tanpa JS); sisanya IO + transisi. */
+      if (cards.length && !scrollDrivenCards) animateCardsFallback(cards, mode);
       else if (!gamesEmptyEl.hidden){
         prepareMotion(gamesEmptyEl, {"--motion-y":"24px", "--motion-rot":"-1deg"});
         revealMotion(gamesEmptyEl, 0);
@@ -3083,10 +3137,35 @@
      dan urutannya sama persis seperti sebelumnya. */
   var CARD_CHUNK = 24;
   var pendingRows = [], renderedRows = 0, gamesRendered = false;
-  var cardSentinel = null, cardLoadObserver = null;
+  var cardSentinel = null, cardLoadObserver = null, idleCardTimer = 0;
   function stopCardLoader(){
     if (cardLoadObserver){ cardLoadObserver.disconnect(); cardLoadObserver = null; }
     if (cardSentinel){ cardSentinel.remove(); cardSentinel = null; }
+    if (idleCardTimer){
+      if (window.cancelIdleCallback) cancelIdleCallback(idleCardTimer);
+      clearTimeout(idleCardTimer);
+      idleCardTimer = 0;
+    }
+  }
+  function scheduleIdleCards(rows){
+    if (idleCardTimer) return;
+    var run = function(){ idleCardTimer = 0; idleAppendCards(rows); };
+    idleCardTimer = window.requestIdleCallback
+      ? requestIdleCallback(run, {timeout:1200})
+      : setTimeout(run, 400);
+  }
+  function idleAppendCards(rows){
+    /* Daftar sudah diganti filter/pencarian lain: berhenti. */
+    if (rows !== pendingRows || renderedRows >= pendingRows.length) return;
+    if (!sectionOpen || document.body.classList.contains("is-scrolling")){
+      /* Jangan pernah insert DOM di tengah scroll; tunggu diam. */
+      idleCardTimer = setTimeout(function(){
+        idleCardTimer = 0; idleAppendCards(rows);
+      }, 350);
+      return;
+    }
+    appendCardChunk(true);
+    if (renderedRows < pendingRows.length) scheduleIdleCards(rows);
   }
   function appendCardChunk(animate){
     if (renderedRows >= pendingRows.length){ stopCardLoader(); return; }
@@ -3097,25 +3176,27 @@
     var before = gameListEl.querySelectorAll(".game-card-shell").length;
     if (cardSentinel) cardSentinel.insertAdjacentHTML("beforebegin", html);
     else gameListEl.insertAdjacentHTML("beforeend", html);
-    if (animate){   /* chunk baru ikut animasi masuk; di HP transform saja, opacity 1 solid */
+    if (animate && !(isCoarse() && scrollDrivenCards)){
+      /* Chunk baru ikut animasi masuk; di HP transform saja, opacity
+         1 solid. Jalur scroll-driven tidak butuh JS sama sekali. */
       var light = isCoarse();
       var shells = Array.prototype.slice.call(
         gameListEl.querySelectorAll(".game-card-shell")).slice(before);
       shells.forEach(function(card, i){
         prepareMotion(card, light ? {
-          "--motion-x": (i % 2 ? 22 : -22) + "px",
-          "--motion-y": "54px",
-          "--motion-rot": (i % 2 ? 1.7 : -1.7) + "deg",
-          "--motion-scale": ".955"
+          "--motion-x": (i % 2 ? 8 : -8) + "px",
+          "--motion-y": "30px",
+          "--motion-rot": (i % 2 ? .8 : -.8) + "deg",
+          "--motion-scale": ".99"
         } : {
           "--motion-y": "46px",
           "--motion-rot": (i % 2 ? 1.6 : -1.6) + "deg"
         });
       });
       var observer = observeMotion(shells, {
-        stagger: light ? 45 : 45,
+        stagger: light ? 18 : 45,
         threshold: light ? 0 : .05,
-        rootMargin: light ? "0px 0px -10% 0px" : "0px 0px -5% 0px"
+        rootMargin: light ? "0px 0px -4% 0px" : "0px 0px -5% 0px"
       });
       if (observer) cardObservers.push(observer);
     }
@@ -3139,6 +3220,7 @@
     }, {root: section,
         rootMargin: isCoarse() ? "0px 0px 4200px 0px" : "0px 0px 1600px 0px"});
     cardLoadObserver.observe(cardSentinel);
+    scheduleIdleCards(pendingRows);
   }
   function renderGames(mode){
     var rows = visibleGames();
