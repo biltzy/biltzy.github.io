@@ -1146,10 +1146,14 @@
     visibility:hidden; pointer-events:none;
   }
   #dlTransition.run{visibility:visible; pointer-events:auto}
+  /* will-change hanya selama splash jalan (kelas .run): layer
+     compositor shard/bintang/karakter dibebaskan lagi pas idle,
+     jadi HP tidak menahan belasan layer raksasa terus-menerus.
+     Promosi layer-nya terjadi pas elemen masih di luar layar /
+     skala 0, jadi tidak kelihatan. */
   .dl-shard{
     position:absolute; left:-38vw; width:176vw; pointer-events:none;
     transform:rotate(-13deg) translateX(-122%);
-    will-change:transform;
   }
   .dl-shard.sh-red{
     top:14%; height:72%; background-color:var(--red);
@@ -1160,7 +1164,7 @@
   .dl-shard.sh-black-bot{bottom:-18%; height:42%; background:var(--ink)}
   .dl-shard.sh-white-top{top:9%; height:5.5%; background:#ffffff}
   .dl-shard.sh-white-bot{bottom:11%; height:4.5%; background:#ffffff}
-  #dlTransition.run .dl-shard{animation:dl-shard-sweep .98s both}
+  #dlTransition.run .dl-shard{animation:dl-shard-sweep .98s both; will-change:transform}
   #dlTransition.run .sh-black-top{animation-delay:.02s}
   #dlTransition.run .sh-white-top{animation-delay:.05s}
   #dlTransition.run .sh-red{animation-delay:.08s}
@@ -1186,9 +1190,8 @@
        (shard yang composited tetap jalan keluar). Bayangannya
        dibakar jadi poligon offset di SVG-nya, tampilannya sama,
        animasinya murni compositor seperti shard. */
-    will-change:transform,opacity;
   }
-  #dlTransition.run .dl-trans-burst{animation:dl-burst-pop .86s .16s both}
+  #dlTransition.run .dl-trans-burst{animation:dl-burst-pop .86s .16s both; will-change:transform,opacity}
   @keyframes dl-burst-pop{
     0%{transform:translate(-50%,-50%) scale(0) rotate(-42deg); opacity:0;
        animation-timing-function:cubic-bezier(.18,1.45,.35,1)}
@@ -1204,9 +1207,8 @@
     /* Tanpa filter drop-shadow, alasan sama seperti bintang di atas:
        animasi pop-nya harus jalan di compositor, bukan main thread. */
     opacity:0;
-    will-change:transform,opacity;
   }
-  #dlTransition.run .dl-trans-char{animation:dl-char-pop .8s .22s both}
+  #dlTransition.run .dl-trans-char{animation:dl-char-pop .8s .22s both; will-change:transform,opacity}
   @keyframes dl-char-pop{
     0%{transform:translateY(72px) scale(.58) rotate(7deg); opacity:0;
        animation-timing-function:cubic-bezier(.18,1.5,.35,1)}
@@ -1221,9 +1223,8 @@
     position:absolute; left:50%; top:46%; z-index:4; opacity:0;
     font-family:"Barlow Condensed",sans-serif; font-weight:800; line-height:1;
     color:#ffffff; text-shadow:.07em .07em 0 var(--ink);
-    will-change:transform,opacity;
   }
-  #dlTransition.run .dl-trans-star{animation:dl-star-fly .58s .4s both}
+  #dlTransition.run .dl-trans-star{animation:dl-star-fly .58s .4s both; will-change:transform,opacity}
   @keyframes dl-star-fly{
     0%{transform:translate(-50%,-50%) scale(0) rotate(0deg); opacity:0;
        animation-timing-function:cubic-bezier(.16,.9,.24,1)}
@@ -3626,11 +3627,15 @@
     if (viaSplash){
       /* Tombol kembali: transisi splash Persona 5 yang sama + audio
          download buatan Bil, bunyi sinkron di handler klik tombolnya.
-         Daftar diganti pas shard menutup penuh (520ms) dan splash
-         DITAHAN di posisi menutup itu sampai paint daftar benar-benar
-         selesai, baru shard menyapu keluar. Dulu shard keluar menurut
-         jadwal tetap sementara paint daftarnya belum kelar, jadi
-         bintang ledakan freeze beberapa detik di atas halaman detail. */
+         Splash jalan sekali menurut jadwal tetap seperti semula:
+         daftar diganti pas shard menutup penuh (750ms), lalu shard
+         langsung menyapu keluar membuka daftar, tanpa ditahan di
+         tengah. Menahan splash selagi daftar di-paint bikin bintang
+         berhenti di puncak pop lalu menyusut-membesar lagi pas
+         dilanjutkan, jadi kelihatan dobel dan terasa berat. Beban
+         paint-nya diringankan di tempat lain yang tidak kelihatan:
+         daftar diparkir (layout tetap ter-cache), kartu dibuat
+         bertahap, dan kerja penutup ditunda sampai transisi selesai. */
       var splashIdx = detailCardIdx, splashScrollTop = detailScrollTop;
       var token = ++closeFinishToken;
       runSplashTransition(function(){
@@ -3640,7 +3645,7 @@
       }, "download", function(){
         if (token === closeFinishToken && !detailOpen)
           finishCloseGameDetail(focusCard, splashIdx, splashScrollTop);
-      }, 520, true);
+      });
       return;
     }
     if (!deferFinish) closeFinishToken++;  /* Escape: batalkan finish splash */
@@ -3680,15 +3685,13 @@
      di kartu daftar masuk detail, dan tombol kembali dari detail ke
      daftar. Menu awal tidak ikut — di sana transisi kuas normal.
      Bunyinya (bila diminta) diputar sinkron di handler klik
-     pemanggilnya, halaman diganti pas layar tertutup penuh (750ms;
-     arah kembali 520ms), lalu shard menyapu keluar membuka halaman
-     tujuan. Arah kembali memakai holdForSwap: animasi splash
-     dibekukan sesaat di posisi menutup penuh selagi halaman daftar
-     diganti dan di-paint, lalu dilanjutkan persis dari situ — shard
-     tidak pernah menyapu keluar membuka halaman yang belum siap,
-     dan bintang tidak freeze di atas halaman lama. Reduced-motion
-     langsung ganti halaman tanpa animasi, audionya tetap bunyi. */
-  function runSplashTransition(swap, soundKind, done, swapDelay, holdForSwap){
+     pemanggilnya, halaman diganti pas layar tertutup penuh (750ms,
+     dua arah sama), lalu shard menyapu keluar membuka halaman
+     tujuan. Splash tidak pernah ditahan/dibekukan di tengah: pop
+     bintang dan karakter jalan sekali sampai keluar, totalnya
+     tetap 1250ms seperti semula. Reduced-motion langsung ganti
+     halaman tanpa animasi, audionya tetap bunyi. */
+  function runSplashTransition(swap, soundKind, done){
     var reduced = window.matchMedia &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (soundKind) playSound(soundKind);
@@ -3712,33 +3715,10 @@
       if (done) done();
     }
     setTimeout(function(){
-      if (!holdForSwap || !dlTransitionEl.getAnimations){
-        swap();
-        setTimeout(finish,
-          Math.max(0, 1250 - (performance.now() - startedAt)));
-        return;
-      }
-      var anims = dlTransitionEl.getAnimations({subtree:true});
-      anims.forEach(function(a){ try { a.pause(); } catch(e){} });
-      var heldAt = performance.now();
       swap();
-      var resumed = false;
-      function resume(){
-        if (resumed) return;
-        resumed = true;
-        anims.forEach(function(a){ try { a.play(); } catch(e){} });
-        /* Sisa jadwal splash dihitung dari titik tahan, jadi total
-           geraknya sama persis seperti tanpa tahan. */
-        setTimeout(finish, Math.max(0, 1250 - (heldAt - startedAt)));
-      }
-      /* Double rAF: frame pertama sesudah swap sudah ter-paint di
-         balik shard. Pengaman 3 detik kalau tab disembunyikan di
-         tengah transisi dan rAF tidak jalan. */
-      requestAnimationFrame(function(){
-        requestAnimationFrame(resume);
-      });
-      setTimeout(resume, 3000);
-    }, swapDelay == null ? 750 : swapDelay);
+      setTimeout(finish,
+        Math.max(0, 1250 - (performance.now() - startedAt)));
+    }, 750);
     return true;
   }
   function openDetailWithTransition(idx){
