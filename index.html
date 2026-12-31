@@ -7,7 +7,8 @@
      aset yang tertulis utuh di file ini diganti data URI-nya (cover
      WebP, font, gambar, MP3), hasil akhir 0 rujukan ke folder aset,
      dan file itulah yang ditaruh di biltzy-pages/index.html untuk
-     di-upload ke GitHub. -->
+     di-upload ke GitHub. Blok ANTI-COPY di <head> itu inline tanpa
+     aset, jadi export membawanya persis — jangan dibuang/diubah. -->
 <html lang="id">
 <head>
 <meta charset="utf-8" />
@@ -1497,6 +1498,58 @@
     .platform-chip span{font-size:.82rem}
   }
 </style>
+<!-- ANTI-COPY (permintaan Bil, 2026-12-31): web tidak bisa di-copy orang.
+     Blok ini INLINE penuh, tanpa rujukan aset apa pun, supaya export satu
+     file ke GitHub Pages membawanya persis apa adanya — jangan dipindah ke
+     file luar dan jangan dibuang saat export. Yang dimatikan: seleksi teks,
+     klik kanan / tekan-lama, copy & cut, drag gambar/link, dan shortcut
+     copy/simpan/lihat-sumber/cetak. Kolom isian (cari, request, report)
+     tetap normal: bisa diketik, diseleksi, di-paste, dan di-copy isinya
+     sendiri. Tombol DOWNLOAD dan semua link tetap jalan seperti biasa. -->
+<style>
+  html,body{
+    -webkit-user-select:none; -moz-user-select:none; -ms-user-select:none;
+    user-select:none;
+    -webkit-touch-callout:none;
+  }
+  img,a{-webkit-user-drag:none; user-drag:none}
+  input,textarea,select{
+    -webkit-user-select:text; -moz-user-select:text; -ms-user-select:text;
+    user-select:text;
+    -webkit-touch-callout:default;
+  }
+  @media print{ body{display:none !important} }
+</style>
+<script>
+(function(){
+  function diKolomIsian(e){
+    var t = e.target;
+    return !!(t && t.closest && t.closest("input,textarea,select,[contenteditable]"));
+  }
+  function tahan(e){ e.preventDefault(); }
+  /* Klik kanan & tekan-lama (menu simpan gambar / copy teks). */
+  document.addEventListener("contextmenu", tahan, true);
+  /* Seleksi teks, copy, cut — kecuali di dalam kolom isian sendiri. */
+  document.addEventListener("selectstart", function(e){ if(!diKolomIsian(e)) tahan(e); }, true);
+  document.addEventListener("copy", function(e){ if(!diKolomIsian(e)) tahan(e); }, true);
+  document.addEventListener("cut", function(e){ if(!diKolomIsian(e)) tahan(e); }, true);
+  /* Seret gambar / link keluar halaman. */
+  document.addEventListener("dragstart", tahan, true);
+  /* Shortcut: Ctrl/Cmd+C/X (di luar kolom), A (pilih semua), U (lihat
+     sumber), S (simpan halaman), P (cetak). Paste (V) tidak disentuh. */
+  document.addEventListener("keydown", function(e){
+    if(!(e.ctrlKey || e.metaKey) || e.altKey) return;
+    var k = (e.key || "").toLowerCase();
+    if(k === "u" || k === "s" || k === "p"){ tahan(e); return; }
+    if((k === "c" || k === "x" || k === "a") && !diKolomIsian(e)) tahan(e);
+  }, true);
+  /* Gambar tidak bisa di-drag walau dibuat belakangan oleh script lain. */
+  document.addEventListener("DOMContentLoaded", function(){
+    var imgs = document.images;
+    for(var i = 0; i < imgs.length; i++) imgs[i].draggable = false;
+  });
+})();
+</script>
 </head>
 <body>
 
